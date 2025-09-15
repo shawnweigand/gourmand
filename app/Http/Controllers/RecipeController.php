@@ -66,7 +66,7 @@ class RecipeController extends Controller
             'instructions' => [
                 [
                     'order' => 1,
-                    'step' => 'Heat a large pot over medium-high heat. Add ground pork and cook until browned, breaking it up with a spoon.',
+                    'step' => 'Prep & Brown Meat',
                     'subSteps' => [
                         ['order' => 1, 'step' => 'Heat oil in a large pot over medium-high heat.'],
                         ['order' => 2, 'step' => 'Add ground pork and break it up with a wooden spoon.'],
@@ -75,7 +75,7 @@ class RecipeController extends Controller
                 ],
                 [
                     'order' => 2,
-                    'step' => 'Add diced onion and carrots to the pot. Cook until vegetables begin to soften, about 5 minutes.',
+                    'step' => 'Sauté Vegetables',
                     'subSteps' => [
                         ['order' => 1, 'step' => 'Add diced onion and cook for 2-3 minutes until translucent.'],
                         ['order' => 2, 'step' => 'Add diced carrots and continue cooking for 3-4 minutes.'],
@@ -83,12 +83,14 @@ class RecipeController extends Controller
                 ],
                 [
                     'order' => 3,
-                    'step' => 'Stir in minced garlic and cook for 1 minute until fragrant.',
-                    'subSteps' => []
+                    'step' => 'Add Aromatics',
+                    'subSteps' => [
+                        ['order' => 1, 'step' => 'Stir in minced garlic and cook for 1 minute until fragrant.'],
+                    ]
                 ],
                 [
                     'order' => 4,
-                    'step' => 'Add cannellini beans, diced tomatoes, and chicken broth. Bring to a boil.',
+                    'step' => 'Build the Soup',
                     'subSteps' => [
                         ['order' => 1, 'step' => 'Add drained and rinsed cannellini beans.'],
                         ['order' => 2, 'step' => 'Add diced tomatoes with their juices.'],
@@ -98,7 +100,7 @@ class RecipeController extends Controller
                 ],
                 [
                     'order' => 5,
-                    'step' => 'Reduce heat and simmer for 15 minutes.',
+                    'step' => 'Simmer',
                     'subSteps' => [
                         ['order' => 1, 'step' => 'Reduce heat to medium-low.'],
                         ['order' => 2, 'step' => 'Cover and simmer for 15 minutes, stirring occasionally.'],
@@ -106,7 +108,7 @@ class RecipeController extends Controller
                 ],
                 [
                     'order' => 6,
-                    'step' => 'Add kale and season to taste. Serve hot.',
+                    'step' => 'Finish & Serve',
                     'subSteps' => [
                         ['order' => 1, 'step' => 'Add chopped kale and cook until wilted, about 3-4 minutes.'],
                         ['order' => 2, 'step' => 'Season with salt, pepper, and lemon juice to taste.'],

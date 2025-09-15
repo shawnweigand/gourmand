@@ -240,8 +240,8 @@ export default function RecipeShow({ recipe }: RecipeShowProps) {
                 </div>
 
                 {/* Instructions */}
-                <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6">
-                    <div className="flex items-center gap-3 mb-6">
+                <div className="space-y-6">
+                    <div className="flex items-center gap-3">
                         <div className="p-2 bg-purple-100 dark:bg-purple-900 rounded-lg">
                             <Timer size={20} className="text-purple-600 dark:text-purple-400" />
                         </div>
@@ -251,25 +251,50 @@ export default function RecipeShow({ recipe }: RecipeShowProps) {
                         <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
                             {recipe.instructions.length} steps
                         </span>
+                        <div className="ml-4">
+                            <Button8
+                                text="Cook with Sous Chef"
+                                className="my-0 scale-110"
+                                onClick={() => {
+                                    // TODO: Implement Sous Chef functionality
+                                    console.log('Sous Chef clicked');
+                                }}
+                            />
+                        </div>
                     </div>
-                    <div className="space-y-6">
+
+                    <div className={`grid gap-6 ${
+                        recipe.instructions.length === 1 ? 'grid-cols-1' :
+                        recipe.instructions.length === 2 ? 'grid-cols-1 md:grid-cols-2' :
+                        recipe.instructions.length === 3 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' :
+                        recipe.instructions.length === 4 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' :
+                        recipe.instructions.length === 5 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' :
+                        'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+                    }`}>
                         {recipe.instructions.map((instruction, index) => (
-                            <div key={instruction.order} className="space-y-3">
-                                {/* Main Step */}
-                                <div className="flex gap-4">
-                                    <div className="flex-shrink-0 w-8 h-8 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center">
-                                        <span className="text-sm font-semibold text-purple-600 dark:text-purple-400">
+                            <div key={instruction.order} className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6 hover:shadow-lg transition-shadow">
+                                {/* Step Image Placeholder */}
+                                <div className="aspect-video bg-zinc-100 dark:bg-zinc-800 rounded-lg mb-4 flex items-center justify-center">
+                                    <div className="text-center">
+                                        <p className="text-sm text-zinc-500 dark:text-zinc-400">Step Image</p>
+                                    </div>
+                                </div>
+
+                                {/* Step Title with Number */}
+                                <div className="flex items-center gap-3 mb-3">
+                                    <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span className="text-sm font-bold text-purple-600 dark:text-purple-400">
                                             {instruction.order}
                                         </span>
                                     </div>
-                                    <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed pt-1 font-medium">
+                                    <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
                                         {instruction.step}
-                                    </p>
+                                    </h3>
                                 </div>
 
                                 {/* Sub-steps */}
                                 {instruction.subSteps.length > 0 && (
-                                    <div className="ml-12 space-y-2">
+                                    <div className="space-y-2">
                                         {instruction.subSteps.map((subStep) => (
                                             <div key={subStep.order} className="flex gap-3">
                                                 <div className="flex-shrink-0 w-6 h-6 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center">
