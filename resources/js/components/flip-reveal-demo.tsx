@@ -20,6 +20,7 @@ import { SourceBadge } from "@/components/ui/source-badge";
 import { UserAvatars } from "@/components/ui/user-avatars";
 import { AvatarGroupWithTooltips } from "@/components/ui/avatar-group-with-tooltip";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { FlipButton } from "@/components/ui/flip-button";
 
 type ProductItem = {
     id: string;
@@ -35,6 +36,71 @@ type ProductItem = {
     servings: number;
     dietCount: number;
     isPopular: boolean;
+    ingredientCount: number;
+    ingredients: Array<{ id: number; name: string; image: string }>;
+    equipmentCount: number;
+    equipment: Array<{ id: number; name: string; image: string }>;
+};
+
+// Sample ingredients data
+const sampleIngredients = [
+    { id: 1, name: "Ground Pork", image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=150&h=150&fit=crop&crop=face" },
+    { id: 2, name: "Cannellini Beans", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=150&h=150&fit=crop&crop=face" },
+    { id: 3, name: "Kale", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=150&h=150&fit=crop&crop=face" },
+    { id: 4, name: "Carrots", image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=150&h=150&fit=crop&crop=face" },
+    { id: 5, name: "Lemon", image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=150&h=150&fit=crop&crop=face" },
+    { id: 6, name: "Onion", image: "https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=150&h=150&fit=crop&crop=face" },
+    { id: 7, name: "Garlic", image: "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=150&h=150&fit=crop&crop=face" },
+    { id: 8, name: "Tomatoes", image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=150&h=150&fit=crop&crop=face" },
+    { id: 9, name: "Chicken", image: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=150&h=150&fit=crop&crop=face" },
+    { id: 10, name: "Rice", image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=150&h=150&fit=crop&crop=face" },
+    { id: 11, name: "Spinach", image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=150&h=150&fit=crop&crop=face" },
+    { id: 12, name: "Mushrooms", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=150&h=150&fit=crop&crop=face" },
+    { id: 13, name: "Bell Peppers", image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=150&h=150&fit=crop&crop=face" },
+    { id: 14, name: "Zucchini", image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=150&h=150&fit=crop&crop=face" },
+    { id: 15, name: "Broccoli", image: "https://images.unsplash.com/photo-1584270354949-c2b022b2e76c?w=150&h=150&fit=crop&crop=face" },
+];
+
+// Sample equipment data
+const sampleEquipment = [
+    { id: 1, name: "Large Pot", image: "https://spoonacular.com/cdn/equipment_100x100/pot.jpg" },
+    { id: 2, name: "Cutting Board", image: "https://spoonacular.com/cdn/equipment_100x100/cutting-board.jpg" },
+    { id: 3, name: "Chef's Knife", image: "https://spoonacular.com/cdn/equipment_100x100/chefs-knife.jpg" },
+    { id: 5, name: "Measuring Cups", image: "https://spoonacular.com/cdn/equipment_100x100/measuring-cup.jpg" },
+    { id: 6, name: "Strainer", image: "https://spoonacular.com/cdn/equipment_100x100/colander.jpg" },
+    { id: 7, name: "Ladle", image: "https://spoonacular.com/cdn/equipment_100x100/ladle.jpg" },
+    { id: 8, name: "Garlic Press", image: "https://spoonacular.com/cdn/equipment_100x100/garlic-press.jpg" },
+    { id: 9, name: "Can Opener", image: "https://spoonacular.com/cdn/equipment_100x100/can-opener.jpg" },
+    { id: 10, name: "Mixing Bowl", image: "https://spoonacular.com/cdn/equipment_100x100/mixing-bowl.jpg" },
+    { id: 11, name: "Whisk", image: "https://spoonacular.com/cdn/equipment_100x100/whisk.jpg" },
+    { id: 12, name: "Tongs", image: "https://spoonacular.com/cdn/equipment_100x100/tongs.jpg" },
+    { id: 13, name: "Spatula", image: "https://spoonacular.com/cdn/equipment_100x100/spatula.jpg" },
+    { id: 14, name: "Grater", image: "https://spoonacular.com/cdn/equipment_100x100/grater.jpg" },
+    { id: 15, name: "Peeler", image: "https://spoonacular.com/cdn/equipment_100x100/peeler.jpg" },
+];
+
+// Helper function to generate unique ingredients for each recipe
+const generateIngredients = (recipeId: string, count: number) => {
+    // Use recipe ID to create a deterministic seed for consistent ingredient selection
+    const seed = recipeId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const shuffled = [...sampleIngredients].sort((a, b) => {
+        const aHash = (a.id + seed) % sampleIngredients.length;
+        const bHash = (b.id + seed) % sampleIngredients.length;
+        return aHash - bHash;
+    });
+    return shuffled.slice(0, count);
+};
+
+// Helper function to generate unique equipment for each recipe
+const generateEquipment = (recipeId: string, count: number) => {
+    // Use recipe ID to create a deterministic seed for consistent equipment selection
+    const seed = recipeId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const shuffled = [...sampleEquipment].sort((a, b) => {
+        const aHash = (a.id + seed) % sampleEquipment.length;
+        const bHash = (b.id + seed) % sampleEquipment.length;
+        return aHash - bHash;
+    });
+    return shuffled.slice(0, count);
 };
 
 // Helper function to generate flipKey arrays and diet IDs based on product properties
@@ -71,6 +137,10 @@ const productData: ProductItem[] = [
     {
         id: "shirt-1",
         ...generateFlipKeyAndDiets(35, 485, true, 3),
+        ingredientCount: 8,
+        ingredients: generateIngredients("shirt-1", 8),
+        equipmentCount: 5,
+        equipment: generateEquipment("shirt-1", 5),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -85,6 +155,10 @@ const productData: ProductItem[] = [
     {
         id: "goggles-1",
         ...generateFlipKeyAndDiets(42, 520, false, 1),
+        ingredientCount: 6,
+        ingredients: generateIngredients("goggles-1", 6),
+        equipmentCount: 4,
+        equipment: generateEquipment("goggles-1", 4),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -99,6 +173,10 @@ const productData: ProductItem[] = [
     {
         id: "shoes-1",
         ...generateFlipKeyAndDiets(28, 445, true, 4),
+        ingredientCount: 12,
+        ingredients: generateIngredients("shoes-1", 12),
+        equipmentCount: 6,
+        equipment: generateEquipment("shoes-1", 6),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -113,6 +191,10 @@ const productData: ProductItem[] = [
     {
         id: "goggles-2",
         ...generateFlipKeyAndDiets(55, 575, false, 0),
+        ingredientCount: 5,
+        ingredients: generateIngredients("goggles-2", 5),
+        equipmentCount: 3,
+        equipment: generateEquipment("goggles-2", 3),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -127,6 +209,10 @@ const productData: ProductItem[] = [
     {
         id: "shirt-2",
         ...generateFlipKeyAndDiets(33, 465, false, 2),
+        ingredientCount: 9,
+        ingredients: generateIngredients("shirt-2", 9),
+        equipmentCount: 4,
+        equipment: generateEquipment("shirt-2", 4),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -141,6 +227,10 @@ const productData: ProductItem[] = [
     {
         id: "shoes-2",
         ...generateFlipKeyAndDiets(47, 510, true, 5),
+        ingredientCount: 15,
+        ingredients: generateIngredients("shoes-2", 15),
+        equipmentCount: 7,
+        equipment: generateEquipment("shoes-2", 7),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -155,6 +245,10 @@ const productData: ProductItem[] = [
     {
         id: "shirt-3",
         ...generateFlipKeyAndDiets(25, 420, false, 2),
+        ingredientCount: 7,
+        ingredients: generateIngredients("shirt-3", 7),
+        equipmentCount: 3,
+        equipment: generateEquipment("shirt-3", 3),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -169,6 +263,10 @@ const productData: ProductItem[] = [
     {
         id: "shoes-3",
         ...generateFlipKeyAndDiets(58, 590, false, 3),
+        ingredientCount: 11,
+        ingredients: generateIngredients("shoes-3", 11),
+        equipmentCount: 5,
+        equipment: generateEquipment("shoes-3", 5),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -183,6 +281,10 @@ const productData: ProductItem[] = [
     {
         id: "goggles-3",
         ...generateFlipKeyAndDiets(39, 495, true, 1),
+        ingredientCount: 10,
+        ingredients: generateIngredients("goggles-3", 10),
+        equipmentCount: 4,
+        equipment: generateEquipment("goggles-3", 4),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -196,15 +298,6 @@ const productData: ProductItem[] = [
     }
 ];
 
-// Sample users data for the avatars
-const sampleUsers = [
-    { id: 1, name: "Sarah Chen", image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face" },
-    { id: 2, name: "Mike Johnson", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" },
-    { id: 3, name: "Emma Wilson", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face" },
-    { id: 4, name: "David Brown", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" },
-    { id: 5, name: "Lisa Garcia", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face" },
-    { id: 6, name: "Tom Anderson", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face" },
-];
 
 export const FlipRevealDemo = () => {
     const [key, setKey] = useState("all");
@@ -403,13 +496,31 @@ export const FlipRevealDemo = () => {
                                             <p className="mt-2 text-zinc-500 dark:text-zinc-500">
                                                 {product.description}
                                             </p>
-                                            <div className="mt-4 overflow-visible">
-                                                <UserAvatars
-                                                    users={sampleUsers}
-                                                    size={40}
-                                                    maxVisible={4}
-                                                    className="justify-start"
-                                                    tooltipPlacement="top"
+                                            <div className="mt-4 flex gap-6 overflow-visible">
+                                                <div className="flex-1">
+                                                    <UserAvatars
+                                                        users={product.ingredients}
+                                                        size={60}
+                                                        maxVisible={4}
+                                                        className="justify-start"
+                                                        tooltipPlacement="top"
+                                                    />
+                                                </div>
+                                                <div className="flex-1">
+                                                    <UserAvatars
+                                                        users={product.equipment}
+                                                        size={60}
+                                                        maxVisible={4}
+                                                        className="justify-start"
+                                                        tooltipPlacement="top"
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div className="mt-6 flex justify-center">
+                                                <FlipButton
+                                                    frontText="Let's cook!"
+                                                    backText="Grab your apron"
+                                                    className="h-12 px-8 text-base font-semibold"
                                                 />
                                             </div>
                                         </MorphingDialogDescription>
