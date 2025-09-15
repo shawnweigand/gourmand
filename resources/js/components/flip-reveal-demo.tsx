@@ -15,7 +15,11 @@ import {
   MorphingDialogDescription,
   MorphingDialogContainer,
 } from "@/components/ui/morphing-dialog";
-import { PlusIcon } from "lucide-react";
+import { PlusIcon, Clock, Flame, Utensils, Star, X } from "lucide-react";
+import { SourceBadge } from "@/components/ui/source-badge";
+import { UserAvatars } from "@/components/ui/user-avatars";
+import { AvatarGroupWithTooltips } from "@/components/ui/avatar-group-with-tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 type ProductItem = {
     id: string;
@@ -25,90 +29,150 @@ type ProductItem = {
     description: string;
     image: string;
     alt: string;
+    cookingTime: number;
+    calories: number;
+    servings: number;
+    dietCount: number;
+    isPopular: boolean;
 };
 
 const productData: ProductItem[] = [
     {
         id: "shirt-1",
         flipKey: "shirt",
-        title: "Premium Cotton Shirt",
-        subtitle: "Classic Collection",
-        description: "Crafted from premium cotton, this shirt offers exceptional comfort and style. Perfect for both casual and semi-formal occasions with its timeless design and superior quality construction.",
-        image: "https://images.unsplash.com/photo-1696086152504-4843b2106ab4?q=80&w=600",
-        alt: "Premium cotton shirt in classic style"
+        title: "One-Pot Pork Cannellini Kale Soup",
+        subtitle: "with Carrot & Lemon",
+        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
+        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
+        alt: "Premium cotton shirt in classic style",
+        cookingTime: 35,
+        calories: 485,
+        servings: 2,
+        dietCount: 3,
+        isPopular: true
     },
     {
         id: "goggles-1",
         flipKey: "goggles",
-        title: "Sport Goggles Pro",
-        subtitle: "Athletic Gear",
-        description: "Professional-grade sport goggles designed for maximum performance. Features anti-fog coating, UV protection, and ergonomic design for comfort during intense activities.",
-        image: "https://images.unsplash.com/photo-1648688135643-2716ec8f4b24?q=80&w=600",
-        alt: "Professional sport goggles with anti-fog coating"
+        title: "One-Pot Pork Cannellini Kale Soup",
+        subtitle: "with Carrot & Lemon",
+        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
+        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
+        alt: "Professional sport goggles with anti-fog coating",
+        cookingTime: 42,
+        calories: 520,
+        servings: 4,
+        dietCount: 1,
+        isPopular: false
     },
     {
         id: "shoes-1",
         flipKey: "shoes",
-        title: "Running Shoes Elite",
-        subtitle: "Performance Footwear",
-        description: "High-performance running shoes engineered for speed and comfort. Advanced cushioning technology and breathable materials provide optimal support for long-distance running.",
-        image: "https://images.unsplash.com/photo-1631984564919-1f6b2313a71c?q=80&w=600",
-        alt: "High-performance running shoes with advanced cushioning"
+        title: "One-Pot Pork Cannellini Kale Soup",
+        subtitle: "with Carrot & Lemon",
+        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
+        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
+        alt: "High-performance running shoes with advanced cushioning",
+        cookingTime: 28,
+        calories: 445,
+        servings: 1,
+        dietCount: 4,
+        isPopular: true
     },
     {
         id: "goggles-2",
         flipKey: "goggles",
-        title: "Racing Goggles X1",
-        subtitle: "Speed Collection",
-        description: "Ultra-lightweight racing goggles built for speed and precision. Streamlined design reduces wind resistance while providing crystal-clear vision at high speeds.",
-        image: "https://images.unsplash.com/photo-1632168844625-b22d7b1053c0?q=80&w=600",
-        alt: "Ultra-lightweight racing goggles for speed"
+        title: "One-Pot Pork Cannellini Kale Soup",
+        subtitle: "with Carrot & Lemon",
+        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
+        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
+        alt: "Ultra-lightweight racing goggles for speed",
+        cookingTime: 55,
+        calories: 575,
+        servings: 3,
+        dietCount: 0,
+        isPopular: false
     },
     {
         id: "shirt-2",
         flipKey: "shirt",
-        title: "Casual Denim Shirt",
-        subtitle: "Weekend Wear",
-        description: "Relaxed fit denim shirt perfect for weekend adventures. Made from soft, breathable denim with a comfortable cut that moves with you throughout the day.",
-        image: "https://images.unsplash.com/photo-1583656346517-4716a62e27b7?q=80&w=600",
-        alt: "Casual denim shirt for weekend wear"
+        title: "One-Pot Pork Cannellini Kale Soup",
+        subtitle: "with Carrot & Lemon",
+        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
+        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
+        alt: "Casual denim shirt for weekend wear",
+        cookingTime: 33,
+        calories: 465,
+        servings: 2,
+        dietCount: 2,
+        isPopular: false
     },
     {
         id: "shoes-2",
         flipKey: "shoes",
-        title: "Basketball Sneakers",
-        subtitle: "Court Performance",
-        description: "Professional basketball sneakers with superior ankle support and court grip. Designed for quick movements and explosive jumps with responsive cushioning.",
-        image: "https://images.unsplash.com/photo-1596480370804-cff0eed14888?q=80&w=600",
-        alt: "Professional basketball sneakers with ankle support"
+        title: "One-Pot Pork Cannellini Kale Soup",
+        subtitle: "with Carrot & Lemon",
+        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
+        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
+        alt: "Professional basketball sneakers with ankle support",
+        cookingTime: 47,
+        calories: 510,
+        servings: 4,
+        dietCount: 5,
+        isPopular: true
     },
     {
         id: "shirt-3",
         flipKey: "shirt",
-        title: "Formal Dress Shirt",
-        subtitle: "Business Collection",
-        description: "Elegant formal shirt crafted for business and special occasions. Premium materials and meticulous tailoring ensure a professional appearance that commands respect.",
-        image: "https://images.unsplash.com/photo-1740711152088-88a009e877bb?q=80&w=600",
-        alt: "Elegant formal dress shirt for business"
+        title: "One-Pot Pork Cannellini Kale Soup",
+        subtitle: "with Carrot & Lemon",
+        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
+        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
+        alt: "Elegant formal dress shirt for business",
+        cookingTime: 25,
+        calories: 420,
+        servings: 1,
+        dietCount: 2,
+        isPopular: false
     },
     {
         id: "shoes-3",
         flipKey: "shoes",
-        title: "Trail Running Shoes",
-        subtitle: "Outdoor Adventure",
-        description: "Rugged trail running shoes built for off-road adventures. Aggressive tread pattern and durable construction provide stability and grip on challenging terrain.",
-        image: "https://images.unsplash.com/photo-1696086152508-1711cc7bcc9d?q=80&w=600",
-        alt: "Rugged trail running shoes for outdoor adventures"
+        title: "One-Pot Pork Cannellini Kale Soup",
+        subtitle: "with Carrot & Lemon",
+        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
+        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
+        alt: "Rugged trail running shoes for outdoor adventures",
+        cookingTime: 58,
+        calories: 590,
+        servings: 3,
+        dietCount: 3,
+        isPopular: false
     },
     {
         id: "goggles-3",
         flipKey: "goggles",
-        title: "Swimming Goggles Pro",
-        subtitle: "Aquatic Sports",
-        description: "Competition-grade swimming goggles with anti-fog technology and hydrodynamic design. Perfect for competitive swimming and training sessions.",
-        image: "https://images.unsplash.com/photo-1684790369514-f292d2dffc11?q=80&w=600",
-        alt: "Competition-grade swimming goggles"
+        title: "One-Pot Pork Cannellini Kale Soup",
+        subtitle: "with Carrot & Lemon",
+        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
+        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
+        alt: "Competition-grade swimming goggles",
+        cookingTime: 39,
+        calories: 495,
+        servings: 2,
+        dietCount: 1,
+        isPopular: true
     }
+];
+
+// Sample users data for the avatars
+const sampleUsers = [
+    { id: 1, name: "Sarah Chen", image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face" },
+    { id: 2, name: "Mike Johnson", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" },
+    { id: 3, name: "Emma Wilson", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face" },
+    { id: 4, name: "David Brown", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face" },
+    { id: 5, name: "Lisa Garcia", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face" },
+    { id: 6, name: "Tom Anderson", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face" },
 ];
 
 export const FlipRevealDemo = () => {
@@ -150,27 +214,70 @@ export const FlipRevealDemo = () => {
                                 }}
                                 className="flex w-full flex-col overflow-hidden border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900"
                             >
-                                <MorphingDialogImage
-                                    src={product.image}
-                                    alt={product.alt}
-                                    className="h-80 w-full object-cover"
-                                />
-                                <div className="flex flex-grow flex-row items-end justify-between p-6">
-                                    <div className="flex-1 min-w-0">
-                                        <MorphingDialogTitle className="text-zinc-950 dark:text-zinc-50 text-base font-semibold truncate">
-                                            {product.title}
-                                        </MorphingDialogTitle>
-                                        <MorphingDialogSubtitle className="text-zinc-700 dark:text-zinc-400 text-sm truncate">
-                                            {product.subtitle}
-                                        </MorphingDialogSubtitle>
+                                <div className="relative">
+                                    <MorphingDialogImage
+                                        src={product.image}
+                                        alt={product.alt}
+                                        className="h-80 w-full object-cover"
+                                    />
+                                    <div className="absolute top-3 left-3">
+                                        <AvatarGroupWithTooltips count={product.dietCount} />
                                     </div>
-                                    <button
-                                        type="button"
-                                        className="relative ml-3 flex h-10 w-10 shrink-0 scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98] dark:border-zinc-50/10 dark:bg-zinc-900 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:focus-visible:ring-zinc-500"
-                                        aria-label="Open dialog"
-                                    >
-                                        <PlusIcon size={16} />
-                                    </button>
+                                    {product.isPopular && (
+                                        <div className="absolute top-3 right-3">
+                                            <TooltipProvider delayDuration={300}>
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
+                                                            <Star size={16} className="text-white fill-white" />
+                                                        </div>
+                                                    </TooltipTrigger>
+                                                    <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
+                                                        Popular
+                                                    </TooltipContent>
+                                                </Tooltip>
+                                            </TooltipProvider>
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="flex flex-grow flex-col p-6">
+                                    <div className="flex flex-row items-start justify-between mb-2">
+                                        <SourceBadge
+                                            displayText="HelloFresh"
+                                            url="https://www.hellofresh.com/recipes/one-pot-pork-cannellini-kale-soup-63694f59bcf4f3708101fc13"
+                                        />
+                                        <button
+                                            type="button"
+                                            className="relative flex h-8 w-8 shrink-0 scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98] dark:border-zinc-50/10 dark:bg-zinc-900 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:focus-visible:ring-zinc-500"
+                                            aria-label="Open dialog"
+                                        >
+                                            <PlusIcon size={14} />
+                                        </button>
+                                    </div>
+                                    <div className="flex flex-col">
+                                        <div className="flex-1 min-w-0">
+                                            <MorphingDialogTitle className="text-zinc-950 dark:text-zinc-50 text-base font-semibold truncate">
+                                                {product.title}
+                                            </MorphingDialogTitle>
+                                            <MorphingDialogSubtitle className="text-zinc-700 dark:text-zinc-400 text-sm truncate">
+                                                {product.subtitle}
+                                            </MorphingDialogSubtitle>
+                                            <div className="flex items-center gap-3 mt-1">
+                                                <div className="flex items-center gap-1.5">
+                                                    <Clock size={16} className="text-zinc-500" />
+                                                    <span className="text-sm text-zinc-500 font-bold">{product.cookingTime} min</span>
+                                                </div>
+                                                <div className="flex items-center gap-1.5">
+                                                    <Flame size={16} className="text-orange-500" />
+                                                    <span className="text-sm text-zinc-500 font-bold">{product.calories} cal</span>
+                                                </div>
+                                                <div className="flex items-center gap-1.5">
+                                                    <Utensils size={16} className="text-zinc-500" />
+                                                    <span className="text-sm text-zinc-500 font-bold">{product.servings} serving{product.servings !== 1 ? 's' : ''}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </MorphingDialogTrigger>
                             <MorphingDialogContainer>
@@ -178,20 +285,67 @@ export const FlipRevealDemo = () => {
                                     style={{
                                         borderRadius: "24px",
                                     }}
-                                    className="pointer-events-auto relative flex h-auto w-full flex-col overflow-hidden border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900 sm:w-[500px]"
+                                    className="pointer-events-auto relative flex h-auto w-full flex-col overflow-visible border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900 sm:w-[500px]"
                                 >
+                                <div className="relative h-full w-full">
                                     <MorphingDialogImage
                                         src={product.image}
                                         alt={product.alt}
-                                        className="h-full w-full"
+                                        className="h-full w-full rounded-t-3xl"
                                     />
+                                    <div className="absolute top-4 left-4">
+                                        <AvatarGroupWithTooltips count={product.dietCount} />
+                                    </div>
+                                    {product.isPopular && (
+                                        <div className="absolute top-4 right-4">
+                                            <TooltipProvider delayDuration={300}>
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
+                                                            <Star size={18} className="text-white fill-white" />
+                                                        </div>
+                                                    </TooltipTrigger>
+                                                    <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
+                                                        Popular
+                                                    </TooltipContent>
+                                                </Tooltip>
+                                            </TooltipProvider>
+                                        </div>
+                                    )}
+                                </div>
                                     <div className="p-6">
+                                        <div className="flex flex-row items-center justify-between mb-3">
+                                            <SourceBadge
+                                                displayText="HelloFresh"
+                                                url="https://www.hellofresh.com/recipes/one-pot-pork-cannellini-kale-soup-63694f59bcf4f3708101fc13"
+                                            />
+                                            <MorphingDialogClose
+                                                className="relative flex h-8 w-8 shrink-0 scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98] dark:border-zinc-50/10 dark:bg-zinc-900 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:focus-visible:ring-zinc-500 -mt-10"
+                                                aria-label="Close dialog"
+                                            >
+                                                <X size={14} />
+                                            </MorphingDialogClose>
+                                        </div>
                                         <MorphingDialogTitle className="text-2xl text-zinc-950 dark:text-zinc-50">
                                             {product.title}
                                         </MorphingDialogTitle>
                                         <MorphingDialogSubtitle className="text-zinc-700 dark:text-zinc-400">
                                             {product.subtitle}
                                         </MorphingDialogSubtitle>
+                                        <div className="flex items-center gap-4 mt-2">
+                                            <div className="flex items-center gap-2">
+                                                <Clock size={18} className="text-zinc-500" />
+                                                <span className="text-base text-zinc-500 font-bold">{product.cookingTime} min</span>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Flame size={18} className="text-orange-500" />
+                                                <span className="text-base text-zinc-500 font-bold">{product.calories} cal</span>
+                                            </div>
+                                            <div className="flex items-center gap-2">
+                                                <Utensils size={18} className="text-zinc-500" />
+                                                <span className="text-base text-zinc-500 font-bold">{product.servings} serving{product.servings !== 1 ? 's' : ''}</span>
+                                            </div>
+                                        </div>
                                         <MorphingDialogDescription
                                             disableLayoutAnimation
                                             variants={{
@@ -203,17 +357,17 @@ export const FlipRevealDemo = () => {
                                             <p className="mt-2 text-zinc-500 dark:text-zinc-500">
                                                 {product.description}
                                             </p>
-                                            <a
-                                                className="mt-2 inline-flex text-zinc-500 underline"
-                                                href="#"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                            >
-                                                Learn more
-                                            </a>
+                                            <div className="mt-4 overflow-visible">
+                                                <UserAvatars
+                                                    users={sampleUsers}
+                                                    size={40}
+                                                    maxVisible={4}
+                                                    className="justify-start"
+                                                    tooltipPlacement="top"
+                                                />
+                                            </div>
                                         </MorphingDialogDescription>
                                     </div>
-                                    <MorphingDialogClose className="text-zinc-50" />
                                 </MorphingDialogContent>
                             </MorphingDialogContainer>
                         </MorphingDialog>
