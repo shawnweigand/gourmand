@@ -23,7 +23,8 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 
 type ProductItem = {
     id: string;
-    flipKey: string;
+    flipKey: string[];
+    dietIds: string[];
     title: string;
     subtitle: string;
     description: string;
@@ -36,10 +37,40 @@ type ProductItem = {
     isPopular: boolean;
 };
 
+// Helper function to generate flipKey arrays and diet IDs based on product properties
+const generateFlipKeyAndDiets = (cookingTime: number, calories: number, isPopular: boolean, dietCount: number) => {
+    const flipKey: string[] = [];
+
+    // Add diet tags based on dietCount (using the same diet IDs from avatar-group-with-tooltip)
+    const dietTags = ["vegan", "vegetarian", "keto", "dairy-free", "gluten-free"];
+    const selectedDiets = dietTags.slice(0, dietCount);
+    flipKey.push(...selectedDiets);
+
+    // Add popular tag
+    if (isPopular) {
+        flipKey.push("popular");
+    }
+
+    // Add time-based tags
+    if (cookingTime < 30) {
+        flipKey.push("under-30-min");
+    }
+
+    // Add calorie-based tags
+    if (calories < 500) {
+        flipKey.push("under-500-cal");
+    }
+
+    return {
+        flipKey,
+        dietIds: selectedDiets
+    };
+};
+
 const productData: ProductItem[] = [
     {
         id: "shirt-1",
-        flipKey: "shirt",
+        ...generateFlipKeyAndDiets(35, 485, true, 3),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -53,7 +84,7 @@ const productData: ProductItem[] = [
     },
     {
         id: "goggles-1",
-        flipKey: "goggles",
+        ...generateFlipKeyAndDiets(42, 520, false, 1),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -67,7 +98,7 @@ const productData: ProductItem[] = [
     },
     {
         id: "shoes-1",
-        flipKey: "shoes",
+        ...generateFlipKeyAndDiets(28, 445, true, 4),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -81,7 +112,7 @@ const productData: ProductItem[] = [
     },
     {
         id: "goggles-2",
-        flipKey: "goggles",
+        ...generateFlipKeyAndDiets(55, 575, false, 0),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -95,7 +126,7 @@ const productData: ProductItem[] = [
     },
     {
         id: "shirt-2",
-        flipKey: "shirt",
+        ...generateFlipKeyAndDiets(33, 465, false, 2),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -109,7 +140,7 @@ const productData: ProductItem[] = [
     },
     {
         id: "shoes-2",
-        flipKey: "shoes",
+        ...generateFlipKeyAndDiets(47, 510, true, 5),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -123,7 +154,7 @@ const productData: ProductItem[] = [
     },
     {
         id: "shirt-3",
-        flipKey: "shirt",
+        ...generateFlipKeyAndDiets(25, 420, false, 2),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -137,7 +168,7 @@ const productData: ProductItem[] = [
     },
     {
         id: "shoes-3",
-        flipKey: "shoes",
+        ...generateFlipKeyAndDiets(58, 590, false, 3),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -151,7 +182,7 @@ const productData: ProductItem[] = [
     },
     {
         id: "goggles-3",
-        flipKey: "goggles",
+        ...generateFlipKeyAndDiets(39, 495, true, 1),
         title: "One-Pot Pork Cannellini Kale Soup",
         subtitle: "with Carrot & Lemon",
         description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
@@ -188,14 +219,29 @@ export const FlipRevealDemo = () => {
                 <ToggleGroupItem value="all" className="sm:px-4">
                     All
                 </ToggleGroupItem>
-                <ToggleGroupItem value="shirt" className="sm:px-4">
-                    Shirt
+                <ToggleGroupItem value="popular" className="sm:px-4">
+                    Popular
                 </ToggleGroupItem>
-                <ToggleGroupItem value="goggles" className="sm:px-4">
-                    Goggles
+                <ToggleGroupItem value="under-30-min" className="sm:px-4">
+                    &lt; 30 min
                 </ToggleGroupItem>
-                <ToggleGroupItem value="shoes" className="sm:px-4">
-                    Shoes
+                <ToggleGroupItem value="under-500-cal" className="sm:px-4">
+                    &lt; 500 cal
+                </ToggleGroupItem>
+                <ToggleGroupItem value="vegan" className="sm:px-4">
+                    Vegan
+                </ToggleGroupItem>
+                <ToggleGroupItem value="vegetarian" className="sm:px-4">
+                    Vegetarian
+                </ToggleGroupItem>
+                <ToggleGroupItem value="keto" className="sm:px-4">
+                    Keto
+                </ToggleGroupItem>
+                <ToggleGroupItem value="dairy-free" className="sm:px-4">
+                    Dairy-Free
+                </ToggleGroupItem>
+                <ToggleGroupItem value="gluten-free" className="sm:px-4">
+                    Gluten-Free
                 </ToggleGroupItem>
             </ToggleGroup>
             <FlipReveal className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={[key]} showClass="flex" hideClass="hidden">
@@ -221,7 +267,7 @@ export const FlipRevealDemo = () => {
                                         className="h-80 w-full object-cover"
                                     />
                                     <div className="absolute top-3 left-3">
-                                        <AvatarGroupWithTooltips count={product.dietCount} />
+                                        <AvatarGroupWithTooltips selectedDiets={product.dietIds} />
                                     </div>
                                     {product.isPopular && (
                                         <div className="absolute top-3 right-3">
@@ -294,7 +340,7 @@ export const FlipRevealDemo = () => {
                                         className="h-full w-full rounded-t-3xl"
                                     />
                                     <div className="absolute top-4 left-4">
-                                        <AvatarGroupWithTooltips count={product.dietCount} />
+                                        <AvatarGroupWithTooltips selectedDiets={product.dietIds} />
                                     </div>
                                     {product.isPopular && (
                                         <div className="absolute top-4 right-4">

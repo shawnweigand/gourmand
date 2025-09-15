@@ -14,16 +14,21 @@ const DIET_TAGS = [
 
 interface DietTagsProps {
   count?: number; // 0-5, if not provided will be random
+  selectedDiets?: string[]; // Specific diet IDs to display
 }
 
-export function AvatarGroupWithTooltips({ count }: DietTagsProps) {
+export function AvatarGroupWithTooltips({ count, selectedDiets: propSelectedDiets }: DietTagsProps) {
   const [selectedDiets, setSelectedDiets] = React.useState<string[]>([]);
 
   React.useEffect(() => {
-    const numDiets = count !== undefined ? count : Math.floor(Math.random() * 6); // 0-5
-    const shuffled = [...DIET_TAGS].sort(() => 0.5 - Math.random());
-    setSelectedDiets(shuffled.slice(0, numDiets).map(diet => diet.id));
-  }, [count]);
+    if (propSelectedDiets) {
+      setSelectedDiets(propSelectedDiets);
+    } else {
+      const numDiets = count !== undefined ? count : Math.floor(Math.random() * 6); // 0-5
+      const shuffled = [...DIET_TAGS].sort(() => 0.5 - Math.random());
+      setSelectedDiets(shuffled.slice(0, numDiets).map(diet => diet.id));
+    }
+  }, [count, propSelectedDiets]);
 
   const displayDiets = DIET_TAGS.filter(diet => selectedDiets.includes(diet.id));
 

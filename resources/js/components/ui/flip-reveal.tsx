@@ -9,11 +9,12 @@ import Flip from "gsap/Flip";
 gsap.registerPlugin(Flip);
 
 type FlipRevealItemProps = {
-    flipKey: string;
+    flipKey: string | string[];
 } & ComponentProps<"div">;
 
 export const FlipRevealItem = ({ flipKey, ...props }: FlipRevealItemProps) => {
-    return <div data-flip={flipKey} {...props} />;
+    const flipKeyValue = Array.isArray(flipKey) ? flipKey.join(',') : flipKey;
+    return <div data-flip={flipKeyValue} {...props} />;
 };
 
 type FlipRevealProps = {
@@ -25,7 +26,16 @@ type FlipRevealProps = {
 export const FlipReveal = ({ keys, hideClass = "", showClass = "", ...props }: FlipRevealProps) => {
     const wrapperRef = useRef<HTMLDivElement | null>(null);
 
-    const isShow = (key: string | null) => !!key && (keys.includes("all") || keys.includes(key));
+    const isShow = (key: string | null) => {
+        if (!key) return false;
+        if (keys.includes("all")) return true;
+
+        // Split the comma-separated flipKey back into an array
+        const flipKeyArray = key.split(',');
+
+        // Check if any of the filter keys match any of the flipKey array items
+        return keys.some(filterKey => flipKeyArray.includes(filterKey));
+    };
 
     useGSAP(
         () => {
