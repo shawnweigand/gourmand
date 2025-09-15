@@ -28,6 +28,7 @@ Route::middleware([
 
 // Recipe routes
 Route::resource('recipes', RecipeController::class);
+Route::get('/recipes/{recipe}/instructions/{instruction}', [RecipeController::class, 'instruction'])->name('recipes.instruction');
 
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products
