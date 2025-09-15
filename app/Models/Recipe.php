@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Data\InstructionData;
 use App\Data\NutritionData;
 use App\Data\RecipeData;
+use App\Data\SubStepData;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -83,6 +84,12 @@ class Recipe extends Model
                 ->map(fn ($instruction) => new InstructionData(
                     order: $instruction['order'],
                     step: $instruction['step'],
+                    subSteps: collect($instruction['subSteps'] ?? [])
+                        ->map(fn ($subStep) => new SubStepData(
+                            order: $subStep['order'],
+                            step: $subStep['step'],
+                        ))
+                        ->toArray(),
                 ))
                 ->toArray(),
         );

@@ -21,6 +21,7 @@ import { UserAvatars } from "@/components/ui/user-avatars";
 import { AvatarGroupWithTooltips } from "@/components/ui/avatar-group-with-tooltip";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { FlipButton } from "@/components/ui/flip-button";
+import { Link } from "@inertiajs/react";
 
 type ProductItem = {
     id: string;
@@ -517,11 +518,13 @@ export const FlipRevealDemo = () => {
                                                 </div>
                                             </div>
                                             <div className="mt-6 flex justify-center">
-                                                <FlipButton
-                                                    frontText="Let's cook!"
-                                                    backText="Grab your apron"
-                                                    className="h-12 px-8 text-base font-semibold"
-                                                />
+                                                <Link href={`/recipes/${product.id}`}>
+                                                    <FlipButton
+                                                        frontText="Let's cook!"
+                                                        backText="Grab your apron"
+                                                        className="h-12 px-8 text-base font-semibold"
+                                                    />
+                                                </Link>
                                             </div>
                                         </MorphingDialogDescription>
                                     </div>

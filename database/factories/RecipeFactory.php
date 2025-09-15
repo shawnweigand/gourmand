@@ -33,10 +33,16 @@ class RecipeFactory extends Factory
                 'fat' => fake()->numberBetween(5, 50),
                 'protein' => fake()->numberBetween(10, 60),
             ],
-            'instructions' => collect(range(1, fake()->numberBetween(3, 8)))
+            'instructions' => collect(range(1, fake()->numberBetween(3, 6)))
                 ->map(fn ($order) => [
                     'order' => $order,
                     'step' => fake()->paragraph(2),
+                    'subSteps' => fake()->boolean(30) ? collect(range(1, fake()->numberBetween(2, 4)))
+                        ->map(fn ($subOrder) => [
+                            'order' => $subOrder,
+                            'step' => fake()->sentence(8),
+                        ])
+                        ->toArray() : [],
                 ])
                 ->toArray(),
         ];

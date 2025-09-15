@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\RecipeController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,9 @@ Route::middleware([
         return Inertia::render('dashboard');
     })->name('dashboard');
 });
+
+// Recipe routes
+Route::resource('recipes', RecipeController::class);
 
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products
