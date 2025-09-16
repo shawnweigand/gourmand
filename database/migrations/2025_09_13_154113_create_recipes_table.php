@@ -13,16 +13,23 @@ return new class extends Migration
     {
         Schema::create('recipes', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('spoonacular_id')->unique();
-            $table->string('image');
+            $table->string('slug')->unique();
+            $table->string('source_type');
+            $table->string('source_url');
             $table->string('title');
-            $table->text('summary');
-            $table->string('source');
+            $table->string('subtitle');
             $table->integer('ready_in_minutes');
+            $table->integer('calories');
             $table->integer('servings');
-            $table->json('traits'); // Array of strings
-            $table->json('nutrition'); // Array of objects with calories, carbs, fat, protein
-            $table->json('instructions'); // Array of objects with order and step
+            $table->text('description');
+            $table->string('image');
+            $table->json('equipment'); // Array of objects with name and image
+            $table->json('ingredients'); // Array of objects with name, image, quantity, unit
+            $table->json('diets'); // Array of strings
+            $table->json('allergens'); // Array of strings
+            $table->boolean('popular')->default(false);
+            $table->string('intro_audio')->nullable();
+            $table->json('instructions'); // Array of objects with title, image, substeps
             $table->timestamps();
         });
     }

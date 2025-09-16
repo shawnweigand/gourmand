@@ -17,30 +17,47 @@ class RecipeFactory extends Factory
     public function definition(): array
     {
         return [
-            'spoonacular_id' => fake()->unique()->numberBetween(100000, 999999),
-            'image' => fake()->imageUrl(640, 480, 'food'),
+            'slug' => fake()->unique()->slug(),
+            'source_type' => fake()->randomElement(['website', 'book', 'magazine', 'video', 'app']),
+            'source_url' => fake()->url(),
             'title' => fake()->words(3, true),
-            'summary' => fake()->paragraph(3),
-            'source' => fake()->url(),
-            'ready_in_minutes' => fake()->numberBetween(15, 60),
+            'subtitle' => fake()->sentence(6),
+            'ready_in_minutes' => fake()->numberBetween(15, 120),
+            'calories' => fake()->numberBetween(200, 800),
             'servings' => fake()->numberBetween(1, 8),
-            'traits' => fake()->randomElements([
-                'vegetarian', 'vegan', 'glutenFree', 'dairyFree', 'veryPopular'
-            ], fake()->numberBetween(1, 5)),
-            'nutrition' => [
-                'calories' => fake()->numberBetween(200, 800),
-                'carbs' => fake()->numberBetween(10, 100),
-                'fat' => fake()->numberBetween(5, 50),
-                'protein' => fake()->numberBetween(10, 60),
-            ],
-            'instructions' => collect(range(1, fake()->numberBetween(3, 6)))
-                ->map(fn ($order) => [
-                    'order' => $order,
-                    'step' => fake()->paragraph(2),
-                    'subSteps' => fake()->boolean(30) ? collect(range(1, fake()->numberBetween(2, 4)))
-                        ->map(fn ($subOrder) => [
-                            'order' => $subOrder,
-                            'step' => fake()->sentence(8),
+            'description' => fake()->paragraph(3),
+            'image' => fake()->imageUrl(640, 480, 'food'),
+            'equipment' => collect(range(1, fake()->numberBetween(2, 5)))
+                ->map(fn () => [
+                    'name' => fake()->words(2, true),
+                    'image' => fake()->imageUrl(200, 200, 'kitchen'),
+                ])
+                ->toArray(),
+            'ingredients' => collect(range(1, fake()->numberBetween(5, 12)))
+                ->map(fn () => [
+                    'name' => fake()->words(2, true),
+                    'image' => fake()->imageUrl(100, 100, 'food'),
+                    'quantity' => fake()->numberBetween(1, 4) . fake()->randomElement(['', '.5', '.25', '.75']),
+                    'unit' => fake()->randomElement(['cup', 'tbsp', 'tsp', 'oz', 'lb', 'g', 'ml', 'piece', 'slice']),
+                ])
+                ->toArray(),
+            'diets' => fake()->randomElements([
+                'vegetarian', 'vegan', 'gluten-free', 'dairy-free', 'keto', 'paleo', 'low-carb', 'high-protein'
+            ], fake()->numberBetween(0, 3)),
+            'allergens' => fake()->randomElements([
+                'nuts', 'dairy', 'eggs', 'soy', 'wheat', 'fish', 'shellfish'
+            ], fake()->numberBetween(0, 2)),
+            'popular' => fake()->boolean(20),
+            'intro_audio' => fake()->boolean(30) ? fake()->url() : null,
+            'instructions' => collect(range(1, fake()->numberBetween(3, 8)))
+                ->map(fn () => [
+                    'title' => fake()->words(3, true),
+                    'image' => fake()->imageUrl(400, 300, 'cooking'),
+                    'substeps' => fake()->boolean(40) ? collect(range(1, fake()->numberBetween(2, 5)))
+                        ->map(fn () => [
+                            'uuid' => fake()->uuid(),
+                            'video' => fake()->url(),
+                            'audio' => fake()->url(),
                         ])
                         ->toArray() : [],
                 ])

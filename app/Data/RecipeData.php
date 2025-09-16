@@ -8,16 +8,28 @@ use Spatie\LaravelData\Data;
 class RecipeData extends Data
 {
     public function __construct(
-        public int $spoonacular_id,
-        public string $image,
+        public string $slug,
+        public string $source_type,
+        public string $source_url,
         public string $title,
-        public string $summary,
-        public string $source,
+        public string $subtitle,
         public int $ready_in_minutes,
+        public int $calories,
         public int $servings,
+        public string $description,
+        public string $image,
+        /** @var array<EquipmentData> */
+        #[DataCollectionOf(EquipmentData::class)]
+        public array $equipment,
+        /** @var array<IngredientData> */
+        #[DataCollectionOf(IngredientData::class)]
+        public array $ingredients,
         /** @var array<string> */
-        public array $traits,
-        public NutritionData $nutrition,
+        public array $diets,
+        /** @var array<string> */
+        public array $allergens,
+        public bool $popular,
+        public ?string $intro_audio,
         /** @var array<InstructionData> */
         #[DataCollectionOf(InstructionData::class)]
         public array $instructions,

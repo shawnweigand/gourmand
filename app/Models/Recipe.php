@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
+use App\Data\EquipmentData;
+use App\Data\IngredientData;
 use App\Data\InstructionData;
-use App\Data\NutritionData;
 use App\Data\RecipeData;
 use App\Data\SubStepData;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -21,15 +22,22 @@ class Recipe extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'spoonacular_id',
-        'image',
+        'slug',
+        'source_type',
+        'source_url',
         'title',
-        'summary',
-        'source',
+        'subtitle',
         'ready_in_minutes',
+        'calories',
         'servings',
-        'traits',
-        'nutrition',
+        'description',
+        'image',
+        'equipment',
+        'ingredients',
+        'diets',
+        'allergens',
+        'popular',
+        'intro_audio',
         'instructions',
     ];
 
@@ -41,22 +49,26 @@ class Recipe extends Model
     protected function casts(): array
     {
         return [
-            'spoonacular_id' => 'integer',
             'ready_in_minutes' => 'integer',
+            'calories' => 'integer',
             'servings' => 'integer',
-            'traits' => 'array',
-            'nutrition' => 'array',
+            'equipment' => 'array',
+            'ingredients' => 'array',
+            'diets' => 'array',
+            'allergens' => 'array',
+            'popular' => 'boolean',
             'instructions' => 'array',
         ];
     }
 
     /**
-     * Get the ingredients for the recipe.
+     * Get the users for the recipe.
      */
-    public function ingredients(): BelongsToMany
+    public function users(): BelongsToMany
     {
-        return $this->belongsToMany(Ingredient::class, 'ingredient_recipe')
-            ->withPivot('amount', 'units')
+        return $this->belongsToMany(User::class, 'user_recipe')
+            ->using(UserRecipe::class)
+            ->withPivot('unlocked', 'expiration')
             ->withTimestamps();
     }
 
@@ -66,28 +78,43 @@ class Recipe extends Model
     public function toData(): RecipeData
     {
         return new RecipeData(
-            spoonacular_id: $this->spoonacular_id,
-            image: $this->image,
+            slug: $this->slug,
+            source_type: $this->source_type,
+            source_url: $this->source_url,
             title: $this->title,
-            summary: $this->summary,
-            source: $this->source,
+            subtitle: $this->subtitle,
             ready_in_minutes: $this->ready_in_minutes,
+            calories: $this->calories,
             servings: $this->servings,
-            traits: $this->traits,
-            nutrition: new NutritionData(
-                calories: $this->nutrition['calories'],
-                carbs: $this->nutrition['carbs'],
-                fat: $this->nutrition['fat'],
-                protein: $this->nutrition['protein'],
-            ),
+            description: $this->description,
+            image: $this->image,
+            equipment: collect($this->equipment)
+                ->map(fn ($equipment) => new EquipmentData(
+                    name: $equipment['name'],
+                    image: $equipment['image'],
+                ))
+                ->toArray(),
+            ingredients: collect($this->ingredients)
+                ->map(fn ($ingredient) => new IngredientData(
+                    name: $ingredient['name'],
+                    image: $ingredient['image'],
+                    quantity: $ingredient['quantity'],
+                    unit: $ingredient['unit'],
+                ))
+                ->toArray(),
+            diets: $this->diets,
+            allergens: $this->allergens,
+            popular: $this->popular,
+            intro_audio: $this->intro_audio,
             instructions: collect($this->instructions)
                 ->map(fn ($instruction) => new InstructionData(
-                    order: $instruction['order'],
-                    step: $instruction['step'],
-                    subSteps: collect($instruction['subSteps'] ?? [])
-                        ->map(fn ($subStep) => new SubStepData(
-                            order: $subStep['order'],
-                            step: $subStep['step'],
+                    title: $instruction['title'],
+                    image: $instruction['image'],
+                    substeps: collect($instruction['substeps'] ?? [])
+                        ->map(fn ($substep) => new SubStepData(
+                            uuid: $substep['uuid'],
+                            video: $substep['video'],
+                            audio: $substep['audio'],
                         ))
                         ->toArray(),
                 ))

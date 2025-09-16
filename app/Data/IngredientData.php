@@ -7,9 +7,9 @@ use Spatie\LaravelData\Data;
 class IngredientData extends Data
 {
     public function __construct(
-        public int $spoonacular_id,
+        public string $name,
         public string $image,
-        public string $title,
-        public string $aisle,
+        public string $quantity,
+        public string $unit,
     ) {}
 }

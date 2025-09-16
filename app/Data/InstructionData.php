@@ -8,10 +8,10 @@ use Spatie\LaravelData\Data;
 class InstructionData extends Data
 {
     public function __construct(
-        public int $order,
-        public string $step,
+        public string $title,
+        public string $image,
         /** @var array<SubStepData> */
         #[DataCollectionOf(SubStepData::class)]
-        public array $subSteps = [],
+        public array $substeps = [],
     ) {}
 }

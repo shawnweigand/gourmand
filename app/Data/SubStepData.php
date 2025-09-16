@@ -7,7 +7,8 @@ use Spatie\LaravelData\Data;
 class SubStepData extends Data
 {
     public function __construct(
-        public int $order,
-        public string $step,
+        public string $uuid,
+        public string $video,
+        public string $audio,
     ) {}
 }

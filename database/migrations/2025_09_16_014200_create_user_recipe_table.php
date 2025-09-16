@@ -11,15 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('ingredient_recipe', function (Blueprint $table) {
+        Schema::create('user_recipe', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->foreignId('recipe_id')->constrained()->onDelete('cascade');
-            $table->foreignId('ingredient_id')->constrained()->onDelete('cascade');
-            $table->decimal('amount', 8, 1);
-            $table->string('units');
+            $table->boolean('unlocked')->default(false);
+            $table->timestamp('expiration')->nullable();
             $table->timestamps();
 
-            $table->unique(['recipe_id', 'ingredient_id']);
+            $table->unique(['user_id', 'recipe_id']);
         });
     }
 
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('ingredient_recipe');
+        Schema::dropIfExists('user_recipe');
     }
 };
