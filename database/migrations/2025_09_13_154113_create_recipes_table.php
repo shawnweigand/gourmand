@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('recipes', function (Blueprint $table) {
             $table->id();
             $table->string('slug')->unique();
-            $table->string('source_type');
-            $table->string('source_url');
+            $table->string('source_type')->nullable();
+            $table->string('source_url')->nullable();
             $table->string('title');
             $table->string('subtitle');
             $table->integer('ready_in_minutes');
@@ -27,9 +27,9 @@ return new class extends Migration
             $table->json('ingredients'); // Array of objects with name, image, quantity, unit
             $table->json('diets'); // Array of strings
             $table->json('allergens'); // Array of strings
-            $table->boolean('popular')->default(false);
+            $table->string('trait')->nullable();
             $table->string('intro_audio')->nullable();
-            $table->json('instructions'); // Array of objects with title, image, substeps
+            $table->json('instructions'); // Array of objects with title, image, substeps (substeps have uuid, text, video, audio)
             $table->timestamps();
         });
     }

@@ -18,7 +18,10 @@ class RecipeSeeder extends Seeder
             'pot' => 'https://spoonacular.com/cdn/equipment_100x100/pot.jpg',
             'name' => 'https://spoonacular.com/cdn/equipment_100x100/mixing-bowl.jpg',
             'frying-pan' => 'https://spoonacular.com/cdn/equipment_100x100/pan.jpg',
-            'colander' => 'https://spoonacular.com/cdn/equipment_100x100/colander.jpg'
+            'colander' => 'https://spoonacular.com/cdn/equipment_100x100/colander.jpg',
+            'mixing-bowl' => 'https://spoonacular.com/cdn/equipment_100x100/mixing-bowl.jpg',
+            'microwave' => 'https://spoonacular.com/cdn/equipment_100x100/microwave.jpg',
+            'paper-towel' => 'https://spoonacular.com/cdn/equipment_100x100/paper-towel.jpg',
         ];
 
         $ingredientImages = [
@@ -33,6 +36,14 @@ class RecipeSeeder extends Seeder
             'parsley' => 'https://img.spoonacular.com/ingredients_100x100/parsley.jpg',
             'red-pepper-flakes' => 'https://img.spoonacular.com/ingredients_100x100/red-pepper-flakes.jpg',
             'dried-herbs' => 'https://img.spoonacular.com/ingredients_100x100/dried-herbs.png',
+            'chicken-breast' => 'https://img.spoonacular.com/ingredients_100x100/chicken-breast.jpg',
+            'flour-tortilla' => 'https://img.spoonacular.com/ingredients_100x100/flour-tortilla.jpg',
+            'kale' => 'https://img.spoonacular.com/ingredients_100x100/kale.jpg',
+            'tahini-sauce' => 'https://img.spoonacular.com/ingredients_100x100/tahini-sauce.jpg',
+            'feta' => 'https://img.spoonacular.com/ingredients_100x100/feta.jpg',
+            'honey' => 'https://img.spoonacular.com/ingredients_100x100/honey.jpg',
+            'spice-blend' => 'https://img.spoonacular.com/ingredients_100x100/spice-blend.jpg',
+            'dried-cherries' => 'https://img.spoonacular.com/ingredients_100x100/dried-cherries.jpg',
         ];
 
         $recipes = [
@@ -133,175 +144,207 @@ class RecipeSeeder extends Seeder
                         'unit' => 'tsp.'
                     ]
                 ],
-                'diets' => ['vegetarian'],
-                'allergens' => ['eggs', 'dairy', 'wheat'],
-                'popular' => true,
+                'diets' => [],
+                'allergens' => ['milk', 'wheat'],
+                'trait' => 'popular',
                 'intro_audio' => 'https://example.com/audio/chocolate-chip-cookies-intro.mp3',
                 'instructions' => [
                     [
-                        'title' => 'Mix Dry Ingredients',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
+                        'title' => 'Cook Pasta',
+                        'image' => 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440001',
-                                'video' => 'https://example.com/video/mix-dry-ingredients.mp4',
-                                'audio' => 'https://example.com/audio/mix-dry-ingredients.mp3'
+                                'uuid' => '550e8400-e29b-41d4-a716-446655440101',
+                                'text' => 'Bring 8 cups of salted water to a boil. Add rigatoni and cook until al dente, 11-13 minutes. Reserve 1/2 cup pasta water, then drain.',
+                                'video' => 'https://example.com/video/cook-pasta.mp4',
+                                'audio' => 'https://example.com/audio/cook-pasta.mp3'
                             ]
                         ]
                     ],
                     [
-                        'title' => 'Cream Butter and Sugars',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
+                        'title' => 'Prepare Ingredients',
+                        'image' => 'https://images.unsplash.com/photo-1617196031431-0c21a7d556ec?w=400&h=300&fit=crop',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440002',
-                                'video' => 'https://example.com/video/cream-butter.mp4',
-                                'audio' => 'https://example.com/audio/cream-butter.mp3'
+                                'uuid' => '550e8400-e29b-41d4-a716-446655440102',
+                                'text' => 'Chop parsley, mince shallot, and mix half the parsley with ricotta, salt, and pepper. Remove sausage from casing if needed.',
+                                'video' => 'https://example.com/video/prepare-ingredients.mp4',
+                                'audio' => 'https://example.com/audio/prepare-ingredients.mp3'
                             ]
                         ]
                     ],
                     [
-                        'title' => 'Add Eggs and Vanilla',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
-                        'substeps' => []
-                    ],
-                    [
-                        'title' => 'Fold in Chocolate Chips',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
+                        'title' => 'Cook Sausage',
+                        'image' => 'https://images.unsplash.com/photo-1603073584290-310ef2b44120?w=400&h=300&fit=crop',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440003',
-                                'video' => 'https://example.com/video/fold-chocolate-chips.mp4',
-                                'audio' => 'https://example.com/audio/fold-chocolate-chips.mp3'
+                                'uuid' => '550e8400-e29b-41d4-a716-446655440103',
+                                'text' => 'Heat 2 tsp. olive oil in a large pan over medium-high. Add sausage and half the red pepper flakes. Cook until browned and fully cooked, 4-6 minutes. Stir in shallots and cook 1-2 minutes more.',
+                                'video' => 'https://example.com/video/cook-sausage.mp4',
+                                'audio' => 'https://example.com/audio/cook-sausage.mp3'
                             ]
                         ]
                     ],
                     [
-                        'title' => 'Bake and Cool',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
-                        'substeps' => []
+                        'title' => 'Make Sauce',
+                        'image' => 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400&h=300&fit=crop',
+                        'substeps' => [
+                            [
+                                'uuid' => '550e8400-e29b-41d4-a716-446655440104',
+                                'text' => 'Add tomato sauce, pesto, and Italian seasoning. Simmer 3-5 minutes, adding pasta water as needed. Stir in crème fraîche, parsley, salt, and pepper.',
+                                'video' => 'https://example.com/video/make-sauce.mp4',
+                                'audio' => 'https://example.com/audio/make-sauce.mp3'
+                            ]
+                        ]
+                    ],
+                    [
+                        'title' => 'Combine Pasta and Sauce',
+                        'image' => 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&h=300&fit=crop',
+                        'substeps' => [
+                            [
+                                'uuid' => '550e8400-e29b-41d4-a716-446655440105',
+                                'text' => 'Add cooked pasta to the pan. Toss until coated and heated through, 2-3 minutes. Stir in Parmesan.',
+                                'video' => 'https://example.com/video/combine-pasta.mp4',
+                                'audio' => 'https://example.com/audio/combine-pasta.mp3'
+                            ]
+                        ]
+                    ],
+                    [
+                        'title' => 'Plate and Garnish',
+                        'image' => 'https://images.unsplash.com/photo-1603073584290-310ef2b44120?w=400&h=300&fit=crop',
+                        'substeps' => [
+                            [
+                                'uuid' => '550e8400-e29b-41d4-a716-446655440106',
+                                'text' => 'Plate pasta and top with ricotta mixture. Garnish with parsley and remaining red pepper flakes to taste.',
+                                'video' => 'https://example.com/video/plate-and-garnish.mp4',
+                                'audio' => 'https://example.com/audio/plate-and-garnish.mp3'
+                            ]
+                        ]
                     ]
                 ]
             ],
             [
-                'slug' => 'mediterranean-quinoa-bowl',
-                'source_type' => 'book',
-                'source_url' => 'https://example.com/mediterranean-quinoa-bowl',
-                'title' => 'Mediterranean Quinoa Bowl',
-                'subtitle' => 'Fresh, healthy, and packed with Mediterranean flavors',
-                'ready_in_minutes' => 25,
-                'calories' => 320,
-                'servings' => 4,
-                'description' => 'A nutritious and colorful quinoa bowl featuring fresh vegetables, herbs, and a tangy lemon dressing. Perfect for a light lunch or dinner.',
-                'image' => 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=640&h=480&fit=crop',
+                'slug' => 'chicken-feta-baby-kale-wraps',
+                'source_type' => 'Home Chef',
+                'source_url' => 'https://www.homechef.com/meals/chicken-feta-baby-kale-wraps',
+                'title' => 'Chicken, Feta & Baby Kale Wraps',
+                'subtitle' => 'with Dried Cherries & Tahini Sauce',
+                'ready_in_minutes' => 15,
+                'calories' => 500,
+                'servings' => 2,
+                'description' => 'Soft flour tortillas filled with tender chicken, baby kale, tangy feta, and sweet dried cherries, tossed in a nutty garlic tahini and honey dressing. A quick, flavorful wrap perfect for a healthy weeknight meal.',
+                'image' => 'https://asset.homechef.com/cdn-cgi/image/w=1700,f=auto,q=75/uploads/meal/plated/chicken-feta-baby-kale-wraps.jpg',
                 'equipment' => [
                     [
-                        'name' => 'Medium Saucepan',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=200&fit=crop'
+                        'name' => 'Medium Non-Stick Pan',
+                        'image' => $equipmentImages['frying-pan']
                     ],
                     [
-                        'name' => 'Cutting Board',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=200&fit=crop'
+                        'name' => 'Mixing Bowl',
+                        'image' => $equipmentImages['mixing-bowl']
                     ],
                     [
-                        'name' => 'Chef Knife',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=200&fit=crop'
+                        'name' => 'Microwave',
+                        'image' => $equipmentImages['microwave']
+                    ],
+                    [
+                        'name' => 'Paper Towels',
+                        'image' => $equipmentImages['paper-towel']
                     ]
                 ],
                 'ingredients' => [
                     [
-                        'name' => 'Quinoa',
-                        'image' => 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=100&h=100&fit=crop',
-                        'quantity' => '1',
-                        'unit' => 'cup'
+                        'name' => 'Boneless Chicken Breast Pieces',
+                        'image' => $ingredientImages['chicken-breast'],
+                        'quantity' => '10',
+                        'unit' => 'oz.'
                     ],
                     [
-                        'name' => 'Cherry Tomatoes',
-                        'image' => 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=100&h=100&fit=crop',
-                        'quantity' => '1',
-                        'unit' => 'cup'
+                        'name' => 'Flour Tortillas',
+                        'image' => $ingredientImages['flour-tortilla'],
+                        'quantity' => '2',
+                        'unit' => 'each'
                     ],
                     [
-                        'name' => 'Cucumber',
-                        'image' => 'https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?w=100&h=100&fit=crop',
-                        'quantity' => '1',
-                        'unit' => 'medium'
+                        'name' => 'Baby Kale',
+                        'image' => $ingredientImages['kale'],
+                        'quantity' => '3',
+                        'unit' => 'oz.'
                     ],
                     [
-                        'name' => 'Red Onion',
-                        'image' => 'https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=100&h=100&fit=crop',
-                        'quantity' => '0.5',
-                        'unit' => 'medium'
+                        'name' => 'Garlic-Tahini Sauce',
+                        'image' => $ingredientImages['tahini-sauce'],
+                        'quantity' => '3',
+                        'unit' => 'tbsp'
                     ],
                     [
                         'name' => 'Feta Cheese',
-                        'image' => 'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=100&h=100&fit=crop',
+                        'image' => $ingredientImages['feta'],
+                        'quantity' => '2',
+                        'unit' => 'oz.'
+                    ],
+                    [
+                        'name' => 'Honey',
+                        'image' => $ingredientImages['honey'],
+                        'quantity' => '2',
+                        'unit' => 'tsp'
+                    ],
+                    [
+                        'name' => 'Weeknight Hero Spice Blend',
+                        'image' => $ingredientImages['spice-blend'],
                         'quantity' => '0.5',
-                        'unit' => 'cup'
+                        'unit' => 'tbsp'
                     ],
                     [
-                        'name' => 'Kalamata Olives',
-                        'image' => 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=100&h=100&fit=crop',
-                        'quantity' => '0.25',
-                        'unit' => 'cup'
-                    ],
-                    [
-                        'name' => 'Fresh Basil',
-                        'image' => 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=100&h=100&fit=crop',
-                        'quantity' => '0.25',
-                        'unit' => 'cup'
+                        'name' => 'Dried Tart Cherries',
+                        'image' => $ingredientImages['dried-cherries'],
+                        'quantity' => '3',
+                        'unit' => 'tbsp'
                     ]
                 ],
-                'diets' => ['vegetarian', 'gluten-free'],
-                'allergens' => ['dairy'],
-                'popular' => false,
-                'intro_audio' => null,
+                'diets' => [],
+                'allergens' => ['milk', 'wheat', 'tree-nuts'],
+                'trait' => 'popular',
+                'intro_audio' => 'https://example.com/audio/chicken-feta-baby-kale-wraps-intro.mp3',
                 'instructions' => [
                     [
-                        'title' => 'Cook the Quinoa',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
+                        'title' => 'Prepare Ingredients & Make Salad',
+                        'image' => 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440004',
-                                'video' => 'https://example.com/video/cook-quinoa.mp4',
-                                'audio' => 'https://example.com/audio/cook-quinoa.mp3'
+                                'uuid' => '550e8400-e29b-41d4-a716-446655440201',
+                                'text' => 'Wash and dry fresh produce. In a large bowl, whisk together garlic tahini sauce, honey, and a drizzle of olive oil. Add kale, cherries, and crumbled feta. Season with salt and pepper. Toss to coat.',
+                                'video' => 'https://example.com/video/make-salad.mp4',
+                                'audio' => 'https://example.com/audio/make-salad.mp3'
                             ]
                         ]
                     ],
                     [
-                        'title' => 'Prepare Vegetables',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
+                        'title' => 'Cook Chicken',
+                        'image' => 'https://images.unsplash.com/photo-1603073584290-310ef2b44120?w=400&h=300&fit=crop',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440005',
-                                'video' => 'https://example.com/video/prepare-vegetables.mp4',
-                                'audio' => 'https://example.com/audio/prepare-vegetables.mp3'
-                            ],
-                            [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440006',
-                                'video' => 'https://example.com/video/chop-vegetables.mp4',
-                                'audio' => 'https://example.com/audio/chop-vegetables.mp3'
+                                'uuid' => '550e8400-e29b-41d4-a716-446655440202',
+                                'text' => 'Pat chicken dry and season with salt, pepper, and spice blend. Heat a drizzle of olive oil in a medium pan over medium-high heat. Add chicken in an even layer. Cook 3-4 minutes without stirring until lightly browned, then stir occasionally 3-4 minutes more until cooked through. Turn off heat.',
+                                'video' => 'https://example.com/video/cook-chicken.mp4',
+                                'audio' => 'https://example.com/audio/cook-chicken.mp3'
                             ]
                         ]
                     ],
                     [
-                        'title' => 'Make the Dressing',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
-                        'substeps' => []
-                    ],
-                    [
-                        'title' => 'Assemble the Bowl',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop',
+                        'title' => 'Assemble Wraps & Serve',
+                        'image' => 'https://images.unsplash.com/photo-1617196031431-0c21a7d556ec?w=400&h=300&fit=crop',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440007',
-                                'video' => 'https://example.com/video/assemble-bowl.mp4',
-                                'audio' => 'https://example.com/audio/assemble-bowl.mp3'
+                                'uuid' => '550e8400-e29b-41d4-a716-446655440203',
+                                'text' => 'Wrap tortillas in a damp paper towel and microwave 1 minute until heated. Divide salad and cooked chicken among tortillas. Fold the three adjacent sides over the filling, roll tightly, and halve on an angle. Serve seam side down.',
+                                'video' => 'https://example.com/video/assemble-wraps.mp4',
+                                'audio' => 'https://example.com/audio/assemble-wraps.mp3'
                             ]
                         ]
                     ]
                 ]
-            ]
+            ],
         ];
 
         foreach ($recipes as $recipeData) {

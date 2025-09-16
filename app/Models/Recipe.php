@@ -36,7 +36,7 @@ class Recipe extends Model
         'ingredients',
         'diets',
         'allergens',
-        'popular',
+        'trait',
         'intro_audio',
         'instructions',
     ];
@@ -56,7 +56,6 @@ class Recipe extends Model
             'ingredients' => 'array',
             'diets' => 'array',
             'allergens' => 'array',
-            'popular' => 'boolean',
             'instructions' => 'array',
         ];
     }
@@ -104,7 +103,7 @@ class Recipe extends Model
                 ->toArray(),
             diets: $this->diets,
             allergens: $this->allergens,
-            popular: $this->popular,
+            trait: $this->trait,
             intro_audio: $this->intro_audio,
             instructions: collect($this->instructions)
                 ->map(fn ($instruction) => new InstructionData(
@@ -113,6 +112,7 @@ class Recipe extends Model
                     substeps: collect($instruction['substeps'] ?? [])
                         ->map(fn ($substep) => new SubStepData(
                             uuid: $substep['uuid'],
+                            text: $substep['text'],
                             video: $substep['video'],
                             audio: $substep['audio'],
                         ))

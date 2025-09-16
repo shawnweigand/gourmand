@@ -18,8 +18,8 @@ class RecipeFactory extends Factory
     {
         return [
             'slug' => fake()->unique()->slug(),
-            'source_type' => fake()->randomElement(['website', 'book', 'magazine', 'video', 'app']),
-            'source_url' => fake()->url(),
+            'source_type' => fake()->boolean(70) ? fake()->randomElement(['website', 'book', 'magazine', 'video', 'app']) : null,
+            'source_url' => fake()->boolean(70) ? fake()->url() : null,
             'title' => fake()->words(3, true),
             'subtitle' => fake()->sentence(6),
             'ready_in_minutes' => fake()->numberBetween(15, 120),
@@ -47,7 +47,7 @@ class RecipeFactory extends Factory
             'allergens' => fake()->randomElements([
                 'nuts', 'dairy', 'eggs', 'soy', 'wheat', 'fish', 'shellfish'
             ], fake()->numberBetween(0, 2)),
-            'popular' => fake()->boolean(20),
+            'trait' => fake()->boolean(30) ? fake()->randomElement(['popular', 'trending', 'featured', 'classic', 'seasonal']) : null,
             'intro_audio' => fake()->boolean(30) ? fake()->url() : null,
             'instructions' => collect(range(1, fake()->numberBetween(3, 8)))
                 ->map(fn () => [
@@ -56,6 +56,7 @@ class RecipeFactory extends Factory
                     'substeps' => fake()->boolean(40) ? collect(range(1, fake()->numberBetween(2, 5)))
                         ->map(fn () => [
                             'uuid' => fake()->uuid(),
+                            'text' => fake()->sentence(fake()->numberBetween(8, 15)),
                             'video' => fake()->url(),
                             'audio' => fake()->url(),
                         ])

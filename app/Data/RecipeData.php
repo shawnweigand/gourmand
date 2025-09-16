@@ -9,8 +9,8 @@ class RecipeData extends Data
 {
     public function __construct(
         public string $slug,
-        public string $source_type,
-        public string $source_url,
+        public ?string $source_type,
+        public ?string $source_url,
         public string $title,
         public string $subtitle,
         public int $ready_in_minutes,
@@ -28,7 +28,7 @@ class RecipeData extends Data
         public array $diets,
         /** @var array<string> */
         public array $allergens,
-        public bool $popular,
+        public ?string $trait,
         public ?string $intro_audio,
         /** @var array<InstructionData> */
         #[DataCollectionOf(InstructionData::class)]
