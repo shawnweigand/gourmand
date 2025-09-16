@@ -226,14 +226,14 @@ class RecipeSeeder extends Seeder
             [
                 'slug' => 'chicken-feta-baby-kale-wraps',
                 'source_type' => 'Blue Apron',
-                'source_url' => 'https://rfprodv2-ba-image.azureedge.net/image/1886x1258/blueapron/06d15937-ad2a-4ecc-9821-266c199740dd.jpg',
+                'source_url' => 'https://www.blueapron.com/recipes/chicken-feta-baby-kale-wraps?page_source=cookbook',
                 'title' => 'Chicken, Feta & Baby Kale Wraps',
                 'subtitle' => 'with Dried Cherries & Tahini Sauce',
                 'ready_in_minutes' => 15,
                 'calories' => 500,
                 'servings' => 2,
                 'description' => 'Soft flour tortillas filled with tender chicken, baby kale, tangy feta, and sweet dried cherries, tossed in a nutty garlic tahini and honey dressing. A quick, flavorful wrap perfect for a healthy weeknight meal.',
-                'image' => 'https://asset.homechef.com/cdn-cgi/image/w=1700,f=auto,q=75/uploads/meal/plated/chicken-feta-baby-kale-wraps.jpg',
+                'image' => 'https://rfprodv2-ba-image.azureedge.net/image/1886x1258/blueapron/06d15937-ad2a-4ecc-9821-266c199740dd.jpg',
                 'equipment' => [
                     [
                         'name' => 'Medium Non-Stick Pan',
