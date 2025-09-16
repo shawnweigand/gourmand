@@ -13,62 +13,124 @@ class RecipeSeeder extends Seeder
      */
     public function run(): void
     {
+
+        $equipmentImages = [
+            'pot' => 'https://spoonacular.com/cdn/equipment_100x100/pot.jpg',
+            'name' => 'https://spoonacular.com/cdn/equipment_100x100/mixing-bowl.jpg',
+            'frying-pan' => 'https://spoonacular.com/cdn/equipment_100x100/pan.jpg',
+            'colander' => 'https://spoonacular.com/cdn/equipment_100x100/colander.jpg'
+        ];
+
+        $ingredientImages = [
+            'tomato-sauce' => 'https://spoonacular.com/cdn/ingredients_100x100/tomato-sauce-or-pasta-sauce.jpg',
+            'pork-sausage' => 'https://img.spoonacular.com/ingredients_100x100/raw-pork-sausage.png',
+            'rigatoni' => 'https://img.spoonacular.com/ingredients_100x100/rigatoni.jpg',
+            'ricotta' => 'https://img.spoonacular.com/ingredients_100x100/ricotta-cheese.jpg',
+            'shallot' => 'https://img.spoonacular.com/ingredients_100x100/shallots.jpg',
+            'sundried-tomato-pesto' => 'https://img.spoonacular.com/ingredients_100x100/sundried-tomato-pesto.png',
+            'sour-cream' => 'https://img.spoonacular.com/ingredients_100x100/sour-cream.jpg',
+            'parmesan' => 'https://img.spoonacular.com/ingredients_100x100/parmesan.jpg',
+            'parsley' => 'https://img.spoonacular.com/ingredients_100x100/parsley.jpg',
+            'red-pepper-flakes' => 'https://img.spoonacular.com/ingredients_100x100/red-pepper-flakes.jpg',
+            'dried-herbs' => 'https://img.spoonacular.com/ingredients_100x100/dried-herbs.png',
+        ];
+
         $recipes = [
             [
-                'slug' => 'classic-chocolate-chip-cookies',
-                'source_type' => 'website',
-                'source_url' => 'https://example.com/chocolate-chip-cookies',
-                'title' => 'Classic Chocolate Chip Cookies',
-                'subtitle' => 'Soft and chewy cookies that melt in your mouth',
-                'ready_in_minutes' => 30,
-                'calories' => 150,
-                'servings' => 24,
-                'description' => 'These classic chocolate chip cookies are the perfect balance of crispy edges and soft centers. Made with brown sugar and vanilla extract for that traditional homemade taste.',
-                'image' => 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=640&h=480&fit=crop',
+                'slug' => 'idiot-proof-sausage-and-sun-dried-tomato-pasta',
+                'source_type' => 'Home Chef',
+                'source_url' => 'https://www.homechef.com/meals/idiot-proof-sausage-and-sun-dried-tomato-pasta',
+                'title' => 'Idiot-Proof Sausage and Sun-Dried Tomato Pasta',
+                'subtitle' => 'with herbed ricotta and Parmesan',
+                'ready_in_minutes' => 25,
+                'calories' => 760,
+                'servings' => 2,
+                'description' => 'A hearty, protein-rich pasta dish featuring savory Italian pork sausage and a bold sun-dried tomato pesto sauce. Tossed with rigatoni and a touch of crème fraîche for creaminess, the pasta is finished with Parmesan and fresh parsley. A dollop of herbed ricotta adds a cool, creamy contrast, while a sprinkle of red pepper flakes brings mild heat. This Gordon Ramsay–inspired recipe balances rich flavors with simple steps, making it a comforting yet elevated meal in just 20-30 minutes.',
+                'image' => 'https://asset.homechef.com/cdn-cgi/image/w=1700,f=auto,q=75/uploads/meal/plated/47162/GR_Culinary_SausageSundriedTomatoPasta_47162-08-01-25-125816.jpg',
                 'equipment' => [
                     [
-                        'name' => 'Stand Mixer',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=200&fit=crop'
+                        'name' => 'Medium Pot',
+                        'image' => $equipmentImages['pot']
                     ],
                     [
-                        'name' => 'Cookie Sheet',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=200&fit=crop'
+                        'name' => 'Mixing Bowl',
+                        'image' => $equipmentImages['mixing-bowl']
                     ],
                     [
-                        'name' => 'Measuring Cups',
-                        'image' => 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=200&fit=crop'
+                        'name' => 'Large Non-Stick Pan',
+                        'image' => $equipmentImages['frying-pan']
+                    ],
+                    [
+                        'name' => 'Colander/Strainer',
+                        'image' => $equipmentImages['colander']
                     ]
                 ],
                 'ingredients' => [
                     [
-                        'name' => 'All-Purpose Flour',
-                        'image' => 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=100&h=100&fit=crop',
-                        'quantity' => '2.25',
-                        'unit' => 'cups'
+                        'name' => 'Tomato Sauce',
+                        'image' => $ingredientImages['tomato-sauce'],
+                        'quantity' => '8',
+                        'unit' => 'fl. oz.'
                     ],
                     [
-                        'name' => 'Butter',
-                        'image' => 'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=100&h=100&fit=crop',
+                        'name' => 'Italian Pork Sausage',
+                        'image' => $ingredientImages['pork-sausage'],
+                        'quantity' => '8',
+                        'unit' => 'oz.'
+                    ],
+                    [
+                        'name' => 'Rigatoni',
+                        'image' => $ingredientImages['rigatoni'],
+                        'quantity' => '5',
+                        'unit' => 'oz.'
+                    ],
+                    [
+                        'name' => 'Part-Skim Ricotta Cheese',
+                        'image' => $ingredientImages['ricotta'],
+                        'quantity' => '2',
+                        'unit' => 'oz.'
+                    ],
+                    [
+                        'name' => 'Shallot',
+                        'image' => $ingredientImages['shallot'],
                         'quantity' => '1',
-                        'unit' => 'cup'
+                        'unit' => 'medium'
                     ],
                     [
-                        'name' => 'Brown Sugar',
-                        'image' => 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=100&h=100&fit=crop',
-                        'quantity' => '0.75',
-                        'unit' => 'cup'
+                        'name' => 'Sun-Dried Tomato Pesto',
+                        'image' => $ingredientImages['sundried-tomato-pesto'],
+                        'quantity' => '1',
+                        'unit' => 'oz.'
                     ],
                     [
-                        'name' => 'Chocolate Chips',
-                        'image' => 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=100&h=100&fit=crop',
-                        'quantity' => '2',
-                        'unit' => 'cups'
+                        'name' => 'Crème Fraîche',
+                        'image' => $ingredientImages['sour-cream'],
+                        'quantity' => '1',
+                        'unit' => 'oz.'
                     ],
                     [
-                        'name' => 'Eggs',
-                        'image' => 'https://images.unsplash.com/photo-1518569656558-1f25e69d93d5?w=100&h=100&fit=crop',
-                        'quantity' => '2',
-                        'unit' => 'large'
+                        'name' => 'Shredded Parmesan Cheese',
+                        'image' => $ingredientImages['parmesan'],
+                        'quantity' => '0.5',
+                        'unit' => 'oz.'
+                    ],
+                    [
+                        'name' => 'Parsley',
+                        'image' => $ingredientImages['parsley'],
+                        'quantity' => '0.25',
+                        'unit' => 'oz.'
+                    ],
+                    [
+                        'name' => 'Red Pepper Flakes',
+                        'image' => $ingredientImages['red-pepper-flakes'],
+                        'quantity' => '0.25',
+                        'unit' => 'tsp.'
+                    ],
+                    [
+                        'name' => 'Italian Seasoning Blend',
+                        'image' => $ingredientImages['dried-herbs'],
+                        'quantity' => '1',
+                        'unit' => 'tsp.'
                     ]
                 ],
                 'diets' => ['vegetarian'],
