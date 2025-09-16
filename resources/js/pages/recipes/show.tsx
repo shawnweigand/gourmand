@@ -225,20 +225,6 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                                         This will use 1 credit
                                                     </div>
                                                 </div>
-                                                <div className="flex justify-center">
-                                                    <Button
-                                                        variant="outline"
-                                                        size="sm"
-                                                        className="bg-blue-500 hover:bg-blue-600 text-white border-blue-500 hover:border-blue-600"
-                                                        onClick={() => {
-                                                            // TODO: Implement get more credits functionality
-                                                            console.log('Get more credits clicked');
-                                                        }}
-                                                    >
-                                                        Top up
-                                                        <ArrowRight size={16} className="ml-2" />
-                                                    </Button>
-                                                </div>
                                             </div>
                                             <div className="flex gap-4 justify-center">
                                                 <Button
@@ -251,8 +237,15 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                                 >
                                                     Start Cooking
                                                 </Button>
-                                                <Button variant="outline" className="px-8 py-3 text-lg">
-                                                    Learn More
+                                                <Button
+                                                    className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 text-lg"
+                                                    onClick={() => {
+                                                        // TODO: Implement get more credits functionality
+                                                        console.log('Get more credits clicked');
+                                                    }}
+                                                >
+                                                    Add credits
+                                                    <ArrowRight size={16} className="ml-2" />
                                                 </Button>
                                             </div>
                                         </div>
@@ -433,20 +426,6 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                                                     This will use 1 credit
                                                                 </div>
                                                             </div>
-                                                            <div className="flex justify-center">
-                                                                <Button
-                                                                    variant="outline"
-                                                                    size="sm"
-                                                                    className="bg-blue-500 hover:bg-blue-600 text-white border-blue-500 hover:border-blue-600"
-                                                                    onClick={() => {
-                                                                        // TODO: Implement get more credits functionality
-                                                                        console.log('Get more credits clicked');
-                                                                    }}
-                                                                >
-                                                                    Top up
-                                                                    <ArrowRight size={16} className="ml-2" />
-                                                                </Button>
-                                                            </div>
                                                         </div>
                                                         <div className="flex gap-4 justify-center">
                                                             <Button
@@ -458,8 +437,15 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                                             >
                                                                 Start Step {instruction.order}
                                                             </Button>
-                                                            <Button variant="outline" className="px-8 py-3 text-lg">
-                                                                Learn More
+                                                            <Button
+                                                                className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 text-lg"
+                                                                onClick={() => {
+                                                                    // TODO: Implement get more credits functionality
+                                                                    console.log('Get more credits clicked');
+                                                                }}
+                                                            >
+                                                                Add credits
+                                                                <ArrowRight size={16} className="ml-2" />
                                                             </Button>
                                                         </div>
                                                     </div>

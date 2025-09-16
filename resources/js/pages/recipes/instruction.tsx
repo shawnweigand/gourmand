@@ -1,6 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight, ChefHat, Play, Pause, RotateCcw, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChefHat, Play, Pause, RotateCcw, X, Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 interface SubStep {
@@ -53,6 +53,12 @@ export default function InstructionPage({
     const videoRef = useRef<HTMLVideoElement>(null);
     const [isPlaying, setIsPlaying] = useState(true);
     const [showControls, setShowControls] = useState(false);
+    const [completedSubSteps, setCompletedSubSteps] = useState<Set<number>>(new Set());
+    const [currentSubStepIndex, setCurrentSubStepIndex] = useState(0);
+    const [showFirstInstructionOverlay, setShowFirstInstructionOverlay] = useState(true);
+
+    // Check if this is the first instruction
+    const isFirstInstruction = currentIndex === 0;
 
     const togglePlayPause = () => {
         if (videoRef.current) {
@@ -73,6 +79,27 @@ export default function InstructionPage({
         }
     };
 
+    const goToNextSubStep = () => {
+        if (instruction.subSteps.length === 0) {
+            goToNextStep();
+            return;
+        }
+
+        if (currentSubStepIndex < instruction.subSteps.length - 1) {
+            // Mark current substep as completed
+            setCompletedSubSteps(prev => new Set([...prev, currentSubStepIndex]));
+            setCurrentSubStepIndex(prev => prev + 1);
+        } else {
+            // All substeps completed, go to next step
+            setCompletedSubSteps(prev => new Set([...prev, currentSubStepIndex]));
+            goToNextStep();
+        }
+    };
+
+    const removeFirstInstructionOverlay = () => {
+        setShowFirstInstructionOverlay(false);
+    };
+
     const goToPreviousStep = () => {
         if (currentIndex > 0) {
             const prevInstruction = allInstructions[currentIndex - 1];
@@ -91,7 +118,11 @@ export default function InstructionPage({
                 goToRecipe();
             } else if (event.key === ' ') {
                 event.preventDefault();
-                togglePlayPause();
+                if (isFirstInstruction && showFirstInstructionOverlay) {
+                    removeFirstInstructionOverlay();
+                } else {
+                    goToNextSubStep();
+                }
             }
         };
 
@@ -99,7 +130,7 @@ export default function InstructionPage({
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
         };
-    }, []);
+    }, [currentSubStepIndex, instruction.subSteps.length, isFirstInstruction, showFirstInstructionOverlay]);
 
     // Handle video events
     useEffect(() => {
@@ -130,7 +161,9 @@ export default function InstructionPage({
                         onClick={goToRecipe}
                         className="flex items-center gap-2 text-white hover:bg-white/20"
                     >
-                        <X size={20} />
+                        <div className="px-2 py-1 bg-white/20 rounded text-xs font-mono text-white border border-white/30">
+                            Esc
+                        </div>
                         <span className="text-sm font-medium">Close</span>
                     </Button>
 
@@ -152,9 +185,10 @@ export default function InstructionPage({
             <div className="flex h-full">
                 {/* Video Section - 2/3 of screen */}
                 <div
-                    className="w-2/3 relative group"
+                    className="w-2/3 relative group cursor-pointer"
                     onMouseEnter={() => setShowControls(true)}
                     onMouseLeave={() => setShowControls(false)}
+                    onClick={togglePlayPause}
                 >
                     <div className="h-full overflow-hidden">
                         <video
@@ -190,6 +224,30 @@ export default function InstructionPage({
                     </div>
                 </div>
 
+                {/* First Instruction Darkened Overlay */}
+                {isFirstInstruction && showFirstInstructionOverlay && (
+                    <div className="absolute inset-0 bg-black/80 z-20 flex items-center justify-center">
+                        <div className="text-center">
+                            <h2 className="text-4xl font-bold text-white mb-8">
+                                Ready to start cooking?
+                            </h2>
+                            <div
+                                className="flex items-center justify-center gap-3 p-6 bg-white/10 rounded-lg border border-white/20 cursor-pointer hover:bg-white/20 transition-colors"
+                                onClick={removeFirstInstructionOverlay}
+                            >
+                                <div className="flex items-center gap-3">
+                                    <div className="px-4 py-2 bg-white/20 rounded text-lg font-mono text-white border border-white/30 shadow-lg">
+                                        Space
+                                    </div>
+                                    <span className="text-lg text-white font-medium">
+                                        Press to start cooking
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
                 {/* Instructions Section - 1/3 of screen */}
                 <div className="w-1/3 bg-white dark:bg-zinc-900 p-8 overflow-y-auto">
                     <div className="flex flex-col h-full">
@@ -208,18 +266,56 @@ export default function InstructionPage({
                             {/* Sub-steps */}
                             {instruction.subSteps.length > 0 && (
                                 <div className="space-y-4">
-                                    {instruction.subSteps.map((subStep) => (
-                                        <div key={subStep.order} className="flex gap-4">
-                                            <div className="flex-shrink-0 w-8 h-8 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center">
-                                                <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                                                    {subStep.order}
-                                                </span>
+                                    {instruction.subSteps.map((subStep, index) => {
+                                        const isCompleted = completedSubSteps.has(index);
+                                        const isCurrent = index === currentSubStepIndex;
+
+                                        return (
+                                            <div key={subStep.order} className={`flex gap-4 transition-all duration-300 ${
+                                                isCurrent ? 'bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg border border-blue-200 dark:border-blue-800' : ''
+                                            }`}>
+                                                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+                                                    isCompleted
+                                                        ? 'bg-green-500 text-white'
+                                                        : isCurrent
+                                                            ? 'bg-blue-500 text-white'
+                                                            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+                                                }`}>
+                                                    {isCompleted ? (
+                                                        <Check size={16} />
+                                                    ) : (
+                                                        <span className="text-sm font-medium">
+                                                            {subStep.order}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <p className={`leading-relaxed transition-all duration-300 ${
+                                                    isCompleted
+                                                        ? 'text-green-700 dark:text-green-300 line-through'
+                                                        : isCurrent
+                                                            ? 'text-blue-700 dark:text-blue-300 font-medium'
+                                                            : 'text-zinc-700 dark:text-zinc-300'
+                                                }`}>
+                                                    {subStep.step}
+                                                </p>
                                             </div>
-                                            <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                                                {subStep.step}
-                                            </p>
+                                        );
+                                    })}
+
+                                    {/* Spacebar instruction */}
+                                    <div
+                                        className="mt-6 flex items-center justify-center gap-3 p-4 bg-zinc-50 dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700 cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors"
+                                        onClick={goToNextSubStep}
+                                    >
+                                        <div className="flex items-center gap-2">
+                                            <div className="px-3 py-1 bg-zinc-200 dark:bg-zinc-700 rounded text-sm font-mono text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-600 shadow-sm">
+                                                Space
+                                            </div>
+                                            <span className="text-sm text-zinc-600 dark:text-zinc-400">
+                                                Press to go to next substep
+                                            </span>
                                         </div>
-                                    ))}
+                                    </div>
                                 </div>
                             )}
                         </div>
