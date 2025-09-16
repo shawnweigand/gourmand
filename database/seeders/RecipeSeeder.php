@@ -225,8 +225,8 @@ class RecipeSeeder extends Seeder
             ],
             [
                 'slug' => 'chicken-feta-baby-kale-wraps',
-                'source_type' => 'Home Chef',
-                'source_url' => 'https://www.homechef.com/meals/chicken-feta-baby-kale-wraps',
+                'source_type' => 'Blue Apron',
+                'source_url' => 'https://rfprodv2-ba-image.azureedge.net/image/1886x1258/blueapron/06d15937-ad2a-4ecc-9821-266c199740dd.jpg',
                 'title' => 'Chicken, Feta & Baby Kale Wraps',
                 'subtitle' => 'with Dried Cherries & Tahini Sauce',
                 'ready_in_minutes' => 15,
