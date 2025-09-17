@@ -24,6 +24,10 @@ Route::middleware([
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
+
+    Route::get('credits', function () {
+        return Inertia::render('credits');
+    })->name('credits');
 });
 
 // Recipe routes
