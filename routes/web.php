@@ -21,9 +21,9 @@ Route::middleware([
     'auth',
     ValidateSessionWithWorkOS::class,
 ])->group(function () {
-    Route::get('dashboard', function () {
+    Route::get('menu', function () {
         return Inertia::render('dashboard');
-    })->name('dashboard');
+    })->name('menu');
 
     Route::get('credits', function () {
         return Inertia::render('credits');

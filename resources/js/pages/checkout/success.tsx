@@ -25,13 +25,13 @@ export default function CheckoutSuccess() {
                         <CardContent className="space-y-4">
                             <div className="rounded-lg bg-muted/50 p-4">
                                 <p className="text-sm text-muted-foreground">
-                                    You can now access your dashboard and start using all the features available in your plan.
+                                    You can now access your menu and start using all the features available in your plan.
                                 </p>
                             </div>
                             <div className="flex flex-col gap-3">
                                 <Button asChild className="w-full">
-                                    <Link href={dashboard().url}>
-                                        Go to Dashboard
+                                    <Link href="/menu">
+                                        Go to Menu
                                         <ArrowRight className="ml-2 h-4 w-4" />
                                     </Link>
                                 </Button>

@@ -5,14 +5,14 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, Sid
 import { dashboard } from '@/routes';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, Gem, Folder, LayoutGrid } from 'lucide-react';
+import { BookOpen, Gem, Folder, NotebookText } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
+        title: 'Menu',
+        href: '/menu',
+        icon: NotebookText,
     },
     {
         title: 'Credits',
@@ -41,7 +41,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href={dashboard()} prefetch>
+                            <Link href="/menu" prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>

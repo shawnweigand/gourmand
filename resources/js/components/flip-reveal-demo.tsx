@@ -3,6 +3,12 @@
 import { useState } from "react";
 
 import { FlipReveal, FlipRevealItem } from "@/components/ui/flip-reveal";
+import { ComponentProps, useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import Flip from "gsap/Flip";
+
+gsap.registerPlugin(Flip);
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   MorphingDialog,
@@ -335,9 +341,89 @@ const productData: ProductItem[] = [
     }
 ];
 
+// Custom FlipReveal component that can disable initial animation
+type FlipRevealWithAnimationProps = {
+    keys: string[];
+    showClass?: string;
+    hideClass?: string;
+    enableAnimation?: boolean;
+} & ComponentProps<"div">;
+
+const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableAnimation = true, ...props }: FlipRevealWithAnimationProps) => {
+    const wrapperRef = useRef<HTMLDivElement | null>(null);
+
+    const isShow = (key: string | null) => {
+        if (!key) return false;
+        if (keys.includes("all")) return true;
+
+        // Split the comma-separated flipKey back into an array
+        const flipKeyArray = key.split(',');
+
+        // Check if ALL selected filter keys are present in the flipKey array
+        return keys.every(filterKey => flipKeyArray.includes(filterKey));
+    };
+
+    useGSAP(
+        () => {
+            if (!wrapperRef.current) return;
+
+            const items = gsap.utils.toArray<HTMLDivElement>(["[data-flip]"]);
+
+            if (enableAnimation) {
+                const state = Flip.getState(items);
+
+                items.forEach((item) => {
+                    const key = item.getAttribute("data-flip");
+                    if (isShow(key)) {
+                        item.classList.add(showClass);
+                        item.classList.remove(hideClass);
+                    } else {
+                        item.classList.remove(showClass);
+                        item.classList.add(hideClass);
+                    }
+                });
+
+                Flip.from(state, {
+                    duration: 0.6,
+                    scale: true,
+                    ease: "power1.inOut",
+                    stagger: 0.05,
+                    absolute: true,
+                    onEnter: (elements) =>
+                        gsap.fromTo(
+                            elements,
+                            { opacity: 0, scale: 0 },
+                            {
+                                opacity: 1,
+                                scale: 1,
+                                duration: 0.8,
+                            },
+                        ),
+                    onLeave: (elements) => gsap.to(elements, { opacity: 0, scale: 0, duration: 0.8 }),
+                });
+            } else {
+                // No animation - just set classes immediately
+                items.forEach((item) => {
+                    const key = item.getAttribute("data-flip");
+                    if (isShow(key)) {
+                        item.classList.add(showClass);
+                        item.classList.remove(hideClass);
+                    } else {
+                        item.classList.remove(showClass);
+                        item.classList.add(hideClass);
+                    }
+                });
+            }
+        },
+        { scope: wrapperRef, dependencies: [keys, enableAnimation] },
+    );
+
+    return <div {...props} ref={wrapperRef} />;
+};
 
 export const FlipRevealDemo = () => {
     const [selectedKeys, setSelectedKeys] = useState<string[]>(["all"]);
+    const [hasInteracted, setHasInteracted] = useState<boolean>(false);
 
     return (
         <div className="flex min-h-120 flex-col items-center gap-8">
@@ -346,6 +432,8 @@ export const FlipRevealDemo = () => {
                 className="bg-background rounded-md border p-1"
                 value={selectedKeys}
                 onValueChange={(keys) => {
+                    setHasInteracted(true);
+
                     // If "all" is being toggled on, clear other selections
                     if (keys.includes("all") && !selectedKeys.includes("all")) {
                         setSelectedKeys(["all"]);
@@ -394,7 +482,7 @@ export const FlipRevealDemo = () => {
                     High Protein
                 </ToggleGroupItem>
             </ToggleGroup>
-            <FlipReveal className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={selectedKeys} showClass="flex" hideClass="hidden">
+            <FlipRevealWithAnimation className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={selectedKeys} showClass="flex" hideClass="hidden" enableAnimation={hasInteracted}>
                 {productData.map((product) => (
                     <FlipRevealItem key={product.id} flipKey={product.flipKey}>
                         <MorphingDialog
@@ -605,7 +693,7 @@ export const FlipRevealDemo = () => {
                         </MorphingDialog>
                     </FlipRevealItem>
                 ))}
-            </FlipReveal>
+            </FlipRevealWithAnimation>
         </div>
     );
 };

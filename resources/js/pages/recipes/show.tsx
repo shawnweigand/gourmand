@@ -60,8 +60,8 @@ interface RecipeShowProps {
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Dashboard',
-        href: '/dashboard',
+        title: 'Menu',
+        href: '/menu',
     },
     {
         title: 'Recipe',
@@ -78,11 +78,11 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                 {/* Back Button */}
                 <div className="flex items-center gap-4">
                     <Link
-                        href="/dashboard"
+                        href="/menu"
                         className="flex items-center gap-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
                     >
                         <ArrowLeft size={20} />
-                        <span className="text-sm font-medium">Back to Dashboard</span>
+                        <span className="text-sm font-medium">Back to Menu</span>
                     </Link>
                 </div>
 
@@ -253,8 +253,8 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                                         console.log('Get more credits clicked');
                                                     }}
                                                 >
-                                                    Add credits
                                                     <ArrowRight size={16} className="ml-2" />
+                                                    Add Credits
                                                 </Button>
                                             </div>
                                         </div>
