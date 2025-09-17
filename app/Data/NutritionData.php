@@ -8,8 +8,8 @@ class NutritionData extends Data
 {
     public function __construct(
         public int $calories,
+        public int $protein,
         public int $carbs,
         public int $fat,
-        public int $protein,
     ) {}
 }

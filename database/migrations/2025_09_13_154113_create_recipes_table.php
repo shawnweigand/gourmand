@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('subtitle');
             $table->integer('ready_in_minutes');
-            $table->integer('calories');
+            $table->json('nutrition'); // Object with calories, protein, carbs, fat
             $table->integer('servings');
             $table->text('description');
             $table->string('image');

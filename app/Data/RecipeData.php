@@ -14,7 +14,7 @@ class RecipeData extends Data
         public string $title,
         public string $subtitle,
         public int $ready_in_minutes,
-        public int $calories,
+        public NutritionData $nutrition,
         public int $servings,
         public string $description,
         public string $image,

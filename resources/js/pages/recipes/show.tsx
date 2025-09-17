@@ -9,6 +9,7 @@ import { Button8 } from '@/components/ui/button-8';
 import { WarpDialog, WarpDialogContent, WarpDialogTrigger } from '@/components/ui/warp-dialog';
 import { Button } from '@/components/ui/button';
 import { CountAnimation } from '@/components/ui/count-animation';
+import NutritionPieChart from '@/components/nutrition-pie-chart';
 import { Clock, Flame, Utensils, Star, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, ArrowRight, Play } from 'lucide-react';
 import { type BreadcrumbItem } from '@/types';
 
@@ -22,6 +23,13 @@ interface Instruction {
     order: number;
     step: string;
     subSteps: SubStep[];
+}
+
+interface NutritionData {
+    calories: number;
+    protein: number;
+    carbs: number;
+    fat: number;
 }
 
 interface Recipe {
@@ -39,6 +47,7 @@ interface Recipe {
     isPopular: boolean;
     dietIds: string[];
     allergens: string[];
+    nutrition: NutritionData;
     ingredients: Array<{ id: number; name: string; image: string; quantity: string }>;
     equipment: Array<{ id: number; name: string; image: string }>;
     instructions: Instruction[];
@@ -256,8 +265,8 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                     </div>
                 </div>
 
-                {/* Ingredients and Equipment */}
-                <div className="grid gap-6 lg:grid-cols-2">
+                {/* Nutrition, Ingredients and Equipment */}
+                <div className="grid gap-6 lg:grid-cols-3">
                     {/* Ingredients */}
                     <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6">
                         <div className="flex items-center gap-3 mb-4">
@@ -293,6 +302,12 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                             ))}
                         </div>
                     </div>
+
+                    {/* Nutrition Chart */}
+                    <NutritionPieChart
+                        nutrition={recipe.nutrition}
+                        className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700"
+                    />
 
                     {/* Equipment */}
                     <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6">

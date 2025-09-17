@@ -54,7 +54,13 @@ class RecipeSeeder extends Seeder
                 'title' => 'Idiot-Proof Sausage and Sun-Dried Tomato Pasta',
                 'subtitle' => 'with herbed ricotta and Parmesan',
                 'ready_in_minutes' => 25,
-                'calories' => 760,
+                'nutrition' => [
+                    'calories' => 760,
+                    'protein' => 38,
+                    'carbs' => 70,
+                    'fat' => 39,
+                    'sugar' => 9
+                ],
                 'servings' => 2,
                 'description' => 'A hearty, protein-rich pasta dish featuring savory Italian pork sausage and a bold sun-dried tomato pesto sauce. Tossed with rigatoni and a touch of crème fraîche for creaminess, the pasta is finished with Parmesan and fresh parsley. A dollop of herbed ricotta adds a cool, creamy contrast, while a sprinkle of red pepper flakes brings mild heat. This Gordon Ramsay–inspired recipe balances rich flavors with simple steps, making it a comforting yet elevated meal in just 20-30 minutes.',
                 'image' => 'https://asset.homechef.com/cdn-cgi/image/w=1700,f=auto,q=75/uploads/meal/plated/47162/GR_Culinary_SausageSundriedTomatoPasta_47162-08-01-25-125816.jpg',
@@ -230,7 +236,13 @@ class RecipeSeeder extends Seeder
                 'title' => 'Chicken, Feta & Baby Kale Wraps',
                 'subtitle' => 'with Dried Cherries & Tahini Sauce',
                 'ready_in_minutes' => 15,
-                'calories' => 500,
+                'nutrition' => [
+                    'calories' => 500,
+                    'protein' => 28,
+                    'carbs' => 42,
+                    'fat' => 22,
+                    'sugar' => 12
+                ],
                 'servings' => 2,
                 'description' => 'Soft flour tortillas filled with tender chicken, baby kale, tangy feta, and sweet dried cherries, tossed in a nutty garlic tahini and honey dressing. A quick, flavorful wrap perfect for a healthy weeknight meal.',
                 'image' => 'https://rfprodv2-ba-image.azureedge.net/image/1886x1258/blueapron/06d15937-ad2a-4ecc-9821-266c199740dd.jpg',

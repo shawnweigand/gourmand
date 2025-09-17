@@ -18,7 +18,7 @@ class RecipeController extends Controller
 
         return Inertia::render('recipes/show', [
             'recipe' => $recipeData,
-            'userCredits' => auth()->user()?->credits ?? 10
+            'userCredits' => auth()->check() ? auth()->user()->credits : 10
         ]);
     }
 
@@ -92,6 +92,12 @@ class RecipeController extends Controller
             'isPopular' => true,
             'dietIds' => ['vegan', 'vegetarian', 'keto'],
             'allergens' => ['Dairy', 'Gluten', 'Soy'],
+            'nutrition' => [
+                'calories' => 485,
+                'protein' => 32,
+                'carbs' => 45,
+                'fat' => 18,
+            ],
             'ingredients' => $sampleIngredients,
             'equipment' => $sampleEquipment,
             'instructions' => [

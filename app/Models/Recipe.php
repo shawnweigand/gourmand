@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Data\EquipmentData;
 use App\Data\IngredientData;
 use App\Data\InstructionData;
+use App\Data\NutritionData;
 use App\Data\RecipeData;
 use App\Data\SubStepData;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -28,7 +29,7 @@ class Recipe extends Model
         'title',
         'subtitle',
         'ready_in_minutes',
-        'calories',
+        'nutrition',
         'servings',
         'description',
         'image',
@@ -50,7 +51,7 @@ class Recipe extends Model
     {
         return [
             'ready_in_minutes' => 'integer',
-            'calories' => 'integer',
+            'nutrition' => 'array',
             'servings' => 'integer',
             'equipment' => 'array',
             'ingredients' => 'array',
@@ -83,7 +84,12 @@ class Recipe extends Model
             title: $this->title,
             subtitle: $this->subtitle,
             ready_in_minutes: $this->ready_in_minutes,
-            calories: $this->calories,
+            nutrition: new NutritionData(
+                calories: $this->nutrition['calories'],
+                protein: $this->nutrition['protein'],
+                carbs: $this->nutrition['carbs'],
+                fat: $this->nutrition['fat'],
+            ),
             servings: $this->servings,
             description: $this->description,
             image: $this->image,
