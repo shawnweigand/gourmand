@@ -1,4 +1,5 @@
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { CreditProgress } from '@/components/ui/credit-progress';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { type BreadcrumbItem as BreadcrumbItemType, type SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
@@ -14,13 +15,21 @@ export function AppSidebarHeader({ breadcrumbs = [] }: { breadcrumbs?: Breadcrum
                 <SidebarTrigger className="-ml-1" />
                 <Breadcrumbs breadcrumbs={breadcrumbs} />
             </div>
-            <div className="ml-auto flex items-center gap-1.5 text-sm text-muted-foreground">
+            <div className="ml-auto flex items-center gap-3">
+                <div className="hidden sm:block min-w-32">
+                    <CreditProgress
+                        currentCredits={auth.user.credits}
+                        maxCredits={100}
+                        size="sm"
+                        showText={false}
+                    />
+                </div>
                 <Link
                     href="/credits"
-                    className="font-medium hover:text-foreground transition-colors cursor-pointer flex items-center gap-1"
+                    className="font-medium hover:text-foreground transition-colors cursor-pointer flex items-center gap-1 text-sm text-muted-foreground"
                     prefetch
                 >
-                    💎 {auth.user.credits} credits
+                    💎 {auth.user.credits}
                 </Link>
             </div>
         </header>

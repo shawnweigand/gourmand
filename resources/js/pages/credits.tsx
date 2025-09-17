@@ -1,15 +1,72 @@
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { CreditProgress } from '@/components/ui/credit-progress';
+import { Pricing } from '@/components/ui/pricing';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem, type SharedData } from '@/types';
-import { Head, Link, usePage } from '@inertiajs/react';
-import { Gem, CreditCard, Plus } from 'lucide-react';
+import { Head, usePage } from '@inertiajs/react';
+import { Gem, CreditCard } from 'lucide-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Credits',
         href: '/credits',
+    },
+];
+
+const creditPlans = [
+    {
+        name: "Starter",
+        price: "10",
+        yearlyPrice: "8",
+        period: "credits",
+        features: [
+            "10 recipe generations",
+            "Basic nutritional information",
+            "Standard cooking instructions",
+            "No expiration"
+        ],
+        description: "Perfect for occasional cooking",
+        buttonText: "Purchase Credits",
+        href: "/checkout?credits=10",
+        isPopular: false,
+    },
+    {
+        name: "Popular",
+        price: "50",
+        yearlyPrice: "40",
+        period: "credits",
+        features: [
+            "50 recipe generations",
+            "Detailed nutritional information",
+            "Advanced cooking instructions",
+            "Recipe variations (0.5 credits each)",
+            "Priority support",
+            "No expiration"
+        ],
+        description: "Great for regular home cooks",
+        buttonText: "Purchase Credits",
+        href: "/checkout?credits=50",
+        isPopular: true,
+    },
+    {
+        name: "Professional",
+        price: "100",
+        yearlyPrice: "70",
+        period: "credits",
+        features: [
+            "100 recipe generations",
+            "Complete nutritional analysis",
+            "Professional cooking instructions",
+            "Unlimited recipe variations",
+            "Priority support",
+            "Bulk recipe generation",
+            "No expiration"
+        ],
+        description: "Ideal for food professionals",
+        buttonText: "Purchase Credits",
+        href: "/checkout?credits=100",
+        isPopular: false,
     },
 ];
 
@@ -31,7 +88,13 @@ export default function Credits() {
                         </CardHeader>
                         <CardContent>
                             <div className="text-2xl font-bold">{user.credits}</div>
-                            <p className="text-xs text-muted-foreground">Available credits</p>
+                            <p className="text-xs text-muted-foreground mb-3">Available credits</p>
+                            <CreditProgress
+                                currentCredits={user.credits}
+                                maxCredits={100}
+                                size="md"
+                                showText={true}
+                            />
                         </CardContent>
                     </Card>
 
@@ -63,64 +126,11 @@ export default function Credits() {
                 </div>
 
                 {/* Purchase Credits */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                            <Plus className="h-5 w-5" />
-                            Purchase Credits
-                        </CardTitle>
-                        <CardDescription>
-                            Buy more credits to continue using our recipe generation service
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="grid gap-4 md:grid-cols-3">
-                            <Card className="border-2 hover:border-primary/50 transition-colors cursor-pointer">
-                                <CardContent className="p-6 text-center">
-                                    <div className="text-3xl font-bold">10</div>
-                                    <div className="text-sm text-muted-foreground mb-4">Credits</div>
-                                    <div className="text-2xl font-bold mb-2">$9.99</div>
-                                    <Button className="w-full" asChild>
-                                        <Link href="/checkout?credits=10">
-                                            Purchase
-                                        </Link>
-                                    </Button>
-                                </CardContent>
-                            </Card>
-
-                            <Card className="border-2 border-primary hover:border-primary transition-colors cursor-pointer">
-                                <CardContent className="p-6 text-center relative">
-                                    <Badge className="absolute -top-2 left-1/2 transform -translate-x-1/2">
-                                        Popular
-                                    </Badge>
-                                    <div className="text-3xl font-bold">50</div>
-                                    <div className="text-sm text-muted-foreground mb-4">Credits</div>
-                                    <div className="text-2xl font-bold mb-2">$39.99</div>
-                                    <div className="text-sm text-green-600 mb-2">Save 20%</div>
-                                    <Button className="w-full" asChild>
-                                        <Link href="/checkout?credits=50">
-                                            Purchase
-                                        </Link>
-                                    </Button>
-                                </CardContent>
-                            </Card>
-
-                            <Card className="border-2 hover:border-primary/50 transition-colors cursor-pointer">
-                                <CardContent className="p-6 text-center">
-                                    <div className="text-3xl font-bold">100</div>
-                                    <div className="text-sm text-muted-foreground mb-4">Credits</div>
-                                    <div className="text-2xl font-bold mb-2">$69.99</div>
-                                    <div className="text-sm text-green-600 mb-2">Save 30%</div>
-                                    <Button className="w-full" asChild>
-                                        <Link href="/checkout?credits=100">
-                                            Purchase
-                                        </Link>
-                                    </Button>
-                                </CardContent>
-                            </Card>
-                        </div>
-                    </CardContent>
-                </Card>
+                <Pricing
+                    plans={creditPlans}
+                    title="Purchase Credits"
+                    description="Buy more credits to continue using our recipe generation service.\nChoose the package that best fits your cooking needs."
+                />
 
                 {/* How Credits Work */}
                 <Card>
