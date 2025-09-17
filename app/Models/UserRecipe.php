@@ -23,6 +23,7 @@ class UserRecipe extends Pivot
         'recipe_id',
         'unlocked',
         'expiration',
+        'saved',
     ];
 
     /**
@@ -35,6 +36,7 @@ class UserRecipe extends Pivot
         return [
             'unlocked' => 'boolean',
             'expiration' => 'datetime',
+            'saved' => 'boolean',
         ];
     }
 

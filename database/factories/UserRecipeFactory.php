@@ -21,6 +21,7 @@ class UserRecipeFactory extends Factory
             'recipe_id' => \App\Models\Recipe::factory(),
             'unlocked' => fake()->boolean(70), // 70% chance of being unlocked
             'expiration' => fake()->boolean(60) ? fake()->dateTimeBetween('now', '+1 year') : null, // 60% chance of having expiration
+            'saved' => fake()->boolean(30), // 30% chance of being saved
         ];
     }
 
@@ -71,6 +72,26 @@ class UserRecipeFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'expiration' => fake()->dateTimeBetween('-1 year', '-1 day'),
+        ]);
+    }
+
+    /**
+     * Indicate that the recipe is saved.
+     */
+    public function saved(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'saved' => true,
+        ]);
+    }
+
+    /**
+     * Indicate that the recipe is not saved.
+     */
+    public function notSaved(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'saved' => false,
         ]);
     }
 }

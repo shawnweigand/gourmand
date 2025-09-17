@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->foreignId('recipe_id')->constrained()->onDelete('cascade');
+            $table->boolean('saved')->default(false);
             $table->boolean('unlocked')->default(false);
             $table->timestamp('expiration')->nullable();
             $table->timestamps();
