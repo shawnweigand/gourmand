@@ -23,9 +23,11 @@ interface NutritionData {
 interface NutritionPieChartProps {
   nutrition: NutritionData;
   className?: string;
+  showTitle?: boolean;
+  compact?: boolean;
 }
 
-export default function NutritionPieChart({ nutrition, className }: NutritionPieChartProps) {
+export default function NutritionPieChart({ nutrition, className, showTitle = true, compact = false }: NutritionPieChartProps) {
   // Calculate macronutrient percentages
   const totalMacros = nutrition.protein + nutrition.carbs + nutrition.fat;
 
@@ -70,18 +72,20 @@ export default function NutritionPieChart({ nutrition, className }: NutritionPie
 
   return (
     <Card className={className}>
-      <div className="pl-6">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="p-2 bg-orange-100 dark:bg-orange-900 rounded-lg">
-            <Activity size={20} className="text-orange-600 dark:text-orange-400" />
+      <div className={showTitle ? "pl-6" : compact ? "p-1" : "p-4"}>
+        {showTitle && (
+          <div className="flex items-center gap-3 mb-4">
+            <div className="p-2 bg-orange-100 dark:bg-orange-900 rounded-lg">
+              <Activity size={20} className="text-orange-600 dark:text-orange-400" />
+            </div>
+            <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+              Nutrition Breakdown
+            </h2>
+            <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
+              3 macros
+            </span>
           </div>
-          <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
-            Nutrition Breakdown
-          </h2>
-          <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
-            3 macros
-          </span>
-        </div>
+        )}
         <ChartContainer
           config={chartConfig}
           className="[&_.recharts-text]:fill-background mx-auto aspect-square max-h-[250px]"
@@ -103,10 +107,10 @@ export default function NutritionPieChart({ nutrition, className }: NutritionPie
                 fontSize={12}
                 fontWeight={500}
                 fill="currentColor"
-                formatter={(value: number) => `${value}g`}
+                formatter={(value: any) => `${value}g`}
               />
             </Pie>
-            <ChartLegend content={<ChartLegendContent nameKey="nutrient" />} />
+            <ChartLegend content={<ChartLegendContent nameKey="nutrient" payload={undefined} />} />
           </PieChart>
         </ChartContainer>
       </div>

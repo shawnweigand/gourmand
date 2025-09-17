@@ -22,6 +22,7 @@ import { AvatarGroupWithTooltips } from "@/components/ui/avatar-group-with-toolt
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { FlipButton } from "@/components/ui/flip-button";
 import { Link } from "@inertiajs/react";
+import NutritionPieChart from "@/components/nutrition-pie-chart";
 
 type ProductItem = {
     id: string;
@@ -35,6 +36,8 @@ type ProductItem = {
     cookingTime: number;
     calories: number;
     protein: number;
+    carbs: number;
+    fat: number;
     servings: number;
     dietCount: number;
     isPopular: boolean;
@@ -156,6 +159,8 @@ const productData: ProductItem[] = [
         cookingTime: 35,
         calories: 485,
         protein: 32,
+        carbs: 45,
+        fat: 18,
         servings: 2,
         dietCount: 3,
         isPopular: true
@@ -175,6 +180,8 @@ const productData: ProductItem[] = [
         cookingTime: 42,
         calories: 520,
         protein: 28,
+        carbs: 52,
+        fat: 20,
         servings: 4,
         dietCount: 1,
         isPopular: false
@@ -194,6 +201,8 @@ const productData: ProductItem[] = [
         cookingTime: 28,
         calories: 445,
         protein: 35,
+        carbs: 38,
+        fat: 16,
         servings: 1,
         dietCount: 4,
         isPopular: true
@@ -213,6 +222,8 @@ const productData: ProductItem[] = [
         cookingTime: 55,
         calories: 575,
         protein: 25,
+        carbs: 65,
+        fat: 22,
         servings: 3,
         dietCount: 0,
         isPopular: false
@@ -232,6 +243,8 @@ const productData: ProductItem[] = [
         cookingTime: 33,
         calories: 465,
         protein: 38,
+        carbs: 42,
+        fat: 15,
         servings: 2,
         dietCount: 2,
         isPopular: false
@@ -251,6 +264,8 @@ const productData: ProductItem[] = [
         cookingTime: 47,
         calories: 510,
         protein: 22,
+        carbs: 58,
+        fat: 19,
         servings: 4,
         dietCount: 5,
         isPopular: true
@@ -270,6 +285,8 @@ const productData: ProductItem[] = [
         cookingTime: 25,
         calories: 420,
         protein: 42,
+        carbs: 32,
+        fat: 12,
         servings: 1,
         dietCount: 2,
         isPopular: false
@@ -289,6 +306,8 @@ const productData: ProductItem[] = [
         cookingTime: 58,
         calories: 590,
         protein: 18,
+        carbs: 72,
+        fat: 24,
         servings: 3,
         dietCount: 3,
         isPopular: false
@@ -308,6 +327,8 @@ const productData: ProductItem[] = [
         cookingTime: 39,
         calories: 495,
         protein: 31,
+        carbs: 48,
+        fat: 17,
         servings: 2,
         dietCount: 1,
         isPopular: true
@@ -462,17 +483,33 @@ export const FlipRevealDemo = () => {
                                     }}
                                     className="pointer-events-auto relative flex h-auto w-full flex-col overflow-visible border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900 sm:w-[500px]"
                                 >
-                                <div className="relative h-full w-full">
+                                <div className="relative h-full w-full group">
                                     <MorphingDialogImage
                                         src={product.image}
                                         alt={product.alt}
                                         className="h-full w-full rounded-t-3xl"
                                     />
-                                    <div className="absolute top-4 left-4">
+                                    {/* Nutrition overlay on hover */}
+                                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-t-3xl z-30">
+                                        <div className="w-72 h-72">
+                                            <NutritionPieChart
+                                                nutrition={{
+                                                    calories: product.calories,
+                                                    protein: product.protein,
+                                                    carbs: product.carbs,
+                                                    fat: product.fat
+                                                }}
+                                                showTitle={false}
+                                                compact={true}
+                                                className="bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border-0 shadow-lg"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="absolute top-4 left-4 z-20">
                                         <AvatarGroupWithTooltips selectedDiets={product.dietIds} />
                                     </div>
                                     {product.isPopular && (
-                                        <div className="absolute top-4 right-4">
+                                        <div className="absolute top-4 right-4 z-20">
                                             <TooltipProvider delayDuration={300}>
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
