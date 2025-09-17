@@ -33,8 +33,8 @@ export const FlipReveal = ({ keys, hideClass = "", showClass = "", ...props }: F
         // Split the comma-separated flipKey back into an array
         const flipKeyArray = key.split(',');
 
-        // Check if any of the filter keys match any of the flipKey array items
-        return keys.some(filterKey => flipKeyArray.includes(filterKey));
+        // Check if ALL selected filter keys are present in the flipKey array
+        return keys.every(filterKey => flipKeyArray.includes(filterKey));
     };
 
     useGSAP(

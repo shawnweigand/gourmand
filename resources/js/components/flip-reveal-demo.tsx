@@ -34,6 +34,7 @@ type ProductItem = {
     alt: string;
     cookingTime: number;
     calories: number;
+    protein: number;
     servings: number;
     dietCount: number;
     isPopular: boolean;
@@ -105,7 +106,7 @@ const generateEquipment = (recipeId: string, count: number) => {
 };
 
 // Helper function to generate flipKey arrays and diet IDs based on product properties
-const generateFlipKeyAndDiets = (cookingTime: number, calories: number, isPopular: boolean, dietCount: number) => {
+const generateFlipKeyAndDiets = (cookingTime: number, calories: number, protein: number, isPopular: boolean, dietCount: number) => {
     const flipKey: string[] = [];
 
     // Add diet tags based on dietCount (using the same diet IDs from avatar-group-with-tooltip)
@@ -128,6 +129,11 @@ const generateFlipKeyAndDiets = (cookingTime: number, calories: number, isPopula
         flipKey.push("under-500-cal");
     }
 
+    // Add protein-based tags
+    if (protein > 30) {
+        flipKey.push("high-protein");
+    }
+
     return {
         flipKey,
         dietIds: selectedDiets
@@ -137,7 +143,7 @@ const generateFlipKeyAndDiets = (cookingTime: number, calories: number, isPopula
 const productData: ProductItem[] = [
     {
         id: "shirt-1",
-        ...generateFlipKeyAndDiets(35, 485, true, 3),
+        ...generateFlipKeyAndDiets(35, 485, 32, true, 3),
         ingredientCount: 8,
         ingredients: generateIngredients("shirt-1", 8),
         equipmentCount: 5,
@@ -149,13 +155,14 @@ const productData: ProductItem[] = [
         alt: "Premium cotton shirt in classic style",
         cookingTime: 35,
         calories: 485,
+        protein: 32,
         servings: 2,
         dietCount: 3,
         isPopular: true
     },
     {
         id: "goggles-1",
-        ...generateFlipKeyAndDiets(42, 520, false, 1),
+        ...generateFlipKeyAndDiets(42, 520, 28, false, 1),
         ingredientCount: 6,
         ingredients: generateIngredients("goggles-1", 6),
         equipmentCount: 4,
@@ -167,13 +174,14 @@ const productData: ProductItem[] = [
         alt: "Professional sport goggles with anti-fog coating",
         cookingTime: 42,
         calories: 520,
+        protein: 28,
         servings: 4,
         dietCount: 1,
         isPopular: false
     },
     {
         id: "shoes-1",
-        ...generateFlipKeyAndDiets(28, 445, true, 4),
+        ...generateFlipKeyAndDiets(28, 445, 35, true, 4),
         ingredientCount: 12,
         ingredients: generateIngredients("shoes-1", 12),
         equipmentCount: 6,
@@ -185,13 +193,14 @@ const productData: ProductItem[] = [
         alt: "High-performance running shoes with advanced cushioning",
         cookingTime: 28,
         calories: 445,
+        protein: 35,
         servings: 1,
         dietCount: 4,
         isPopular: true
     },
     {
         id: "goggles-2",
-        ...generateFlipKeyAndDiets(55, 575, false, 0),
+        ...generateFlipKeyAndDiets(55, 575, 25, false, 0),
         ingredientCount: 5,
         ingredients: generateIngredients("goggles-2", 5),
         equipmentCount: 3,
@@ -203,13 +212,14 @@ const productData: ProductItem[] = [
         alt: "Ultra-lightweight racing goggles for speed",
         cookingTime: 55,
         calories: 575,
+        protein: 25,
         servings: 3,
         dietCount: 0,
         isPopular: false
     },
     {
         id: "shirt-2",
-        ...generateFlipKeyAndDiets(33, 465, false, 2),
+        ...generateFlipKeyAndDiets(33, 465, 38, false, 2),
         ingredientCount: 9,
         ingredients: generateIngredients("shirt-2", 9),
         equipmentCount: 4,
@@ -221,13 +231,14 @@ const productData: ProductItem[] = [
         alt: "Casual denim shirt for weekend wear",
         cookingTime: 33,
         calories: 465,
+        protein: 38,
         servings: 2,
         dietCount: 2,
         isPopular: false
     },
     {
         id: "shoes-2",
-        ...generateFlipKeyAndDiets(47, 510, true, 5),
+        ...generateFlipKeyAndDiets(47, 510, 22, true, 5),
         ingredientCount: 15,
         ingredients: generateIngredients("shoes-2", 15),
         equipmentCount: 7,
@@ -239,13 +250,14 @@ const productData: ProductItem[] = [
         alt: "Professional basketball sneakers with ankle support",
         cookingTime: 47,
         calories: 510,
+        protein: 22,
         servings: 4,
         dietCount: 5,
         isPopular: true
     },
     {
         id: "shirt-3",
-        ...generateFlipKeyAndDiets(25, 420, false, 2),
+        ...generateFlipKeyAndDiets(25, 420, 42, false, 2),
         ingredientCount: 7,
         ingredients: generateIngredients("shirt-3", 7),
         equipmentCount: 3,
@@ -257,13 +269,14 @@ const productData: ProductItem[] = [
         alt: "Elegant formal dress shirt for business",
         cookingTime: 25,
         calories: 420,
+        protein: 42,
         servings: 1,
         dietCount: 2,
         isPopular: false
     },
     {
         id: "shoes-3",
-        ...generateFlipKeyAndDiets(58, 590, false, 3),
+        ...generateFlipKeyAndDiets(58, 590, 18, false, 3),
         ingredientCount: 11,
         ingredients: generateIngredients("shoes-3", 11),
         equipmentCount: 5,
@@ -275,13 +288,14 @@ const productData: ProductItem[] = [
         alt: "Rugged trail running shoes for outdoor adventures",
         cookingTime: 58,
         calories: 590,
+        protein: 18,
         servings: 3,
         dietCount: 3,
         isPopular: false
     },
     {
         id: "goggles-3",
-        ...generateFlipKeyAndDiets(39, 495, true, 1),
+        ...generateFlipKeyAndDiets(39, 495, 31, true, 1),
         ingredientCount: 10,
         ingredients: generateIngredients("goggles-3", 10),
         equipmentCount: 4,
@@ -293,6 +307,7 @@ const productData: ProductItem[] = [
         alt: "Competition-grade swimming goggles",
         cookingTime: 39,
         calories: 495,
+        protein: 31,
         servings: 2,
         dietCount: 1,
         isPopular: true
@@ -301,15 +316,32 @@ const productData: ProductItem[] = [
 
 
 export const FlipRevealDemo = () => {
-    const [key, setKey] = useState("all");
+    const [selectedKeys, setSelectedKeys] = useState<string[]>(["all"]);
 
     return (
         <div className="flex min-h-120 flex-col items-center gap-8">
             <ToggleGroup
-                type="single"
+                type="multiple"
                 className="bg-background rounded-md border p-1"
-                value={key}
-                onValueChange={(e) => setKey(e)}>
+                value={selectedKeys}
+                onValueChange={(keys) => {
+                    // If "all" is being toggled on, clear other selections
+                    if (keys.includes("all") && !selectedKeys.includes("all")) {
+                        setSelectedKeys(["all"]);
+                    }
+                    // If other keys are being selected and "all" was previously selected, remove "all"
+                    else if (keys.length > 0 && keys.includes("all") && selectedKeys.includes("all") && keys.length > 1) {
+                        setSelectedKeys(keys.filter(key => key !== "all"));
+                    }
+                    // If no keys selected, default to "all"
+                    else if (keys.length === 0) {
+                        setSelectedKeys(["all"]);
+                    }
+                    // Normal case: just update the selected keys
+                    else {
+                        setSelectedKeys(keys);
+                    }
+                }}>
                 <ToggleGroupItem value="all" className="sm:px-4">
                     All
                 </ToggleGroupItem>
@@ -337,8 +369,11 @@ export const FlipRevealDemo = () => {
                 <ToggleGroupItem value="gluten-free" className="sm:px-4">
                     Gluten-Free
                 </ToggleGroupItem>
+                <ToggleGroupItem value="high-protein" className="sm:px-4">
+                    High Protein
+                </ToggleGroupItem>
             </ToggleGroup>
-            <FlipReveal className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={[key]} showClass="flex" hideClass="hidden">
+            <FlipReveal className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={selectedKeys} showClass="flex" hideClass="hidden">
                 {productData.map((product) => (
                     <FlipRevealItem key={product.id} flipKey={product.flipKey}>
                         <MorphingDialog
