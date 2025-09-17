@@ -1,7 +1,7 @@
 import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
 import { FlipRevealDemo } from '@/components/flip-reveal-demo';
 import AppLayout from '@/layouts/app-layout';
-import { dashboard } from '@/routes';
+import { menu } from '@/routes';
 import { type BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/react';
 
@@ -12,7 +12,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-export default function Dashboard() {
+export default function Menu() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Menu" />

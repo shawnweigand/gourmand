@@ -1,7 +1,9 @@
 <?php
 
+use App\Data\RecipeData;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\RecipeController;
+use App\Models\Recipe;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,7 +24,15 @@ Route::middleware([
     ValidateSessionWithWorkOS::class,
 ])->group(function () {
     Route::get('menu', function () {
-        return Inertia::render('dashboard');
+        $recipes = Recipe::all();
+        /** @var User $user */
+        $user = Auth::user();
+        $userSavedRecipeSlugs = $user->recipes()->wherePivot('saved', true)->pluck('slug')->toArray();
+
+        return Inertia::render('menu', [
+            'recipes' => fn () => RecipeData::collect($recipes),
+            'userSavedRecipeSlugs' => $userSavedRecipeSlugs,
+        ]);
     })->name('menu');
 
     Route::get('credits', function () {

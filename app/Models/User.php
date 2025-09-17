@@ -58,7 +58,7 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Recipe::class, 'user_recipe')
             ->using(UserRecipe::class)
-            ->withPivot('unlocked', 'expiration')
+            ->withPivot('saved', 'unlocked', 'expiration')
             ->withTimestamps();
     }
 }
