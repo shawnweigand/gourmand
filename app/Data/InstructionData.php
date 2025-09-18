@@ -4,7 +4,9 @@ namespace App\Data;
 
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class InstructionData extends Data
 {
     public function __construct(

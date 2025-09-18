@@ -21,7 +21,7 @@ import {
   MorphingDialogDescription,
   MorphingDialogContainer,
 } from "@/components/ui/morphing-dialog";
-import { PlusIcon, Clock, Flame, Utensils, Star, X } from "lucide-react";
+import { PlusIcon, Clock, Flame, Utensils, Star, X, BadgeCheck, Bookmark } from "lucide-react";
 import { SourceBadge } from "@/components/ui/source-badge";
 import { UserAvatars } from "@/components/ui/user-avatars";
 import { AvatarGroupWithTooltips } from "@/components/ui/avatar-group-with-tooltip";
@@ -47,72 +47,16 @@ type ProductItem = {
     servings: number;
     dietCount: number;
     isPopular: boolean;
+    isSaved: boolean;
+    trait?: string | null;
     ingredientCount: number;
     ingredients: Array<{ id: number; name: string; image: string }>;
     equipmentCount: number;
     equipment: Array<{ id: number; name: string; image: string }>;
+    source_type: string | null;
+    source_url: string | null;
 };
 
-// Sample ingredients data
-const sampleIngredients = [
-    { id: 1, name: "Ground Pork", image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=150&h=150&fit=crop&crop=face" },
-    { id: 2, name: "Cannellini Beans", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=150&h=150&fit=crop&crop=face" },
-    { id: 3, name: "Kale", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=150&h=150&fit=crop&crop=face" },
-    { id: 4, name: "Carrots", image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=150&h=150&fit=crop&crop=face" },
-    { id: 5, name: "Lemon", image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=150&h=150&fit=crop&crop=face" },
-    { id: 6, name: "Onion", image: "https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=150&h=150&fit=crop&crop=face" },
-    { id: 7, name: "Garlic", image: "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=150&h=150&fit=crop&crop=face" },
-    { id: 8, name: "Tomatoes", image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=150&h=150&fit=crop&crop=face" },
-    { id: 9, name: "Chicken", image: "https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=150&h=150&fit=crop&crop=face" },
-    { id: 10, name: "Rice", image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=150&h=150&fit=crop&crop=face" },
-    { id: 11, name: "Spinach", image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=150&h=150&fit=crop&crop=face" },
-    { id: 12, name: "Mushrooms", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=150&h=150&fit=crop&crop=face" },
-    { id: 13, name: "Bell Peppers", image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=150&h=150&fit=crop&crop=face" },
-    { id: 14, name: "Zucchini", image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=150&h=150&fit=crop&crop=face" },
-    { id: 15, name: "Broccoli", image: "https://images.unsplash.com/photo-1584270354949-c2b022b2e76c?w=150&h=150&fit=crop&crop=face" },
-];
-
-// Sample equipment data
-const sampleEquipment = [
-    { id: 1, name: "Large Pot", image: "https://spoonacular.com/cdn/equipment_100x100/pot.jpg" },
-    { id: 2, name: "Cutting Board", image: "https://spoonacular.com/cdn/equipment_100x100/cutting-board.jpg" },
-    { id: 3, name: "Chef's Knife", image: "https://spoonacular.com/cdn/equipment_100x100/chefs-knife.jpg" },
-    { id: 5, name: "Measuring Cups", image: "https://spoonacular.com/cdn/equipment_100x100/measuring-cup.jpg" },
-    { id: 6, name: "Strainer", image: "https://spoonacular.com/cdn/equipment_100x100/colander.jpg" },
-    { id: 7, name: "Ladle", image: "https://spoonacular.com/cdn/equipment_100x100/ladle.jpg" },
-    { id: 8, name: "Garlic Press", image: "https://spoonacular.com/cdn/equipment_100x100/garlic-press.jpg" },
-    { id: 9, name: "Can Opener", image: "https://spoonacular.com/cdn/equipment_100x100/can-opener.jpg" },
-    { id: 10, name: "Mixing Bowl", image: "https://spoonacular.com/cdn/equipment_100x100/mixing-bowl.jpg" },
-    { id: 11, name: "Whisk", image: "https://spoonacular.com/cdn/equipment_100x100/whisk.jpg" },
-    { id: 12, name: "Tongs", image: "https://spoonacular.com/cdn/equipment_100x100/tongs.jpg" },
-    { id: 13, name: "Spatula", image: "https://spoonacular.com/cdn/equipment_100x100/spatula.jpg" },
-    { id: 14, name: "Grater", image: "https://spoonacular.com/cdn/equipment_100x100/grater.jpg" },
-    { id: 15, name: "Peeler", image: "https://spoonacular.com/cdn/equipment_100x100/peeler.jpg" },
-];
-
-// Helper function to generate unique ingredients for each recipe
-const generateIngredients = (recipeId: string, count: number) => {
-    // Use recipe ID to create a deterministic seed for consistent ingredient selection
-    const seed = recipeId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-    const shuffled = [...sampleIngredients].sort((a, b) => {
-        const aHash = (a.id + seed) % sampleIngredients.length;
-        const bHash = (b.id + seed) % sampleIngredients.length;
-        return aHash - bHash;
-    });
-    return shuffled.slice(0, count);
-};
-
-// Helper function to generate unique equipment for each recipe
-const generateEquipment = (recipeId: string, count: number) => {
-    // Use recipe ID to create a deterministic seed for consistent equipment selection
-    const seed = recipeId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-    const shuffled = [...sampleEquipment].sort((a, b) => {
-        const aHash = (a.id + seed) % sampleEquipment.length;
-        const bHash = (b.id + seed) % sampleEquipment.length;
-        return aHash - bHash;
-    });
-    return shuffled.slice(0, count);
-};
 
 // Helper function to generate flipKey arrays and diet IDs based on product properties
 const generateFlipKeyAndDiets = (cookingTime: number, calories: number, protein: number, isPopular: boolean, dietCount: number) => {
@@ -149,197 +93,59 @@ const generateFlipKeyAndDiets = (cookingTime: number, calories: number, protein:
     };
 };
 
-const productData: ProductItem[] = [
-    {
-        id: "shirt-1",
-        ...generateFlipKeyAndDiets(35, 485, 32, true, 3),
-        ingredientCount: 8,
-        ingredients: generateIngredients("shirt-1", 8),
-        equipmentCount: 5,
-        equipment: generateEquipment("shirt-1", 5),
-        title: "One-Pot Pork Cannellini Kale Soup",
-        subtitle: "with Carrot & Lemon",
-        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
-        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
-        alt: "Premium cotton shirt in classic style",
-        cookingTime: 35,
-        calories: 485,
-        protein: 32,
-        carbs: 45,
-        fat: 18,
-        servings: 2,
-        dietCount: 3,
-        isPopular: true
-    },
-    {
-        id: "goggles-1",
-        ...generateFlipKeyAndDiets(42, 520, 28, false, 1),
-        ingredientCount: 6,
-        ingredients: generateIngredients("goggles-1", 6),
-        equipmentCount: 4,
-        equipment: generateEquipment("goggles-1", 4),
-        title: "One-Pot Pork Cannellini Kale Soup",
-        subtitle: "with Carrot & Lemon",
-        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
-        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
-        alt: "Professional sport goggles with anti-fog coating",
-        cookingTime: 42,
-        calories: 520,
-        protein: 28,
-        carbs: 52,
-        fat: 20,
-        servings: 4,
-        dietCount: 1,
-        isPopular: false
-    },
-    {
-        id: "shoes-1",
-        ...generateFlipKeyAndDiets(28, 445, 35, true, 4),
-        ingredientCount: 12,
-        ingredients: generateIngredients("shoes-1", 12),
-        equipmentCount: 6,
-        equipment: generateEquipment("shoes-1", 6),
-        title: "One-Pot Pork Cannellini Kale Soup",
-        subtitle: "with Carrot & Lemon",
-        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
-        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
-        alt: "High-performance running shoes with advanced cushioning",
-        cookingTime: 28,
-        calories: 445,
-        protein: 35,
-        carbs: 38,
-        fat: 16,
-        servings: 1,
-        dietCount: 4,
-        isPopular: true
-    },
-    {
-        id: "goggles-2",
-        ...generateFlipKeyAndDiets(55, 575, 25, false, 0),
-        ingredientCount: 5,
-        ingredients: generateIngredients("goggles-2", 5),
-        equipmentCount: 3,
-        equipment: generateEquipment("goggles-2", 3),
-        title: "One-Pot Pork Cannellini Kale Soup",
-        subtitle: "with Carrot & Lemon",
-        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
-        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
-        alt: "Ultra-lightweight racing goggles for speed",
-        cookingTime: 55,
-        calories: 575,
-        protein: 25,
-        carbs: 65,
-        fat: 22,
-        servings: 3,
-        dietCount: 0,
-        isPopular: false
-    },
-    {
-        id: "shirt-2",
-        ...generateFlipKeyAndDiets(33, 465, 38, false, 2),
-        ingredientCount: 9,
-        ingredients: generateIngredients("shirt-2", 9),
-        equipmentCount: 4,
-        equipment: generateEquipment("shirt-2", 4),
-        title: "One-Pot Pork Cannellini Kale Soup",
-        subtitle: "with Carrot & Lemon",
-        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
-        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
-        alt: "Casual denim shirt for weekend wear",
-        cookingTime: 33,
-        calories: 465,
-        protein: 38,
-        carbs: 42,
-        fat: 15,
-        servings: 2,
-        dietCount: 2,
-        isPopular: false
-    },
-    {
-        id: "shoes-2",
-        ...generateFlipKeyAndDiets(47, 510, 22, true, 5),
-        ingredientCount: 15,
-        ingredients: generateIngredients("shoes-2", 15),
-        equipmentCount: 7,
-        equipment: generateEquipment("shoes-2", 7),
-        title: "One-Pot Pork Cannellini Kale Soup",
-        subtitle: "with Carrot & Lemon",
-        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
-        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
-        alt: "Professional basketball sneakers with ankle support",
-        cookingTime: 47,
-        calories: 510,
-        protein: 22,
-        carbs: 58,
-        fat: 19,
-        servings: 4,
-        dietCount: 5,
-        isPopular: true
-    },
-    {
-        id: "shirt-3",
-        ...generateFlipKeyAndDiets(25, 420, 42, false, 2),
-        ingredientCount: 7,
-        ingredients: generateIngredients("shirt-3", 7),
-        equipmentCount: 3,
-        equipment: generateEquipment("shirt-3", 3),
-        title: "One-Pot Pork Cannellini Kale Soup",
-        subtitle: "with Carrot & Lemon",
-        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
-        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
-        alt: "Elegant formal dress shirt for business",
-        cookingTime: 25,
-        calories: 420,
-        protein: 42,
-        carbs: 32,
-        fat: 12,
-        servings: 1,
-        dietCount: 2,
-        isPopular: false
-    },
-    {
-        id: "shoes-3",
-        ...generateFlipKeyAndDiets(58, 590, 18, false, 3),
-        ingredientCount: 11,
-        ingredients: generateIngredients("shoes-3", 11),
-        equipmentCount: 5,
-        equipment: generateEquipment("shoes-3", 5),
-        title: "One-Pot Pork Cannellini Kale Soup",
-        subtitle: "with Carrot & Lemon",
-        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
-        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
-        alt: "Rugged trail running shoes for outdoor adventures",
-        cookingTime: 58,
-        calories: 590,
-        protein: 18,
-        carbs: 72,
-        fat: 24,
-        servings: 3,
-        dietCount: 3,
-        isPopular: false
-    },
-    {
-        id: "goggles-3",
-        ...generateFlipKeyAndDiets(39, 495, 31, true, 1),
-        ingredientCount: 10,
-        ingredients: generateIngredients("goggles-3", 10),
-        equipmentCount: 4,
-        equipment: generateEquipment("goggles-3", 4),
-        title: "One-Pot Pork Cannellini Kale Soup",
-        subtitle: "with Carrot & Lemon",
-        description: "No matter the weather, it's tough not to crave a big bowl of soup (i.e. the culinary equivalent of a bear hug). Tonight's soup is chock-full of goodness—that is to say, spiced ground pork, chunks of carrots, smooth cannellini beans, and tender curly kale. Bust out your literal or metaphoric blanket, and get ready to wrap yourself in this meal that's as satisfying as it is delicious.",
-        image: "/images/recipes/One-Pot Pork Cannellini Kale Soup.webp",
-        alt: "Competition-grade swimming goggles",
-        cookingTime: 39,
-        calories: 495,
-        protein: 31,
-        carbs: 48,
-        fat: 17,
-        servings: 2,
-        dietCount: 1,
-        isPopular: true
-    }
-];
+// Transform recipe data to ProductItem format
+const transformRecipesToProductItems = (recipes: App.Data.RecipeData[], userSavedRecipeSlugs: string[]): ProductItem[] => {
+    return recipes.map((recipe, index) => {
+        const { flipKey, dietIds } = generateFlipKeyAndDiets(
+            recipe.ready_in_minutes,
+            recipe.nutrition.calories,
+            recipe.nutrition.protein,
+            recipe.trait === 'popular', // Use trait field to determine if popular
+            recipe.diets.length
+        );
+
+        // Transform ingredients to the expected format
+        const transformedIngredients = recipe.ingredients.map((ingredient, idx) => ({
+            id: idx + 1,
+            name: ingredient.name,
+            image: ingredient.image
+        }));
+
+        // Transform equipment to the expected format
+        const transformedEquipment = recipe.equipment.map((equipment, idx) => ({
+            id: idx + 1,
+            name: equipment.name,
+            image: equipment.image
+        }));
+
+        return {
+            id: recipe.slug,
+            flipKey,
+            dietIds,
+            title: recipe.title,
+            subtitle: recipe.subtitle,
+            description: recipe.description,
+            image: recipe.image,
+            alt: recipe.title,
+            cookingTime: recipe.ready_in_minutes,
+            calories: recipe.nutrition.calories,
+            protein: recipe.nutrition.protein,
+            carbs: recipe.nutrition.carbs,
+            fat: recipe.nutrition.fat,
+            servings: recipe.servings,
+            dietCount: recipe.diets.length,
+            isPopular: recipe.trait === 'popular',
+            isSaved: userSavedRecipeSlugs.includes(recipe.slug),
+            trait: recipe.trait,
+            ingredientCount: recipe.ingredients.length,
+            ingredients: transformedIngredients,
+            equipmentCount: recipe.equipment.length,
+            equipment: transformedEquipment,
+            source_type: recipe.source_type,
+            source_url: recipe.source_url
+        };
+    });
+};
 
 // Custom FlipReveal component that can disable initial animation
 type FlipRevealWithAnimationProps = {
@@ -421,9 +227,17 @@ const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableA
     return <div {...props} ref={wrapperRef} />;
 };
 
-export const FlipRevealDemo = () => {
+interface FlipRevealDemoProps {
+    recipes: App.Data.RecipeData[];
+    userSavedRecipeSlugs: string[];
+}
+
+export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemoProps) => {
     const [selectedKeys, setSelectedKeys] = useState<string[]>(["all"]);
     const [hasInteracted, setHasInteracted] = useState<boolean>(false);
+
+    // Transform the recipe data to ProductItem format
+    const productData = transformRecipesToProductItems(recipes, userSavedRecipeSlugs);
 
     return (
         <div className="flex min-h-120 flex-col items-center gap-8">
@@ -507,29 +321,41 @@ export const FlipRevealDemo = () => {
                                     <div className="absolute top-3 left-3">
                                         <AvatarGroupWithTooltips selectedDiets={product.dietIds} />
                                     </div>
-                                    {product.isPopular && (
+                                    {(product.isSaved || product.isPopular || product.trait === 'new') && (
                                         <div className="absolute top-3 right-3">
                                             <TooltipProvider delayDuration={300}>
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
-                                                        <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
-                                                            <Star size={16} className="text-white fill-white" />
-                                                        </div>
+                                                        {product.isSaved ? (
+                                                            <div className="bg-red-500 rounded-full p-2 shadow-lg">
+                                                                <Bookmark size={16} className="text-white fill-white" />
+                                                            </div>
+                                                        ) : product.trait === 'new' ? (
+                                                            <div className="bg-blue-500 rounded-full p-2 shadow-lg">
+                                                                <BadgeCheck size={16} className="text-white fill-white" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
+                                                                <Star size={16} className="text-white fill-white" />
+                                                            </div>
+                                                        )}
                                                     </TooltipTrigger>
                                                     <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
-                                                        Popular
+                                                        {product.isSaved ? 'Saved' : product.trait === 'new' ? 'New' : 'Popular'}
                                                     </TooltipContent>
                                                 </Tooltip>
                                             </TooltipProvider>
                                         </div>
                                     )}
                                 </div>
-                                <div className="flex flex-grow flex-col p-6">
+                                <div className="flex flex-grow flex-col p-6 relative">
                                     <div className="flex flex-row items-start justify-between mb-2">
-                                        <SourceBadge
-                                            displayText="HelloFresh"
-                                            url="https://www.hellofresh.com/recipes/one-pot-pork-cannellini-kale-soup-63694f59bcf4f3708101fc13"
-                                        />
+                                        {product.source_type && product.source_url && (
+                                            <SourceBadge
+                                                displayText={product.source_type}
+                                                url={product.source_url}
+                                            />
+                                        )}
                                         <button
                                             type="button"
                                             className="relative flex h-8 w-8 shrink-0 scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98] dark:border-zinc-50/10 dark:bg-zinc-900 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:focus-visible:ring-zinc-500"
@@ -596,29 +422,41 @@ export const FlipRevealDemo = () => {
                                     <div className="absolute top-4 left-4 z-20">
                                         <AvatarGroupWithTooltips selectedDiets={product.dietIds} />
                                     </div>
-                                    {product.isPopular && (
+                                    {(product.isSaved || product.isPopular || product.trait === 'new') && (
                                         <div className="absolute top-4 right-4 z-20">
                                             <TooltipProvider delayDuration={300}>
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
-                                                        <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
-                                                            <Star size={18} className="text-white fill-white" />
-                                                        </div>
+                                                        {product.isSaved ? (
+                                                            <div className="bg-red-500 rounded-full p-2 shadow-lg">
+                                                                <Bookmark size={18} className="text-white fill-white" />
+                                                            </div>
+                                                        ) : product.trait === 'new' ? (
+                                                            <div className="bg-blue-500 rounded-full p-2 shadow-lg">
+                                                                <BadgeCheck size={18} className="text-white fill-white" />
+                                                            </div>
+                                                        ) : (
+                                                            <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
+                                                                <Star size={18} className="text-white fill-white" />
+                                                            </div>
+                                                        )}
                                                     </TooltipTrigger>
                                                     <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
-                                                        Popular
+                                                        {product.isSaved ? 'Saved' : product.trait === 'new' ? 'New' : 'Popular'}
                                                     </TooltipContent>
                                                 </Tooltip>
                                             </TooltipProvider>
                                         </div>
                                     )}
                                 </div>
-                                    <div className="p-6">
+                                    <div className="p-6 relative">
                                         <div className="flex flex-row items-center justify-between mb-3">
-                                            <SourceBadge
-                                                displayText="HelloFresh"
-                                                url="https://www.hellofresh.com/recipes/one-pot-pork-cannellini-kale-soup-63694f59bcf4f3708101fc13"
-                                            />
+                                            {product.source_type && product.source_url && (
+                                                <SourceBadge
+                                                    displayText={product.source_type}
+                                                    url={product.source_url}
+                                                />
+                                            )}
                                             <MorphingDialogClose
                                                 className="relative flex h-8 w-8 shrink-0 scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98] dark:border-zinc-50/10 dark:bg-zinc-900 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:focus-visible:ring-zinc-500 -mt-10"
                                                 aria-label="Close dialog"
@@ -678,7 +516,7 @@ export const FlipRevealDemo = () => {
                                                 </div>
                                             </div>
                                             <div className="mt-6 flex justify-center">
-                                                <Link href={`/recipes/${product.id}`}>
+                                                <Link href={route('recipes.show', product.id)}>
                                                     <FlipButton
                                                         frontText="Let's cook!"
                                                         backText="Grab your apron"

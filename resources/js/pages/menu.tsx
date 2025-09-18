@@ -12,7 +12,12 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-export default function Menu() {
+interface MenuProps {
+    recipes: App.Data.RecipeData[];
+    userSavedRecipeSlugs: string[];
+}
+
+export default function Menu({ recipes, userSavedRecipeSlugs }: MenuProps) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Menu" />
@@ -29,7 +34,7 @@ export default function Menu() {
                     </div>
                 </div>
                 <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border p-8">
-                    <FlipRevealDemo />
+                    <FlipRevealDemo recipes={recipes} userSavedRecipeSlugs={userSavedRecipeSlugs} />
                 </div>
             </div>
         </AppLayout>

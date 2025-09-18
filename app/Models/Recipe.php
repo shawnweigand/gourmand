@@ -98,7 +98,7 @@ class Recipe extends Model
                     name: $equipment['name'],
                     image: $equipment['image'],
                 ))
-                ->toArray(),
+                ->all(),
             ingredients: collect($this->ingredients)
                 ->map(fn ($ingredient) => new IngredientData(
                     name: $ingredient['name'],
@@ -106,7 +106,7 @@ class Recipe extends Model
                     quantity: $ingredient['quantity'],
                     unit: $ingredient['unit'],
                 ))
-                ->toArray(),
+                ->all(),
             diets: $this->diets,
             allergens: $this->allergens,
             trait: $this->trait,
@@ -122,9 +122,9 @@ class Recipe extends Model
                             video: $substep['video'],
                             audio: $substep['audio'],
                         ))
-                        ->toArray(),
+                        ->all(),
                 ))
-                ->toArray(),
+                ->all(),
         );
     }
 }

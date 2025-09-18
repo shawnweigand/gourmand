@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Data\UserData;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -12,7 +13,7 @@ use Laravel\Cashier\Billable;
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, Billable;
+    use Billable, HasFactory, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -60,5 +61,13 @@ class User extends Authenticatable
             ->using(UserRecipe::class)
             ->withPivot('saved', 'unlocked', 'expiration')
             ->withTimestamps();
+    }
+
+    /**
+     * Convert the model to UserData.
+     */
+    public function toData(): UserData
+    {
+        return UserData::fromModel($this);
     }
 }
