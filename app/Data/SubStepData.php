@@ -9,7 +9,6 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class SubStepData extends Data
 {
     public function __construct(
-        public string $uuid,
         public string $text,
         public string $video,
         public string $audio,

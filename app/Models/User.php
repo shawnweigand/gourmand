@@ -62,12 +62,4 @@ class User extends Authenticatable
             ->withPivot('saved', 'unlocked', 'expiration')
             ->withTimestamps();
     }
-
-    /**
-     * Convert the model to UserData.
-     */
-    public function toData(): UserData
-    {
-        return UserData::fromModel($this);
-    }
 }

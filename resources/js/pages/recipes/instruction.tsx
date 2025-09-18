@@ -3,52 +3,16 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, ChefHat, Play, Pause, RotateCcw, X, Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-interface SubStep {
-    order: number;
-    step: string;
-}
-
-interface Instruction {
-    uuid: string;
-    order: number;
-    step: string;
-    subSteps: SubStep[];
-}
-
-interface Recipe {
-    id: string;
-    slug: string;
-    title: string;
-    subtitle: string;
-    description: string;
-    image: string;
-    alt: string;
-    cookingTime: number;
-    calories: number;
-    servings: number;
-    dietCount: number;
-    isPopular: boolean;
-    dietIds: string[];
-    allergens: string[];
-    ingredients: Array<{ id: number; name: string; image: string; quantity: string }>;
-    equipment: Array<{ id: number; name: string; image: string }>;
-    instructions: Instruction[];
-}
-
 interface InstructionPageProps {
-    recipe: Recipe;
-    instruction: Instruction;
-    allInstructions: Instruction[];
-    currentIndex: number;
-    totalSteps: number;
+    recipe: App.Data.RecipeData;
+    instruction: App.Data.InstructionData;
+    currentInstructionIndex: number;
 }
 
 export default function InstructionPage({
     recipe,
     instruction,
-    allInstructions,
-    currentIndex,
-    totalSteps
+    currentInstructionIndex
 }: InstructionPageProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const [isPlaying, setIsPlaying] = useState(true);
@@ -57,6 +21,11 @@ export default function InstructionPage({
     const [currentSubStepIndex, setCurrentSubStepIndex] = useState(0);
     const [showFirstInstructionOverlay, setShowFirstInstructionOverlay] = useState(true);
 
+    // Derived values from the available data
+    const totalSteps = recipe.instructions.length;
+    const currentIndex = currentInstructionIndex;
+    const allInstructions = recipe.instructions;
+    
     // Check if this is the first instruction
     const isFirstInstruction = currentIndex === 0;
 
@@ -80,12 +49,12 @@ export default function InstructionPage({
     };
 
     const goToNextSubStep = () => {
-        if (instruction.subSteps.length === 0) {
+        if (instruction.substeps.length === 0) {
             goToNextStep();
             return;
         }
 
-        if (currentSubStepIndex < instruction.subSteps.length - 1) {
+        if (currentSubStepIndex < instruction.substeps.length - 1) {
             // Mark current substep as completed
             setCompletedSubSteps(prev => new Set([...prev, currentSubStepIndex]));
             setCurrentSubStepIndex(prev => prev + 1);
@@ -130,7 +99,7 @@ export default function InstructionPage({
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
         };
-    }, [currentSubStepIndex, instruction.subSteps.length, isFirstInstruction, showFirstInstructionOverlay]);
+    }, [currentSubStepIndex, instruction.substeps.length, isFirstInstruction, showFirstInstructionOverlay]);
 
     // Handle video events
     useEffect(() => {
@@ -151,7 +120,7 @@ export default function InstructionPage({
 
     return (
         <div className="fixed inset-0 bg-black z-50 flex flex-col">
-            <Head title={`Step ${instruction.order}: ${instruction.step} - ${recipe.title}`} />
+            <Head title={`Step ${currentIndex + 1}: ${instruction.title} - ${recipe.title}`} />
 
             {/* Header */}
             <div className="absolute top-0 left-0 right-0 z-10 bg-gradient-to-b from-black/50 to-transparent p-6">
@@ -169,7 +138,7 @@ export default function InstructionPage({
 
                     <div className="flex items-center gap-4">
                         <div className="text-sm text-white/80">
-                            Step {instruction.order} of {totalSteps}
+                            Step {currentIndex + 1} of {totalSteps}
                         </div>
                         <div className="w-32 bg-white/20 rounded-full h-2">
                             <div
@@ -255,23 +224,23 @@ export default function InstructionPage({
                             <div className="flex items-center gap-4 mb-6">
                                 <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
                                     <span className="text-2xl font-bold text-white">
-                                        {instruction.order}
+                                        {currentIndex + 1}
                                     </span>
                                 </div>
                                 <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-                                    {instruction.step}
+                                    {instruction.title}
                                 </h1>
                             </div>
 
                             {/* Sub-steps */}
-                            {instruction.subSteps.length > 0 && (
+                            {instruction.substeps.length > 0 && (
                                 <div className="space-y-4">
-                                    {instruction.subSteps.map((subStep, index) => {
+                                    {instruction.substeps.map((subStep: SubStep, index: number) => {
                                         const isCompleted = completedSubSteps.has(index);
                                         const isCurrent = index === currentSubStepIndex;
 
                                         return (
-                                            <div key={subStep.order} className={`flex gap-4 transition-all duration-300 ${
+                                            <div key={index} className={`flex gap-4 transition-all duration-300 ${
                                                 isCurrent ? 'bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg border border-blue-200 dark:border-blue-800' : ''
                                             }`}>
                                                 <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
@@ -285,7 +254,7 @@ export default function InstructionPage({
                                                         <Check size={16} />
                                                     ) : (
                                                         <span className="text-sm font-medium">
-                                                            {subStep.order}
+                                                            {index + 1}
                                                         </span>
                                                     )}
                                                 </div>
@@ -296,7 +265,7 @@ export default function InstructionPage({
                                                             ? 'text-blue-700 dark:text-blue-300 font-medium'
                                                             : 'text-zinc-700 dark:text-zinc-300'
                                                 }`}>
-                                                    {subStep.step}
+                                                    {subStep.text}
                                                 </p>
                                             </div>
                                         );

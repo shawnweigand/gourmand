@@ -10,6 +10,7 @@ quantity: string;
 unit: string;
 };
 export type InstructionData = {
+uuid: string;
 title: string;
 image: string;
 substeps: Array<App.Data.SubStepData>;
@@ -40,7 +41,6 @@ intro_audio: string | null;
 instructions: Array<App.Data.InstructionData>;
 };
 export type SubStepData = {
-uuid: string;
 text: string;
 video: string;
 audio: string;

@@ -79,11 +79,11 @@ class RecipeData extends Data
             intro_audio: $recipe->intro_audio,
             instructions: collect($recipe->instructions)
                 ->map(fn ($instruction) => new InstructionData(
+                    uuid: $instruction['uuid'] ?? \Illuminate\Support\Str::uuid()->toString(),
                     title: $instruction['title'],
                     image: $instruction['image'],
                     substeps: collect($instruction['substeps'] ?? [])
                         ->map(fn ($substep) => new SubStepData(
-                            uuid: $substep['uuid'],
                             text: $substep['text'],
                             video: $substep['video'],
                             audio: $substep['audio'],

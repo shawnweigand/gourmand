@@ -10,52 +10,13 @@ import { WarpDialog, WarpDialogContent, WarpDialogTrigger } from '@/components/u
 import { Button } from '@/components/ui/button';
 import { CountAnimation } from '@/components/ui/count-animation';
 import NutritionPieChart from '@/components/nutrition-pie-chart';
-import { Clock, Flame, Utensils, Star, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, ArrowRight, Play } from 'lucide-react';
+import { Clock, Flame, Utensils, Star, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, BadgeCheck, Bookmark } from 'lucide-react';
 import { type BreadcrumbItem } from '@/types';
 
-interface SubStep {
-    order: number;
-    step: string;
-}
-
-interface Instruction {
-    uuid: string;
-    order: number;
-    step: string;
-    subSteps: SubStep[];
-}
-
-interface NutritionData {
-    calories: number;
-    protein: number;
-    carbs: number;
-    fat: number;
-}
-
-interface Recipe {
-    id: string;
-    slug: string;
-    title: string;
-    subtitle: string;
-    description: string;
-    image: string;
-    alt: string;
-    cookingTime: number;
-    calories: number;
-    servings: number;
-    dietCount: number;
-    isPopular: boolean;
-    dietIds: string[];
-    allergens: string[];
-    nutrition: NutritionData;
-    ingredients: Array<{ id: number; name: string; image: string; quantity: string }>;
-    equipment: Array<{ id: number; name: string; image: string }>;
-    instructions: Instruction[];
-}
-
 interface RecipeShowProps {
-    recipe: Recipe;
+    recipe: App.Data.RecipeData;
     userCredits: number;
+    userSavedRecipeSlugs: string[];
 }
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -69,7 +30,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
+export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }: RecipeShowProps) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={`${recipe.title} - Recipe`} />
@@ -93,24 +54,34 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                         <div className="aspect-[4/3] overflow-hidden rounded-2xl">
                             <img
                                 src={recipe.image}
-                                alt={recipe.alt}
+                                alt={recipe.title}
                                 className="h-full w-full object-cover"
                             />
                         </div>
                         <div className="absolute top-4 left-4">
-                            <AvatarGroupWithTooltips selectedDiets={recipe.dietIds} />
+                            <AvatarGroupWithTooltips selectedDiets={recipe.diets} />
                         </div>
-                        {recipe.isPopular && (
+                        {(userSavedRecipeSlugs.includes(recipe.slug) || recipe.trait === 'popular' || recipe.trait === 'new') && (
                             <div className="absolute top-4 right-4">
                                 <TooltipProvider delayDuration={300}>
                                     <Tooltip>
                                         <TooltipTrigger asChild>
-                                            <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
-                                                <Star size={18} className="text-white fill-white" />
-                                            </div>
+                                            {userSavedRecipeSlugs.includes(recipe.slug) ? (
+                                                <div className="bg-red-500 rounded-full p-2 shadow-lg">
+                                                    <Bookmark size={18} className="text-white fill-white" />
+                                                </div>
+                                            ) : recipe.trait === 'new' ? (
+                                                <div className="bg-blue-500 rounded-full p-2 shadow-lg">
+                                                    <BadgeCheck size={18} className="text-white fill-white" />
+                                                </div>
+                                            ) : (
+                                                <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
+                                                    <Star size={18} className="text-white fill-white" />
+                                                </div>
+                                            )}
                                         </TooltipTrigger>
                                         <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
-                                            Popular Recipe
+                                            {userSavedRecipeSlugs.includes(recipe.slug) ? 'Saved' : recipe.trait === 'new' ? 'New' : 'Popular'}
                                         </TooltipContent>
                                     </Tooltip>
                                 </TooltipProvider>
@@ -121,12 +92,14 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                     {/* Recipe Info */}
                     <div className="flex flex-col gap-6">
                         <div>
-                            <div className="flex items-center gap-3 mb-3">
-                                <SourceBadge
-                                    displayText="HelloFresh"
-                                    url="https://www.hellofresh.com/recipes/one-pot-pork-cannellini-kale-soup-63694f59bcf4f3708101fc13"
-                                />
-                            </div>
+                            {recipe.source_type && recipe.source_url && (
+                                <div className="flex items-center gap-3 mb-3">
+                                    <SourceBadge
+                                        displayText={recipe.source_type}
+                                        url={recipe.source_url}
+                                    />
+                                </div>
+                            )}
                             <h1 className="text-3xl font-bold text-zinc-950 dark:text-zinc-50 mb-2">
                                 {recipe.title}
                             </h1>
@@ -164,7 +137,7 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                     <Clock size={18} className="text-zinc-500" />
                                 </div>
                                 <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-                                    {recipe.cookingTime}
+                                    {recipe.ready_in_minutes}
                                 </div>
                                 <div className="text-sm text-zinc-500">minutes</div>
                             </div>
@@ -173,7 +146,7 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                     <Flame size={18} className="text-orange-500" />
                                 </div>
                                 <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-                                    {recipe.calories}
+                                    {recipe.nutrition.calories}
                                 </div>
                                 <div className="text-sm text-zinc-500">calories</div>
                             </div>
@@ -240,8 +213,7 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                                     variant="default"
                                                     className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-8 py-3 text-lg"
                                                     onClick={() => {
-                                                        const firstInstruction = recipe.instructions[0];
-                                                        router.visit(`/recipes/${recipe.slug}/instructions/${firstInstruction.uuid}`);
+                                                        router.visit(`/recipes/${recipe.slug}/instructions/${recipe.instructions[0].uuid}`);
                                                     }}
                                                 >
                                                     Start Cooking
@@ -253,7 +225,7 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                                         console.log('Get more credits clicked');
                                                     }}
                                                 >
-                                                    <ArrowRight size={16} className="ml-2" />
+                                                    <Plus size={16} className="ml-2" />
                                                     Add Credits
                                                 </Button>
                                             </div>
@@ -281,8 +253,8 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                             </span>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
-                            {recipe.ingredients.map((ingredient) => (
-                                <div key={ingredient.id} className="flex items-center gap-3">
+                            {recipe.ingredients.map((ingredient, index) => (
+                                <div key={index} className="flex items-center gap-3">
                                     <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0">
                                         <img
                                             src={ingredient.image}
@@ -295,7 +267,7 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                             {ingredient.name}
                                         </div>
                                         <div className="text-xs text-zinc-500 dark:text-zinc-400">
-                                            {ingredient.quantity}
+                                            {ingredient.quantity} {ingredient.unit}
                                         </div>
                                     </div>
                                 </div>
@@ -323,8 +295,8 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                             </span>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
-                            {recipe.equipment.map((item) => (
-                                <div key={item.id} className="flex items-center gap-3">
+                            {recipe.equipment.map((item, index) => (
+                                <div key={index} className="flex items-center gap-3">
                                     <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0">
                                         <img
                                             src={item.image}
@@ -366,12 +338,12 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                         'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
                     }`}>
                         {recipe.instructions.map((instruction, index) => (
-                            <div key={instruction.order} className="group relative bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6 hover:shadow-lg transition-all duration-300">
+                            <div key={index} className="group relative bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6 hover:shadow-lg transition-all duration-300">
                                 {/* Step Image with Hover Overlay */}
                                 <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
                                     <img
-                                        src="/images/recipes/step.jpg"
-                                        alt={`Step ${instruction.order}`}
+                                        src={instruction.image}
+                                        alt={`Step ${index + 1}`}
                                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                     />
                                     {/* Hover Overlay with AI Play Button */}
@@ -425,7 +397,7 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                                             Welcome to <span className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">Sous Chef</span>
                                                         </h2>
                                                         <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed">
-                                                            Your AI cooking assistant is ready to help you with <strong>Step {instruction.order}</strong>! Get step-by-step guidance, cooking tips, and personalized video tutorials.
+                                                            Your AI cooking assistant is ready to help you with <strong>Step {index + 1}</strong>! Get step-by-step guidance, cooking tips, and personalized video tutorials.
                                                         </p>
                                                         <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-6">
                                                             <div className="flex items-center justify-between mb-3">
@@ -447,10 +419,10 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                                                 variant="default"
                                                                 className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-8 py-3 text-lg"
                                                                 onClick={() => {
-                                                                    router.visit(`/recipes/${recipe.slug}/instructions/${instruction.uuid}`);
+                                                                    router.visit(`/recipes/${recipe.slug}/instructions/${recipe.instructions[index].uuid}`);
                                                                 }}
                                                             >
-                                                                Start Step {instruction.order}
+                                                                Start Step {index + 1}
                                                             </Button>
                                                             <Button
                                                                 className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 text-lg"
@@ -459,8 +431,8 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                                                     console.log('Get more credits clicked');
                                                                 }}
                                                             >
+                                                                <Plus size={16} className="ml-2" />
                                                                 Add credits
-                                                                <ArrowRight size={16} className="ml-2" />
                                                             </Button>
                                                         </div>
                                                     </div>
@@ -474,26 +446,26 @@ export default function RecipeShow({ recipe, userCredits }: RecipeShowProps) {
                                 <div className="flex items-center gap-3 mb-3">
                                     <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center flex-shrink-0">
                                         <span className="text-sm font-bold text-purple-600 dark:text-purple-400">
-                                            {instruction.order}
+                                            {index + 1}
                                         </span>
                                     </div>
                                     <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-                                        {instruction.step}
+                                        {instruction.title}
                                     </h3>
                                 </div>
 
                                 {/* Sub-steps */}
-                                {instruction.subSteps.length > 0 && (
+                                {instruction.substeps.length > 0 && (
                                     <div className="space-y-2 ml-1">
-                                        {instruction.subSteps.map((subStep) => (
-                                            <div key={subStep.order} className="flex gap-3">
+                                        {instruction.substeps.map((subStep, index) => (
+                                            <div key={subStep.uuid} className="flex gap-3">
                                                 <div className="flex-shrink-0 w-6 h-6 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center">
                                                     <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                                                        {subStep.order}
+                                                        {index + 1}
                                                     </span>
                                                 </div>
                                                 <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm">
-                                                    {subStep.step}
+                                                    {subStep.text}
                                                 </p>
                                             </div>
                                         ))}

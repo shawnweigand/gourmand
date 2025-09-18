@@ -62,6 +62,14 @@ class Recipe extends Model
     }
 
     /**
+     * Get the route key for the model.
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    /**
      * Get the users for the recipe.
      */
     public function users(): BelongsToMany
@@ -70,61 +78,5 @@ class Recipe extends Model
             ->using(UserRecipe::class)
             ->withPivot('unlocked', 'expiration')
             ->withTimestamps();
-    }
-
-    /**
-     * Convert the model to RecipeData.
-     */
-    public function toData(): RecipeData
-    {
-        return new RecipeData(
-            slug: $this->slug,
-            source_type: $this->source_type,
-            source_url: $this->source_url,
-            title: $this->title,
-            subtitle: $this->subtitle,
-            ready_in_minutes: $this->ready_in_minutes,
-            nutrition: new NutritionData(
-                calories: $this->nutrition['calories'],
-                protein: $this->nutrition['protein'],
-                carbs: $this->nutrition['carbs'],
-                fat: $this->nutrition['fat'],
-            ),
-            servings: $this->servings,
-            description: $this->description,
-            image: $this->image,
-            equipment: collect($this->equipment)
-                ->map(fn ($equipment) => new EquipmentData(
-                    name: $equipment['name'],
-                    image: $equipment['image'],
-                ))
-                ->all(),
-            ingredients: collect($this->ingredients)
-                ->map(fn ($ingredient) => new IngredientData(
-                    name: $ingredient['name'],
-                    image: $ingredient['image'],
-                    quantity: $ingredient['quantity'],
-                    unit: $ingredient['unit'],
-                ))
-                ->all(),
-            diets: $this->diets,
-            allergens: $this->allergens,
-            trait: $this->trait,
-            intro_audio: $this->intro_audio,
-            instructions: collect($this->instructions)
-                ->map(fn ($instruction) => new InstructionData(
-                    title: $instruction['title'],
-                    image: $instruction['image'],
-                    substeps: collect($instruction['substeps'] ?? [])
-                        ->map(fn ($substep) => new SubStepData(
-                            uuid: $substep['uuid'],
-                            text: $substep['text'],
-                            video: $substep['video'],
-                            audio: $substep['audio'],
-                        ))
-                        ->all(),
-                ))
-                ->all(),
-        );
     }
 }

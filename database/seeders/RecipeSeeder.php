@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Recipe;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class RecipeSeeder extends Seeder
@@ -15,7 +14,7 @@ class RecipeSeeder extends Seeder
     {
 
         $equipmentImages = [
-            'pot' => 'https://spoonacular.com/cdn/equipment_100x100/pot.jpg',
+            'pot' => 'https://spoonacular.com/cdn/equipment_100x100/stock-pot.jpg',
             'name' => 'https://spoonacular.com/cdn/equipment_100x100/mixing-bowl.jpg',
             'frying-pan' => 'https://spoonacular.com/cdn/equipment_100x100/pan.jpg',
             'colander' => 'https://spoonacular.com/cdn/equipment_100x100/colander.jpg',
@@ -59,96 +58,96 @@ class RecipeSeeder extends Seeder
                     'protein' => 38,
                     'carbs' => 70,
                     'fat' => 39,
-                    'sugar' => 9
+                    'sugar' => 9,
                 ],
                 'servings' => 2,
-                'description' => 'A hearty, protein-rich pasta dish featuring savory Italian pork sausage and a bold sun-dried tomato pesto sauce. Tossed with rigatoni and a touch of crème fraîche for creaminess, the pasta is finished with Parmesan and fresh parsley. A dollop of herbed ricotta adds a cool, creamy contrast, while a sprinkle of red pepper flakes brings mild heat. This Gordon Ramsay–inspired recipe balances rich flavors with simple steps, making it a comforting yet elevated meal in just 20-30 minutes.',
+                'description' => 'A hearty, protein-rich pasta dish featuring savory Italian pork sausage and a bold sun-dried tomato pesto sauce. Tossed with rigatoni and a touch of crème fraîche for creaminess, the pasta is finished with Parmesan and fresh parsley. A dollop of herbed ricotta adds a cool, creamy contrast, while a sprinkle of red pepper flakes brings mild heat.',
                 'image' => 'https://asset.homechef.com/cdn-cgi/image/w=1700,f=auto,q=75/uploads/meal/plated/47162/GR_Culinary_SausageSundriedTomatoPasta_47162-08-01-25-125816.jpg',
                 'equipment' => [
                     [
                         'name' => 'Medium Pot',
-                        'image' => $equipmentImages['pot']
+                        'image' => $equipmentImages['pot'],
                     ],
                     [
                         'name' => 'Mixing Bowl',
-                        'image' => $equipmentImages['mixing-bowl']
+                        'image' => $equipmentImages['mixing-bowl'],
                     ],
                     [
                         'name' => 'Large Non-Stick Pan',
-                        'image' => $equipmentImages['frying-pan']
+                        'image' => $equipmentImages['frying-pan'],
                     ],
                     [
                         'name' => 'Colander/Strainer',
-                        'image' => $equipmentImages['colander']
-                    ]
+                        'image' => $equipmentImages['colander'],
+                    ],
                 ],
                 'ingredients' => [
                     [
                         'name' => 'Tomato Sauce',
                         'image' => $ingredientImages['tomato-sauce'],
                         'quantity' => '8',
-                        'unit' => 'fl. oz.'
+                        'unit' => 'fl. oz.',
                     ],
                     [
                         'name' => 'Italian Pork Sausage',
                         'image' => $ingredientImages['pork-sausage'],
                         'quantity' => '8',
-                        'unit' => 'oz.'
+                        'unit' => 'oz.',
                     ],
                     [
                         'name' => 'Rigatoni',
                         'image' => $ingredientImages['rigatoni'],
                         'quantity' => '5',
-                        'unit' => 'oz.'
+                        'unit' => 'oz.',
                     ],
                     [
                         'name' => 'Part-Skim Ricotta Cheese',
                         'image' => $ingredientImages['ricotta'],
                         'quantity' => '2',
-                        'unit' => 'oz.'
+                        'unit' => 'oz.',
                     ],
                     [
                         'name' => 'Shallot',
                         'image' => $ingredientImages['shallot'],
                         'quantity' => '1',
-                        'unit' => 'medium'
+                        'unit' => 'medium',
                     ],
                     [
                         'name' => 'Sun-Dried Tomato Pesto',
                         'image' => $ingredientImages['sundried-tomato-pesto'],
                         'quantity' => '1',
-                        'unit' => 'oz.'
+                        'unit' => 'oz.',
                     ],
                     [
                         'name' => 'Crème Fraîche',
                         'image' => $ingredientImages['sour-cream'],
                         'quantity' => '1',
-                        'unit' => 'oz.'
+                        'unit' => 'oz.',
                     ],
                     [
                         'name' => 'Shredded Parmesan Cheese',
                         'image' => $ingredientImages['parmesan'],
                         'quantity' => '0.5',
-                        'unit' => 'oz.'
+                        'unit' => 'oz.',
                     ],
                     [
                         'name' => 'Parsley',
                         'image' => $ingredientImages['parsley'],
                         'quantity' => '0.25',
-                        'unit' => 'oz.'
+                        'unit' => 'oz.',
                     ],
                     [
                         'name' => 'Red Pepper Flakes',
                         'image' => $ingredientImages['red-pepper-flakes'],
                         'quantity' => '0.25',
-                        'unit' => 'tsp.'
+                        'unit' => 'tsp.',
                     ],
                     [
                         'name' => 'Italian Seasoning Blend',
                         'image' => $ingredientImages['dried-herbs'],
                         'quantity' => '1',
-                        'unit' => 'tsp.'
-                    ]
+                        'unit' => 'tsp.',
+                    ],
                 ],
                 'diets' => [],
                 'allergens' => ['milk', 'wheat'],
@@ -158,76 +157,156 @@ class RecipeSeeder extends Seeder
                     [
                         'title' => 'Cook Pasta',
                         'image' => 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop',
+                        'uuid' => '550e8400-e29b-41d4-a716-446655440101',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440101',
-                                'text' => 'Bring 8 cups of salted water to a boil. Add rigatoni and cook until al dente, 11-13 minutes. Reserve 1/2 cup pasta water, then drain.',
+                                'text' => 'Bring 8 cups of salted water to a boil.',
+                                'video' => 'https://example.com/video/boil-water.mp4',
+                                'audio' => 'https://example.com/audio/boil-water.mp3',
+                            ],
+                            [
+                                'text' => 'Add rigatoni to the boiling water.',
+                                'video' => 'https://example.com/video/add-pasta.mp4',
+                                'audio' => 'https://example.com/audio/add-pasta.mp3',
+                            ],
+                            [
+                                'text' => 'Cook until al dente, 11-13 minutes.',
                                 'video' => 'https://example.com/video/cook-pasta.mp4',
-                                'audio' => 'https://example.com/audio/cook-pasta.mp3'
-                            ]
-                        ]
+                                'audio' => 'https://example.com/audio/cook-pasta.mp3',
+                            ],
+                            [
+                                'text' => 'Reserve 1/2 cup of pasta water.',
+                                'video' => 'https://example.com/video/reserve-water.mp4',
+                                'audio' => 'https://example.com/audio/reserve-water.mp3',
+                            ],
+                            [
+                                'text' => 'Drain pasta and set aside.',
+                                'video' => 'https://example.com/video/drain-pasta.mp4',
+                                'audio' => 'https://example.com/audio/drain-pasta.mp3',
+                            ],
+                        ],
                     ],
                     [
                         'title' => 'Prepare Ingredients',
                         'image' => 'https://images.unsplash.com/photo-1617196031431-0c21a7d556ec?w=400&h=300&fit=crop',
+                        'uuid' => '550e8400-e29b-41d4-a716-446655440102',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440102',
-                                'text' => 'Chop parsley, mince shallot, and mix half the parsley with ricotta, salt, and pepper. Remove sausage from casing if needed.',
-                                'video' => 'https://example.com/video/prepare-ingredients.mp4',
-                                'audio' => 'https://example.com/audio/prepare-ingredients.mp3'
-                            ]
-                        ]
+                                'text' => 'Chop parsley.',
+                                'video' => 'https://example.com/video/chop-parsley.mp4',
+                                'audio' => 'https://example.com/audio/chop-parsley.mp3',
+                            ],
+                            [
+                                'text' => 'Mince shallot.',
+                                'video' => 'https://example.com/video/mince-shallot.mp4',
+                                'audio' => 'https://example.com/audio/mince-shallot.mp3',
+                            ],
+                            [
+                                'text' => 'Mix half the parsley with ricotta, salt, and pepper.',
+                                'video' => 'https://example.com/video/mix-ricotta.mp4',
+                                'audio' => 'https://example.com/audio/mix-ricotta.mp3',
+                            ],
+                            [
+                                'text' => 'Remove sausage from casing, if needed.',
+                                'video' => 'https://example.com/video/remove-sausage-casing.mp4',
+                                'audio' => 'https://example.com/audio/remove-sausage-casing.mp3',
+                            ],
+                        ],
                     ],
                     [
                         'title' => 'Cook Sausage',
                         'image' => 'https://images.unsplash.com/photo-1603073584290-310ef2b44120?w=400&h=300&fit=crop',
+                        'uuid' => '550e8400-e29b-41d4-a716-446655440103',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440103',
-                                'text' => 'Heat 2 tsp. olive oil in a large pan over medium-high. Add sausage and half the red pepper flakes. Cook until browned and fully cooked, 4-6 minutes. Stir in shallots and cook 1-2 minutes more.',
+                                'text' => 'Heat 2 tsp olive oil in a large pan over medium-high.',
+                                'video' => 'https://example.com/video/heat-oil.mp4',
+                                'audio' => 'https://example.com/audio/heat-oil.mp3',
+                            ],
+                            [
+                                'text' => 'Add sausage and half the red pepper flakes.',
+                                'video' => 'https://example.com/video/add-sausage.mp4',
+                                'audio' => 'https://example.com/audio/add-sausage.mp3',
+                            ],
+                            [
+                                'text' => 'Cook until browned and fully cooked, 4–6 minutes.',
                                 'video' => 'https://example.com/video/cook-sausage.mp4',
-                                'audio' => 'https://example.com/audio/cook-sausage.mp3'
-                            ]
-                        ]
+                                'audio' => 'https://example.com/audio/cook-sausage.mp3',
+                            ],
+                            [
+                                'text' => 'Stir in shallots and cook 1–2 minutes more.',
+                                'video' => 'https://example.com/video/add-shallots.mp4',
+                                'audio' => 'https://example.com/audio/add-shallots.mp3',
+                            ],
+                        ],
                     ],
                     [
                         'title' => 'Make Sauce',
                         'image' => 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400&h=300&fit=crop',
+                        'uuid' => '550e8400-e29b-41d4-a716-446655440104',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440104',
-                                'text' => 'Add tomato sauce, pesto, and Italian seasoning. Simmer 3-5 minutes, adding pasta water as needed. Stir in crème fraîche, parsley, salt, and pepper.',
-                                'video' => 'https://example.com/video/make-sauce.mp4',
-                                'audio' => 'https://example.com/audio/make-sauce.mp3'
-                            ]
-                        ]
+                                'text' => 'Add tomato sauce, pesto, and Italian seasoning.',
+                                'video' => 'https://example.com/video/add-tomato-sauce.mp4',
+                                'audio' => 'https://example.com/audio/add-tomato-sauce.mp3',
+                            ],
+                            [
+                                'text' => 'Simmer 3–5 minutes, adding pasta water as needed.',
+                                'video' => 'https://example.com/video/simmer-sauce.mp4',
+                                'audio' => 'https://example.com/audio/simmer-sauce.mp3',
+                            ],
+                            [
+                                'text' => 'Stir in crème fraîche, parsley, salt, and pepper.',
+                                'video' => 'https://example.com/video/finish-sauce.mp4',
+                                'audio' => 'https://example.com/audio/finish-sauce.mp3',
+                            ],
+                        ],
                     ],
                     [
                         'title' => 'Combine Pasta and Sauce',
                         'image' => 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&h=300&fit=crop',
+                        'uuid' => '550e8400-e29b-41d4-a716-446655440105',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440105',
-                                'text' => 'Add cooked pasta to the pan. Toss until coated and heated through, 2-3 minutes. Stir in Parmesan.',
-                                'video' => 'https://example.com/video/combine-pasta.mp4',
-                                'audio' => 'https://example.com/audio/combine-pasta.mp3'
-                            ]
-                        ]
+                                'text' => 'Add cooked pasta to the pan.',
+                                'video' => 'https://example.com/video/add-pasta-to-sauce.mp4',
+                                'audio' => 'https://example.com/audio/add-pasta-to-sauce.mp3',
+                            ],
+                            [
+                                'text' => 'Toss until coated and heated through, 2–3 minutes.',
+                                'video' => 'https://example.com/video/toss-pasta.mp4',
+                                'audio' => 'https://example.com/audio/toss-pasta.mp3',
+                            ],
+                            [
+                                'text' => 'Stir in Parmesan.',
+                                'video' => 'https://example.com/video/add-parmesan.mp4',
+                                'audio' => 'https://example.com/audio/add-parmesan.mp3',
+                            ],
+                        ],
                     ],
                     [
                         'title' => 'Plate and Garnish',
                         'image' => 'https://images.unsplash.com/photo-1603073584290-310ef2b44120?w=400&h=300&fit=crop',
+                        'uuid' => '550e8400-e29b-41d4-a716-446655440106',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440106',
-                                'text' => 'Plate pasta and top with ricotta mixture. Garnish with parsley and remaining red pepper flakes to taste.',
-                                'video' => 'https://example.com/video/plate-and-garnish.mp4',
-                                'audio' => 'https://example.com/audio/plate-and-garnish.mp3'
-                            ]
-                        ]
-                    ]
-                ]
+                                'text' => 'Plate pasta.',
+                                'video' => 'https://example.com/video/plate-pasta.mp4',
+                                'audio' => 'https://example.com/audio/plate-pasta.mp3',
+                            ],
+                            [
+                                'text' => 'Top with ricotta mixture.',
+                                'video' => 'https://example.com/video/top-with-ricotta.mp4',
+                                'audio' => 'https://example.com/audio/top-with-ricotta.mp3',
+                            ],
+                            [
+                                'text' => 'Garnish with parsley and remaining red pepper flakes.',
+                                'video' => 'https://example.com/video/garnish-pasta.mp4',
+                                'audio' => 'https://example.com/audio/garnish-pasta.mp3',
+                            ],
+                        ],
+                    ],
+                ],
             ],
             [
                 'slug' => 'chicken-feta-baby-kale-wraps',
@@ -241,7 +320,7 @@ class RecipeSeeder extends Seeder
                     'protein' => 28,
                     'carbs' => 42,
                     'fat' => 22,
-                    'sugar' => 12
+                    'sugar' => 12,
                 ],
                 'servings' => 2,
                 'description' => 'Soft flour tortillas filled with tender chicken, baby kale, tangy feta, and sweet dried cherries, tossed in a nutty garlic tahini and honey dressing. A quick, flavorful wrap perfect for a healthy weeknight meal.',
@@ -249,70 +328,70 @@ class RecipeSeeder extends Seeder
                 'equipment' => [
                     [
                         'name' => 'Medium Non-Stick Pan',
-                        'image' => $equipmentImages['frying-pan']
+                        'image' => $equipmentImages['frying-pan'],
                     ],
                     [
                         'name' => 'Mixing Bowl',
-                        'image' => $equipmentImages['mixing-bowl']
+                        'image' => $equipmentImages['mixing-bowl'],
                     ],
                     [
                         'name' => 'Microwave',
-                        'image' => $equipmentImages['microwave']
+                        'image' => $equipmentImages['microwave'],
                     ],
                     [
                         'name' => 'Paper Towels',
-                        'image' => $equipmentImages['paper-towel']
-                    ]
+                        'image' => $equipmentImages['paper-towel'],
+                    ],
                 ],
                 'ingredients' => [
                     [
                         'name' => 'Boneless Chicken Breast Pieces',
                         'image' => $ingredientImages['chicken-breast'],
                         'quantity' => '10',
-                        'unit' => 'oz.'
+                        'unit' => 'oz.',
                     ],
                     [
                         'name' => 'Flour Tortillas',
                         'image' => $ingredientImages['flour-tortilla'],
                         'quantity' => '2',
-                        'unit' => 'each'
+                        'unit' => 'each',
                     ],
                     [
                         'name' => 'Baby Kale',
                         'image' => $ingredientImages['kale'],
                         'quantity' => '3',
-                        'unit' => 'oz.'
+                        'unit' => 'oz.',
                     ],
                     [
                         'name' => 'Garlic-Tahini Sauce',
                         'image' => $ingredientImages['tahini-sauce'],
                         'quantity' => '3',
-                        'unit' => 'tbsp'
+                        'unit' => 'tbsp',
                     ],
                     [
                         'name' => 'Feta Cheese',
                         'image' => $ingredientImages['feta'],
                         'quantity' => '2',
-                        'unit' => 'oz.'
+                        'unit' => 'oz.',
                     ],
                     [
                         'name' => 'Honey',
                         'image' => $ingredientImages['honey'],
                         'quantity' => '2',
-                        'unit' => 'tsp'
+                        'unit' => 'tsp',
                     ],
                     [
                         'name' => 'Weeknight Hero Spice Blend',
                         'image' => $ingredientImages['spice-blend'],
                         'quantity' => '0.5',
-                        'unit' => 'tbsp'
+                        'unit' => 'tbsp',
                     ],
                     [
                         'name' => 'Dried Tart Cherries',
                         'image' => $ingredientImages['dried-cherries'],
                         'quantity' => '3',
-                        'unit' => 'tbsp'
-                    ]
+                        'unit' => 'tbsp',
+                    ],
                 ],
                 'diets' => [],
                 'allergens' => ['milk', 'wheat', 'tree-nuts'],
@@ -322,40 +401,40 @@ class RecipeSeeder extends Seeder
                     [
                         'title' => 'Prepare Ingredients & Make Salad',
                         'image' => 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop',
+                        'uuid' => '550e8400-e29b-41d4-a716-446655440201',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440201',
                                 'text' => 'Wash and dry fresh produce. In a large bowl, whisk together garlic tahini sauce, honey, and a drizzle of olive oil. Add kale, cherries, and crumbled feta. Season with salt and pepper. Toss to coat.',
                                 'video' => 'https://example.com/video/make-salad.mp4',
-                                'audio' => 'https://example.com/audio/make-salad.mp3'
-                            ]
-                        ]
+                                'audio' => 'https://example.com/audio/make-salad.mp3',
+                            ],
+                        ],
                     ],
                     [
                         'title' => 'Cook Chicken',
                         'image' => 'https://images.unsplash.com/photo-1603073584290-310ef2b44120?w=400&h=300&fit=crop',
+                        'uuid' => '550e8400-e29b-41d4-a716-446655440202',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440202',
                                 'text' => 'Pat chicken dry and season with salt, pepper, and spice blend. Heat a drizzle of olive oil in a medium pan over medium-high heat. Add chicken in an even layer. Cook 3-4 minutes without stirring until lightly browned, then stir occasionally 3-4 minutes more until cooked through. Turn off heat.',
                                 'video' => 'https://example.com/video/cook-chicken.mp4',
-                                'audio' => 'https://example.com/audio/cook-chicken.mp3'
-                            ]
-                        ]
+                                'audio' => 'https://example.com/audio/cook-chicken.mp3',
+                            ],
+                        ],
                     ],
                     [
                         'title' => 'Assemble Wraps & Serve',
                         'image' => 'https://images.unsplash.com/photo-1617196031431-0c21a7d556ec?w=400&h=300&fit=crop',
+                        'uuid' => '550e8400-e29b-41d4-a716-446655440203',
                         'substeps' => [
                             [
-                                'uuid' => '550e8400-e29b-41d4-a716-446655440203',
                                 'text' => 'Wrap tortillas in a damp paper towel and microwave 1 minute until heated. Divide salad and cooked chicken among tortillas. Fold the three adjacent sides over the filling, roll tightly, and halve on an angle. Serve seam side down.',
                                 'video' => 'https://example.com/video/assemble-wraps.mp4',
-                                'audio' => 'https://example.com/audio/assemble-wraps.mp3'
-                            ]
-                        ]
-                    ]
-                ]
+                                'audio' => 'https://example.com/audio/assemble-wraps.mp3',
+                            ],
+                        ],
+                    ],
+                ],
             ],
         ];
 
