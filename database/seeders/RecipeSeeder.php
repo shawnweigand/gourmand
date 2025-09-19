@@ -12,7 +12,6 @@ class RecipeSeeder extends Seeder
      */
     public function run(): void
     {
-
         $equipmentImages = [
             'pot' => 'https://spoonacular.com/cdn/equipment_100x100/stock-pot.jpg',
             'name' => 'https://spoonacular.com/cdn/equipment_100x100/mixing-bowl.jpg',
@@ -51,7 +50,7 @@ class RecipeSeeder extends Seeder
                 'source_type' => 'Home Chef',
                 'source_url' => 'https://www.homechef.com/meals/idiot-proof-sausage-and-sun-dried-tomato-pasta',
                 'title' => 'Idiot-Proof Sausage and Sun-Dried Tomato Pasta',
-                'subtitle' => 'with herbed ricotta and Parmesan',
+                'subtitle' => 'with Herbed Ricotta and Parmesan',
                 'ready_in_minutes' => 25,
                 'nutrition' => [
                     'calories' => 760,
@@ -62,7 +61,7 @@ class RecipeSeeder extends Seeder
                 ],
                 'servings' => 2,
                 'description' => 'A hearty, protein-rich pasta dish featuring savory Italian pork sausage and a bold sun-dried tomato pesto sauce. Tossed with rigatoni and a touch of crème fraîche for creaminess, the pasta is finished with Parmesan and fresh parsley. A dollop of herbed ricotta adds a cool, creamy contrast, while a sprinkle of red pepper flakes brings mild heat.',
-                'image' => 'https://asset.homechef.com/cdn-cgi/image/w=1700,f=auto,q=75/uploads/meal/plated/47162/GR_Culinary_SausageSundriedTomatoPasta_47162-08-01-25-125816.jpg',
+                'image' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/idiot-proof-sausage-and-sun-dried-tomato-pasta%3Acover.jpg',
                 'equipment' => [
                     [
                         'name' => 'Medium Pot',
@@ -155,157 +154,125 @@ class RecipeSeeder extends Seeder
                 'intro_audio' => 'https://example.com/audio/chocolate-chip-cookies-intro.mp3',
                 'instructions' => [
                     [
-                        'title' => 'Cook Pasta',
-                        'image' => 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop',
-                        'uuid' => '550e8400-e29b-41d4-a716-446655440101',
-                        'substeps' => [
-                            [
-                                'text' => 'Bring 8 cups of salted water to a boil.',
-                                'video' => 'https://example.com/video/boil-water.mp4',
-                                'audio' => 'https://example.com/audio/boil-water.mp3',
-                            ],
-                            [
-                                'text' => 'Add rigatoni to the boiling water.',
-                                'video' => 'https://example.com/video/add-pasta.mp4',
-                                'audio' => 'https://example.com/audio/add-pasta.mp3',
-                            ],
-                            [
-                                'text' => 'Cook until al dente, 11-13 minutes.',
-                                'video' => 'https://example.com/video/cook-pasta.mp4',
-                                'audio' => 'https://example.com/audio/cook-pasta.mp3',
-                            ],
-                            [
-                                'text' => 'Reserve 1/2 cup of pasta water.',
-                                'video' => 'https://example.com/video/reserve-water.mp4',
-                                'audio' => 'https://example.com/audio/reserve-water.mp3',
-                            ],
-                            [
-                                'text' => 'Drain pasta and set aside.',
-                                'video' => 'https://example.com/video/drain-pasta.mp4',
-                                'audio' => 'https://example.com/audio/drain-pasta.mp3',
-                            ],
+                      'title' => 'Cook the Pasta',
+                      'image' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/pasta-in-pot.webp',
+                      'uuid' => '550e8400-e29b-41d4-a716-446655440101',
+                      'substeps' => [
+                        [
+                          'text' => 'Once water is boiling, add pasta and cook until al dente.',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aadd-pasta-to-pot.mp4',
+                          'audio' => 'https://example.com/audio/cook-pasta.mp3'
                         ],
+                        [
+                            'text' => 'Set a timer for 11-13 minutes. While pasta cooks, continue recipe.',
+                            'video' => 'https://example.com/video/continue-recipe.mp4',
+                            'audio' => 'https://example.com/audio/continue-recipe.mp3'
+                        ],
+                        [
+                          'text' => 'Remove from burner. Reserve 1/2 cup pasta cooking water. Drain pasta in a colander/strainer.',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Adraining-pasta-into-colander.mp4',
+                          'audio' => 'https://example.com/audio/drain-pasta.mp3'
+                        ]
+                      ]
                     ],
                     [
-                        'title' => 'Prepare Ingredients',
-                        'image' => 'https://images.unsplash.com/photo-1617196031431-0c21a7d556ec?w=400&h=300&fit=crop',
-                        'uuid' => '550e8400-e29b-41d4-a716-446655440102',
-                        'substeps' => [
-                            [
-                                'text' => 'Chop parsley.',
-                                'video' => 'https://example.com/video/chop-parsley.mp4',
-                                'audio' => 'https://example.com/audio/chop-parsley.mp3',
-                            ],
-                            [
-                                'text' => 'Mince shallot.',
-                                'video' => 'https://example.com/video/mince-shallot.mp4',
-                                'audio' => 'https://example.com/audio/mince-shallot.mp3',
-                            ],
-                            [
-                                'text' => 'Mix half the parsley with ricotta, salt, and pepper.',
-                                'video' => 'https://example.com/video/mix-ricotta.mp4',
-                                'audio' => 'https://example.com/audio/mix-ricotta.mp3',
-                            ],
-                            [
-                                'text' => 'Remove sausage from casing, if needed.',
-                                'video' => 'https://example.com/video/remove-sausage-casing.mp4',
-                                'audio' => 'https://example.com/audio/remove-sausage-casing.mp3',
-                            ],
+                      'title' => 'Prepare the Ingredients',
+                      'image' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/ricotta-and-parsley-in-bowl.jpg',
+                      'uuid' => '550e8400-e29b-41d4-a716-446655440102',
+                      'substeps' => [
+                        [
+                          'text' => 'Stem and finely chop parsley.',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Achopping-parsley.mp4',
+                          'audio' => 'https://example.com/audio/chop-parsley.mp3'
                         ],
+                        [
+                          'text' => 'Peel and mince shallot.',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Amincing-shallots.mp4',
+                          'audio' => 'https://example.com/audio/mince-shallot.mp3'
+                        ],
+                        [
+                          'text' => 'In a mixing bowl, combine half the parsley (reserve remaining for sauce and garnish), ricotta, and a pinch of salt and pepper. Set aside.',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Amix-ricotta-and-parsely-in-bowl.mp4',
+                          'audio' => 'https://example.com/audio/mix-ricotta.mp3'
+                        ],
+                        [
+                          'text' => 'Remove Italian sausage from casing, if necessary.',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aremove-sausage-from-casing.mp4',
+                          'audio' => 'https://example.com/audio/remove-sausage-casing.mp3'
+                        ]
+                      ]
                     ],
                     [
-                        'title' => 'Cook Sausage',
-                        'image' => 'https://images.unsplash.com/photo-1603073584290-310ef2b44120?w=400&h=300&fit=crop',
-                        'uuid' => '550e8400-e29b-41d4-a716-446655440103',
-                        'substeps' => [
-                            [
-                                'text' => 'Heat 2 tsp olive oil in a large pan over medium-high.',
-                                'video' => 'https://example.com/video/heat-oil.mp4',
-                                'audio' => 'https://example.com/audio/heat-oil.mp3',
-                            ],
-                            [
-                                'text' => 'Add sausage and half the red pepper flakes.',
-                                'video' => 'https://example.com/video/add-sausage.mp4',
-                                'audio' => 'https://example.com/audio/add-sausage.mp3',
-                            ],
-                            [
-                                'text' => 'Cook until browned and fully cooked, 4–6 minutes.',
-                                'video' => 'https://example.com/video/cook-sausage.mp4',
-                                'audio' => 'https://example.com/audio/cook-sausage.mp3',
-                            ],
-                            [
-                                'text' => 'Stir in shallots and cook 1–2 minutes more.',
-                                'video' => 'https://example.com/video/add-shallots.mp4',
-                                'audio' => 'https://example.com/audio/add-shallots.mp3',
-                            ],
+                      'title' => 'Cook the Sausage',
+                      'image' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/ground-sausage-in-pan.jpg',
+                      'uuid' => '550e8400-e29b-41d4-a716-446655440103',
+                      'substeps' => [
+                        [
+                          'text' => 'Place a large non-stick pan over medium-high heat and add 2 tsp. olive oil.',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aadd-oil-to-pan.mp4',
+                          'audio' => 'https://example.com/audio/heat-oil.mp3'
                         ],
+                        [
+                          'text' => 'Add sausage and half the red pepper flakes (use less if spice-averse; reserve remaining for garnish) to hot pan. Break into smaller pieces until no pink remains and sausage reaches a minimum internal temperature of 160 degrees, 4-6 minutes.',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Acook-sausage-and-pepper-flakes-in-pan.mp4',
+                          'audio' => 'https://example.com/audio/add-sausage.mp3'
+                        ],
+                        [
+                          'text' => 'Add shallots and stir occasionally until slightly softened, 1-2 minutes.',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aadd-shallots-to-sausage-pan.mp4',
+                          'audio' => 'https://example.com/audio/add-shallots.mp3'
+                        ]
+                      ]
                     ],
                     [
-                        'title' => 'Make Sauce',
-                        'image' => 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400&h=300&fit=crop',
-                        'uuid' => '550e8400-e29b-41d4-a716-446655440104',
-                        'substeps' => [
-                            [
-                                'text' => 'Add tomato sauce, pesto, and Italian seasoning.',
-                                'video' => 'https://example.com/video/add-tomato-sauce.mp4',
-                                'audio' => 'https://example.com/audio/add-tomato-sauce.mp3',
-                            ],
-                            [
-                                'text' => 'Simmer 3–5 minutes, adding pasta water as needed.',
-                                'video' => 'https://example.com/video/simmer-sauce.mp4',
-                                'audio' => 'https://example.com/audio/simmer-sauce.mp3',
-                            ],
-                            [
-                                'text' => 'Stir in crème fraîche, parsley, salt, and pepper.',
-                                'video' => 'https://example.com/video/finish-sauce.mp4',
-                                'audio' => 'https://example.com/audio/finish-sauce.mp3',
-                            ],
+                      'title' => 'Add the Sauce',
+                      'image' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/ground-sausage-with-sauce-in-pan.jpg',
+                      'uuid' => '550e8400-e29b-41d4-a716-446655440104',
+                      'substeps' => [
+                        [
+                          'text' => 'Add Italian seasoning, pesto, and tomato sauce to hot pan. Stir to combine and bring to a simmer.',
+                          'video' => 'https://example.com/video/add-tomato-sauce.mp4',
+                          'audio' => 'https://example.com/audio/add-tomato-sauce.mp3'
                         ],
+                        [
+                          'text' => 'Once simmering, stir occasionally until sauce is slightly thickened, 3-5 minutes.',
+                          'video' => 'https://example.com/video/simmer-sauce.mp4',
+                          'audio' => 'https://example.com/audio/simmer-sauce.mp3'
+                        ],
+                        [
+                          'text' => 'If too thick, add reserved pasta cooking water, 1 Tbsp. at a time, until desired consistency is reached.',
+                          'video' => 'https://example.com/video/add-pasta-water.mp4',
+                          'audio' => 'https://example.com/audio/add-pasta-water.mp3'
+                        ],
+                        [
+                          'text' => 'Stir in creme fraiche, half the remaining parsley (reserve remaining for garnish), and a pinch of salt and pepper until combined, 1-2 minutes.',
+                          'video' => 'https://example.com/video/finish-sauce.mp4',
+                          'audio' => 'https://example.com/audio/finish-sauce.mp3'
+                        ]
+                      ]
                     ],
                     [
-                        'title' => 'Combine Pasta and Sauce',
-                        'image' => 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&h=300&fit=crop',
-                        'uuid' => '550e8400-e29b-41d4-a716-446655440105',
-                        'substeps' => [
-                            [
-                                'text' => 'Add cooked pasta to the pan.',
-                                'video' => 'https://example.com/video/add-pasta-to-sauce.mp4',
-                                'audio' => 'https://example.com/audio/add-pasta-to-sauce.mp3',
-                            ],
-                            [
-                                'text' => 'Toss until coated and heated through, 2–3 minutes.',
-                                'video' => 'https://example.com/video/toss-pasta.mp4',
-                                'audio' => 'https://example.com/audio/toss-pasta.mp3',
-                            ],
-                            [
-                                'text' => 'Stir in Parmesan.',
-                                'video' => 'https://example.com/video/add-parmesan.mp4',
-                                'audio' => 'https://example.com/audio/add-parmesan.mp3',
-                            ],
+                      'title' => 'Add Pasta and Finish Dish',
+                      'image' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/ground-sausage-and-pasta-with-sauce-in-pan.jpg',
+                      'uuid' => '550e8400-e29b-41d4-a716-446655440105',
+                      'substeps' => [
+                        [
+                          'text' => 'Add pasta to hot pan. Stir occasionally until coated and heated through, 2-3 minutes.',
+                          'video' => 'https://example.com/video/toss-pasta.mp4',
+                          'audio' => 'https://example.com/audio/toss-pasta.mp3'
                         ],
-                    ],
-                    [
-                        'title' => 'Plate and Garnish',
-                        'image' => 'https://images.unsplash.com/photo-1603073584290-310ef2b44120?w=400&h=300&fit=crop',
-                        'uuid' => '550e8400-e29b-41d4-a716-446655440106',
-                        'substeps' => [
-                            [
-                                'text' => 'Plate pasta.',
-                                'video' => 'https://example.com/video/plate-pasta.mp4',
-                                'audio' => 'https://example.com/audio/plate-pasta.mp3',
-                            ],
-                            [
-                                'text' => 'Top with ricotta mixture.',
-                                'video' => 'https://example.com/video/top-with-ricotta.mp4',
-                                'audio' => 'https://example.com/audio/top-with-ricotta.mp3',
-                            ],
-                            [
-                                'text' => 'Garnish with parsley and remaining red pepper flakes.',
-                                'video' => 'https://example.com/video/garnish-pasta.mp4',
-                                'audio' => 'https://example.com/audio/garnish-pasta.mp3',
-                            ],
+                        [
+                          'text' => 'Remove from burner. Stir in Parmesan until combined.',
+                          'video' => 'https://example.com/video/add-parmesan.mp4',
+                          'audio' => 'https://example.com/audio/add-parmesan.mp3'
                         ],
-                    ],
+                        [
+                          'text' => 'Plate dish as pictured on front of card, topping pasta with ricotta mixture. Garnish with remaining parsley and remaining red pepper flakes (to taste). Bon appétit!',
+                          'video' => 'https://example.com/video/garnish-pasta.mp4',
+                          'audio' => 'https://example.com/audio/garnish-pasta.mp3'
+                        ]
+                      ]
+                    ]
                 ],
             ],
             [

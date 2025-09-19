@@ -1,3 +1,4 @@
+import React from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, ChefHat, Play, Pause, RotateCcw, X, Check } from 'lucide-react';
@@ -25,6 +26,11 @@ export default function InstructionPage({
     const totalSteps = recipe.instructions.length;
     const currentIndex = currentInstructionIndex;
     const allInstructions = recipe.instructions;
+    
+    // Get current substep video or fallback to instruction image
+    const currentVideoSource = instruction.substeps.length > 0 && instruction.substeps[currentSubStepIndex]
+        ? instruction.substeps[currentSubStepIndex].video
+        : instruction.image;
     
     // Check if this is the first instruction
     const isFirstInstruction = currentIndex === 0;
@@ -62,6 +68,29 @@ export default function InstructionPage({
             // All substeps completed, go to next step
             setCompletedSubSteps(prev => new Set([...prev, currentSubStepIndex]));
             goToNextStep();
+        }
+    };
+
+    const goToSubStep = (targetIndex: number) => {
+        if (targetIndex >= 0 && targetIndex < instruction.substeps.length) {
+            // Mark all previous substeps as completed when jumping forward
+            if (targetIndex > currentSubStepIndex) {
+                const newCompletedSteps = new Set(completedSubSteps);
+                for (let i = currentSubStepIndex; i < targetIndex; i++) {
+                    newCompletedSteps.add(i);
+                }
+                setCompletedSubSteps(newCompletedSteps);
+            }
+            // When jumping backward, remove completion status from later steps
+            else if (targetIndex < currentSubStepIndex) {
+                const newCompletedSteps = new Set(completedSubSteps);
+                for (let i = targetIndex; i <= currentSubStepIndex; i++) {
+                    newCompletedSteps.delete(i);
+                }
+                setCompletedSubSteps(newCompletedSteps);
+            }
+            
+            setCurrentSubStepIndex(targetIndex);
         }
     };
 
@@ -118,6 +147,24 @@ export default function InstructionPage({
         }
     }, []);
 
+    // Handle video source changes when substep changes
+    useEffect(() => {
+        const video = videoRef.current;
+        if (video && currentVideoSource) {
+            // Load the new video source and play if it was playing before
+            const wasPlaying = !video.paused;
+            video.src = currentVideoSource;
+            video.load(); // Reload the video element with new source
+            
+            if (wasPlaying) {
+                video.play().catch(() => {
+                    // Handle autoplay restrictions gracefully
+                    setIsPlaying(false);
+                });
+            }
+        }
+    }, [currentVideoSource, currentSubStepIndex]);
+
     return (
         <div className="fixed inset-0 bg-black z-50 flex flex-col">
             <Head title={`Step ${currentIndex + 1}: ${instruction.title} - ${recipe.title}`} />
@@ -162,7 +209,7 @@ export default function InstructionPage({
                     <div className="h-full overflow-hidden">
                         <video
                             ref={videoRef}
-                            src="/images/recipes/step-vid.mp4"
+                            src={currentVideoSource}
                             className="h-full w-full object-cover"
                             autoPlay
                             muted
@@ -235,14 +282,20 @@ export default function InstructionPage({
                             {/* Sub-steps */}
                             {instruction.substeps.length > 0 && (
                                 <div className="space-y-4">
-                                    {instruction.substeps.map((subStep: SubStep, index: number) => {
+                                    {instruction.substeps.map((subStep: App.Data.SubStepData, index: number) => {
                                         const isCompleted = completedSubSteps.has(index);
                                         const isCurrent = index === currentSubStepIndex;
 
                                         return (
-                                            <div key={index} className={`flex gap-4 transition-all duration-300 ${
-                                                isCurrent ? 'bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg border border-blue-200 dark:border-blue-800' : ''
-                                            }`}>
+                                            <div 
+                                                key={index} 
+                                                className={`flex gap-4 transition-all duration-300 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg p-3 ${
+                                                    isCurrent 
+                                                        ? 'bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800' 
+                                                        : 'hover:border hover:border-zinc-200 dark:hover:border-zinc-700'
+                                                }`}
+                                                onClick={() => goToSubStep(index)}
+                                            >
                                                 <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
                                                     isCompleted
                                                         ? 'bg-green-500 text-white'
