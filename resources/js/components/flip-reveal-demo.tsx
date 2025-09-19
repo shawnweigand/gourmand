@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { FlipReveal, FlipRevealItem } from "@/components/ui/flip-reveal";
 import { ComponentProps, useRef } from "react";
@@ -27,35 +27,10 @@ import { UserAvatars } from "@/components/ui/user-avatars";
 import { AvatarGroupWithTooltips } from "@/components/ui/avatar-group-with-tooltip";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { FlipButton } from "@/components/ui/flip-button";
-import { Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import NutritionPieChart from "@/components/nutrition-pie-chart";
+import { toast } from "sonner";
 
-type ProductItem = {
-    id: string;
-    flipKey: string[];
-    dietIds: string[];
-    title: string;
-    subtitle: string;
-    description: string;
-    image: string;
-    alt: string;
-    cookingTime: number;
-    calories: number;
-    protein: number;
-    carbs: number;
-    fat: number;
-    servings: number;
-    dietCount: number;
-    isPopular: boolean;
-    isSaved: boolean;
-    trait?: string | null;
-    ingredientCount: number;
-    ingredients: Array<{ id: number; name: string; image: string }>;
-    equipmentCount: number;
-    equipment: Array<{ id: number; name: string; image: string }>;
-    source_type: string | null;
-    source_url: string | null;
-};
 
 
 // Helper function to generate flipKey arrays and diet IDs based on product properties
@@ -93,59 +68,6 @@ const generateFlipKeyAndDiets = (cookingTime: number, calories: number, protein:
     };
 };
 
-// Transform recipe data to ProductItem format
-const transformRecipesToProductItems = (recipes: App.Data.RecipeData[], userSavedRecipeSlugs: string[]): ProductItem[] => {
-    return recipes.map((recipe, index) => {
-        const { flipKey, dietIds } = generateFlipKeyAndDiets(
-            recipe.ready_in_minutes,
-            recipe.nutrition.calories,
-            recipe.nutrition.protein,
-            recipe.trait === 'popular', // Use trait field to determine if popular
-            recipe.diets.length
-        );
-
-        // Transform ingredients to the expected format
-        const transformedIngredients = recipe.ingredients.map((ingredient, idx) => ({
-            id: idx + 1,
-            name: ingredient.name,
-            image: ingredient.image
-        }));
-
-        // Transform equipment to the expected format
-        const transformedEquipment = recipe.equipment.map((equipment, idx) => ({
-            id: idx + 1,
-            name: equipment.name,
-            image: equipment.image
-        }));
-
-        return {
-            id: recipe.slug,
-            flipKey,
-            dietIds,
-            title: recipe.title,
-            subtitle: recipe.subtitle,
-            description: recipe.description,
-            image: recipe.image,
-            alt: recipe.title,
-            cookingTime: recipe.ready_in_minutes,
-            calories: recipe.nutrition.calories,
-            protein: recipe.nutrition.protein,
-            carbs: recipe.nutrition.carbs,
-            fat: recipe.nutrition.fat,
-            servings: recipe.servings,
-            dietCount: recipe.diets.length,
-            isPopular: recipe.trait === 'popular',
-            isSaved: userSavedRecipeSlugs.includes(recipe.slug),
-            trait: recipe.trait,
-            ingredientCount: recipe.ingredients.length,
-            ingredients: transformedIngredients,
-            equipmentCount: recipe.equipment.length,
-            equipment: transformedEquipment,
-            source_type: recipe.source_type,
-            source_url: recipe.source_url
-        };
-    });
-};
 
 // Custom FlipReveal component that can disable initial animation
 type FlipRevealWithAnimationProps = {
@@ -235,9 +157,77 @@ interface FlipRevealDemoProps {
 export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemoProps) => {
     const [selectedKeys, setSelectedKeys] = useState<string[]>(["all"]);
     const [hasInteracted, setHasInteracted] = useState<boolean>(false);
+    const [savedRecipes, setSavedRecipes] = useState<Set<string>>(new Set(userSavedRecipeSlugs));
+    const [stateRecipes, setStateRecipes] = useState<App.Data.RecipeData[]>(recipes);
 
-    // Transform the recipe data to ProductItem format
-    const productData = transformRecipesToProductItems(recipes, userSavedRecipeSlugs);
+    // Sync state when props change
+    useEffect(() => {
+        setStateRecipes(recipes);
+    }, [recipes]);
+
+    useEffect(() => {
+        setSavedRecipes(new Set(userSavedRecipeSlugs));
+    }, [userSavedRecipeSlugs]);
+
+    const handleToggleSave = (recipeSlug: string, event: React.MouseEvent) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const wasAlreadySaved = savedRecipes.has(recipeSlug);
+        
+        // Find the recipe title for the toast message
+        const recipe = stateRecipes.find(r => r.slug === recipeSlug);
+        const recipeTitle = recipe?.title || 'Recipe';
+
+        // Optimistically update the UI
+        setSavedRecipes(prev => {
+            const newSet = new Set(prev);
+            if (newSet.has(recipeSlug)) {
+                newSet.delete(recipeSlug);
+            } else {
+                newSet.add(recipeSlug);
+            }
+            return newSet;
+        });
+
+        // Show immediate toast feedback
+        if (wasAlreadySaved) {
+            toast.success(`${recipeTitle} removed from saved recipes`, {
+                description: "You can add it back anytime",
+                duration: 3000,
+            });
+        } else {
+            toast.success(`${recipeTitle} saved!`, {
+                description: "Added to your recipe book",
+                duration: 3000,
+            });
+        }
+
+        router.post(route('recipes.toggle-save', recipeSlug), {}, {
+            preserveState: true,
+            preserveScroll: true,
+            onError: (errors) => {
+                // Revert the optimistic update on error
+                setSavedRecipes(prev => {
+                    const newSet = new Set(prev);
+                    if (newSet.has(recipeSlug)) {
+                        newSet.delete(recipeSlug);
+                    } else {
+                        newSet.add(recipeSlug);
+                    }
+                    return newSet;
+                });
+                
+                // Show error toast
+                toast.error('Something went wrong', {
+                    description: 'Failed to update recipe. Please try again.',
+                    duration: 4000,
+                });
+                
+                console.error('Failed to toggle save status:', errors);
+            }
+        });
+    };
 
     return (
         <div className="flex min-h-120 flex-col items-center gap-8">
@@ -297,8 +287,18 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                 </ToggleGroupItem>
             </ToggleGroup>
             <FlipRevealWithAnimation className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={selectedKeys} showClass="flex" hideClass="hidden" enableAnimation={hasInteracted}>
-                {productData.map((product) => (
-                    <FlipRevealItem key={product.id} flipKey={product.flipKey}>
+                {stateRecipes.map((recipe) => {
+                    const { flipKey, dietIds } = generateFlipKeyAndDiets(
+                        recipe.ready_in_minutes,
+                        recipe.nutrition.calories,
+                        recipe.nutrition.protein,
+                        recipe.trait === 'popular',
+                        recipe.diets.length
+                    );
+                    const isSaved = savedRecipes.has(recipe.slug);
+                    
+                    return (
+                    <FlipRevealItem key={recipe.slug} flipKey={flipKey}>
                         <MorphingDialog
                             transition={{
                                 type: "spring",
@@ -314,23 +314,19 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                             >
                                 <div className="relative">
                                     <MorphingDialogImage
-                                        src={product.image}
-                                        alt={product.alt}
+                                        src={recipe.image}
+                                        alt={recipe.title}
                                         className="h-80 w-full object-cover"
                                     />
                                     <div className="absolute top-3 left-3">
-                                        <AvatarGroupWithTooltips selectedDiets={product.dietIds} />
+                                        <AvatarGroupWithTooltips selectedDiets={dietIds} />
                                     </div>
-                                    {(product.isSaved || product.isPopular || product.trait === 'new') && (
+                                    {(recipe.trait === 'popular' || recipe.trait === 'new') && (
                                         <div className="absolute top-3 right-3">
                                             <TooltipProvider delayDuration={300}>
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
-                                                        {product.isSaved ? (
-                                                            <div className="bg-red-500 rounded-full p-2 shadow-lg">
-                                                                <Bookmark size={16} className="text-white fill-white" />
-                                                            </div>
-                                                        ) : product.trait === 'new' ? (
+                                                        {recipe.trait === 'new' ? (
                                                             <div className="bg-blue-500 rounded-full p-2 shadow-lg">
                                                                 <BadgeCheck size={16} className="text-white fill-white" />
                                                             </div>
@@ -341,7 +337,7 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                                         )}
                                                     </TooltipTrigger>
                                                     <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
-                                                        {product.isSaved ? 'Saved' : product.trait === 'new' ? 'New' : 'Popular'}
+                                                        {recipe.trait === 'new' ? 'New' : 'Popular'}
                                                     </TooltipContent>
                                                 </Tooltip>
                                             </TooltipProvider>
@@ -350,12 +346,36 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                 </div>
                                 <div className="flex flex-grow flex-col p-6 relative">
                                     <div className="flex flex-row items-start justify-between mb-2">
-                                        {product.source_type && product.source_url && (
+                                        {recipe.source_type && recipe.source_url && (
                                             <SourceBadge
-                                                displayText={product.source_type}
-                                                url={product.source_url}
+                                                displayText={recipe.source_type}
+                                                url={recipe.source_url}
                                             />
                                         )}
+                                        <div className="flex items-center gap-2">
+                                            <TooltipProvider delayDuration={300}>
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <button
+                                                            onClick={(e) => handleToggleSave(recipe.slug, e)}
+                                                            className="transition-transform hover:scale-105 active:scale-95"
+                                                        >
+                                                            {isSaved ? (
+                                                                <div className="bg-red-500 rounded-full p-2 shadow-lg">
+                                                                    <Bookmark size={14} className="text-white fill-white" />
+                                                                </div>
+                                                            ) : (
+                                                                <div className="bg-gray-200 dark:bg-gray-700 rounded-full p-2 shadow-lg">
+                                                                    <Bookmark size={14} className="text-gray-600 dark:text-gray-300" />
+                                                                </div>
+                                                            )}
+                                                        </button>
+                                                    </TooltipTrigger>
+                                                    <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
+                                                        {isSaved ? 'Saved' : 'Save Recipe'}
+                                                    </TooltipContent>
+                                                </Tooltip>
+                                            </TooltipProvider>
                                         <button
                                             type="button"
                                             className="relative flex h-8 w-8 shrink-0 scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98] dark:border-zinc-50/10 dark:bg-zinc-900 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:focus-visible:ring-zinc-500"
@@ -363,27 +383,28 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                         >
                                             <PlusIcon size={14} />
                                         </button>
+                                        </div>
                                     </div>
                                     <div className="flex flex-col">
                                         <div className="flex-1 min-w-0">
                                             <MorphingDialogTitle className="text-zinc-950 dark:text-zinc-50 text-base font-semibold truncate">
-                                                {product.title}
+                                                {recipe.title}
                                             </MorphingDialogTitle>
                                             <MorphingDialogSubtitle className="text-zinc-700 dark:text-zinc-400 text-sm truncate">
-                                                {product.subtitle}
+                                                {recipe.subtitle}
                                             </MorphingDialogSubtitle>
                                             <div className="flex items-center gap-3 mt-1">
                                                 <div className="flex items-center gap-1.5">
                                                     <Clock size={16} className="text-zinc-500" />
-                                                    <span className="text-sm text-zinc-500 font-bold">{product.cookingTime} min</span>
+                                                    <span className="text-sm text-zinc-500 font-bold">{recipe.ready_in_minutes} min</span>
                                                 </div>
                                                 <div className="flex items-center gap-1.5">
                                                     <Flame size={16} className="text-orange-500" />
-                                                    <span className="text-sm text-zinc-500 font-bold">{product.calories} cal</span>
+                                                    <span className="text-sm text-zinc-500 font-bold">{recipe.nutrition.calories} cal</span>
                                                 </div>
                                                 <div className="flex items-center gap-1.5">
                                                     <Utensils size={16} className="text-zinc-500" />
-                                                    <span className="text-sm text-zinc-500 font-bold">{product.servings} serving{product.servings !== 1 ? 's' : ''}</span>
+                                                    <span className="text-sm text-zinc-500 font-bold">{recipe.servings} serving{recipe.servings !== 1 ? 's' : ''}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -399,8 +420,8 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                 >
                                 <div className="relative h-full w-full group">
                                     <MorphingDialogImage
-                                        src={product.image}
-                                        alt={product.alt}
+                                        src={recipe.image}
+                                        alt={recipe.title}
                                         className="h-full w-full rounded-t-3xl"
                                     />
                                     {/* Nutrition overlay on hover */}
@@ -408,10 +429,10 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                         <div className="w-72 h-72">
                                             <NutritionPieChart
                                                 nutrition={{
-                                                    calories: product.calories,
-                                                    protein: product.protein,
-                                                    carbs: product.carbs,
-                                                    fat: product.fat
+                                                    calories: recipe.nutrition.calories,
+                                                    protein: recipe.nutrition.protein,
+                                                    carbs: recipe.nutrition.carbs,
+                                                    fat: recipe.nutrition.fat
                                                 }}
                                                 showTitle={false}
                                                 compact={true}
@@ -420,18 +441,14 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                         </div>
                                     </div>
                                     <div className="absolute top-4 left-4 z-20">
-                                        <AvatarGroupWithTooltips selectedDiets={product.dietIds} />
+                                        <AvatarGroupWithTooltips selectedDiets={dietIds} />
                                     </div>
-                                    {(product.isSaved || product.isPopular || product.trait === 'new') && (
+                                    {(recipe.trait === 'popular' || recipe.trait === 'new') && (
                                         <div className="absolute top-4 right-4 z-20">
                                             <TooltipProvider delayDuration={300}>
                                                 <Tooltip>
                                                     <TooltipTrigger asChild>
-                                                        {product.isSaved ? (
-                                                            <div className="bg-red-500 rounded-full p-2 shadow-lg">
-                                                                <Bookmark size={18} className="text-white fill-white" />
-                                                            </div>
-                                                        ) : product.trait === 'new' ? (
+                                                        {recipe.trait === 'new' ? (
                                                             <div className="bg-blue-500 rounded-full p-2 shadow-lg">
                                                                 <BadgeCheck size={18} className="text-white fill-white" />
                                                             </div>
@@ -442,7 +459,7 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                                         )}
                                                     </TooltipTrigger>
                                                     <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
-                                                        {product.isSaved ? 'Saved' : product.trait === 'new' ? 'New' : 'Popular'}
+                                                        {recipe.trait === 'new' ? 'New' : 'Popular'}
                                                     </TooltipContent>
                                                 </Tooltip>
                                             </TooltipProvider>
@@ -451,37 +468,62 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                 </div>
                                     <div className="p-6 relative">
                                         <div className="flex flex-row items-center justify-between mb-3">
-                                            {product.source_type && product.source_url && (
+                                            {recipe.source_type && recipe.source_url && (
                                                 <SourceBadge
-                                                    displayText={product.source_type}
-                                                    url={product.source_url}
+                                                    displayText={recipe.source_type}
+                                                    url={recipe.source_url}
                                                 />
                                             )}
+                                            <div className="flex items-center gap-10">
+                                                <TooltipProvider delayDuration={300}>
+                                                    <Tooltip>
+                                                        <TooltipTrigger asChild>
+                                                            <button
+                                                                onClick={(e) => handleToggleSave(recipe.slug, e)}
+                                                                className="transition-transform hover:scale-105 active:scale-95"
+                                                            >
+                                                                {isSaved ? (
+                                                                    <div className="bg-red-500 rounded-full p-2 shadow-lg">
+                                                                        <Bookmark size={16} className="text-white fill-white" />
+                                                                    </div>
+                                                                ) : (
+                                                                    <div className="bg-gray-200 dark:bg-gray-700 rounded-full p-2 shadow-lg">
+                                                                        <Bookmark size={16} className="text-gray-600 dark:text-gray-300" />
+                                                                    </div>
+                                                                )}
+                                                            </button>
+                                                        </TooltipTrigger>
+                                                        <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
+                                                            {isSaved ? 'Saved' : 'Save Recipe'}
+                                                        </TooltipContent>
+                                                    </Tooltip>
+                                                </TooltipProvider>
                                             <MorphingDialogClose
-                                                className="relative flex h-8 w-8 shrink-0 scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98] dark:border-zinc-50/10 dark:bg-zinc-900 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:focus-visible:ring-zinc-500 -mt-10"
+                                                    className="relative flex h-8 w-8 shrink-0 scale-100 select-none appearance-none items-center justify-center rounded-lg border border-zinc-950/10 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:ring-2 active:scale-[0.98] dark:border-zinc-50/10 dark:bg-zinc-900 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:focus-visible:ring-zinc-500 -mt-12"
                                                 aria-label="Close dialog"
                                             >
                                                 <X size={14} />
                                             </MorphingDialogClose>
+                                            </div>
                                         </div>
                                         <MorphingDialogTitle className="text-2xl text-zinc-950 dark:text-zinc-50">
-                                            {product.title}
+                                            {recipe.title}
                                         </MorphingDialogTitle>
                                         <MorphingDialogSubtitle className="text-zinc-700 dark:text-zinc-400">
-                                            {product.subtitle}
+                                            {recipe.subtitle}
                                         </MorphingDialogSubtitle>
                                         <div className="flex items-center gap-4 mt-2">
                                             <div className="flex items-center gap-2">
                                                 <Clock size={18} className="text-zinc-500" />
-                                                <span className="text-base text-zinc-500 font-bold">{product.cookingTime} min</span>
+                                                <span className="text-base text-zinc-500 font-bold">{recipe.ready_in_minutes} min</span>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <Flame size={18} className="text-orange-500" />
-                                                <span className="text-base text-zinc-500 font-bold">{product.calories} cal</span>
+                                                <span className="text-base text-zinc-500 font-bold">{recipe.nutrition.calories} cal</span>
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <Utensils size={18} className="text-zinc-500" />
-                                                <span className="text-base text-zinc-500 font-bold">{product.servings} serving{product.servings !== 1 ? 's' : ''}</span>
+                                                <span className="text-base text-zinc-500 font-bold">{recipe.servings} serving{recipe.servings !== 1 ? 's' : ''}</span>
                                             </div>
                                         </div>
                                         <MorphingDialogDescription
@@ -493,12 +535,16 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                             }}
                                         >
                                             <p className="mt-2 text-zinc-500 dark:text-zinc-500">
-                                                {product.description}
+                                                {recipe.description}
                                             </p>
                                             <div className="mt-4 flex gap-6 overflow-visible">
                                                 <div className="flex-1">
                                                     <UserAvatars
-                                                        users={product.ingredients}
+                                                        users={recipe.ingredients.map((ingredient, idx) => ({
+                                                            id: idx + 1,
+                                                            name: ingredient.name,
+                                                            image: ingredient.image
+                                                        }))}
                                                         size={60}
                                                         maxVisible={4}
                                                         className="justify-start"
@@ -507,7 +553,11 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                                 </div>
                                                 <div className="flex-1">
                                                     <UserAvatars
-                                                        users={product.equipment}
+                                                        users={recipe.equipment.map((equipment, idx) => ({
+                                                            id: idx + 1,
+                                                            name: equipment.name,
+                                                            image: equipment.image
+                                                        }))}
                                                         size={60}
                                                         maxVisible={4}
                                                         className="justify-start"
@@ -516,7 +566,7 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                                 </div>
                                             </div>
                                             <div className="mt-6 flex justify-center">
-                                                <Link href={route('recipes.show', product.id)}>
+                                                <Link href={route('recipes.show', recipe.slug)}>
                                                     <FlipButton
                                                         frontText="Let's cook!"
                                                         backText="Grab your apron"
@@ -530,7 +580,8 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                             </MorphingDialogContainer>
                         </MorphingDialog>
                     </FlipRevealItem>
-                ))}
+                    );
+                })}
             </FlipRevealWithAnimation>
         </div>
     );
