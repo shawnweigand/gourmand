@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, ChefHat, Play, Pause, RotateCcw, X, Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import AudioVisualization from '@/components/audio-visualization';
 
 interface InstructionPageProps {
     recipe: App.Data.RecipeData;
@@ -21,6 +22,7 @@ export default function InstructionPage({
     const [completedSubSteps, setCompletedSubSteps] = useState<Set<number>>(new Set());
     const [currentSubStepIndex, setCurrentSubStepIndex] = useState(0);
     const [showFirstInstructionOverlay, setShowFirstInstructionOverlay] = useState(true);
+    const [audioReplayFunction, setAudioReplayFunction] = useState<(() => void) | null>(null);
 
     // Derived values from the available data
     const totalSteps = recipe.instructions.length;
@@ -121,6 +123,9 @@ export default function InstructionPage({
                 } else {
                     goToNextSubStep();
                 }
+            } else if (event.key.toLowerCase() === 'r' && isFirstInstruction && showFirstInstructionOverlay && audioReplayFunction) {
+                event.preventDefault();
+                audioReplayFunction();
             }
         };
 
@@ -128,7 +133,7 @@ export default function InstructionPage({
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
         };
-    }, [currentSubStepIndex, instruction.substeps.length, isFirstInstruction, showFirstInstructionOverlay]);
+    }, [currentSubStepIndex, instruction.substeps.length, isFirstInstruction, showFirstInstructionOverlay, audioReplayFunction]);
 
     // Handle video events
     useEffect(() => {
@@ -244,9 +249,35 @@ export default function InstructionPage({
                 {isFirstInstruction && showFirstInstructionOverlay && (
                     <div className="absolute inset-0 bg-black/80 z-20 flex items-center justify-center">
                         <div className="text-center">
+                            {/* Audio Visualization */}
+                            {recipe.intro_audio && (
+                                <div className="mb-8">
+                                    {/* R key for audio replay - positioned above audio bars */}
+                                    {audioReplayFunction && (
+                                        <div className="flex items-center justify-center mb-4">
+                                            <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg border border-white/20">
+                                                <div className="w-8 h-8 bg-white/20 rounded text-sm font-mono text-white border border-white/30 shadow-lg flex items-center justify-center">
+                                                    R
+                                                </div>
+                                                <span className="text-sm text-white/90 font-medium">
+                                                    Press to replay
+                                                </span>
+                                            </div>
+                                        </div>
+                                    )}
+                                    
+                                    <AudioVisualization 
+                                        audioUrl={recipe.intro_audio} 
+                                        className="justify-center"
+                                        onRepeat={(replayFunction) => setAudioReplayFunction(() => replayFunction)}
+                                    />
+                                </div>
+                            )}
+
                             <h2 className="text-4xl font-bold text-white mb-8">
                                 Ready to start cooking?
                             </h2>
+                            
                             <div
                                 className="flex items-center justify-center gap-3 p-6 bg-white/10 rounded-lg border border-white/20 cursor-pointer hover:bg-white/20 transition-colors"
                                 onClick={removeFirstInstructionOverlay}
