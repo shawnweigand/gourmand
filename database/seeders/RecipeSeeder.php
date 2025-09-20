@@ -165,7 +165,7 @@ class RecipeSeeder extends Seeder
                         [
                             'text' => 'Set a timer for 11-13 minutes. While pasta cooks, continue recipe.',
                             'video' => 'https://example.com/video/continue-recipe.mp4',
-                            'audio' => 'https://example.com/audio/continue-recipe.mp3'
+                            'audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Aset-timer-cook-pasta-11-13-min.mp3'
                         ],
                         [
                           'text' => 'Remove the pot with pasta from the burner. Reserve 1/2 cup of pasta cooking water. Drain the pasta in a colander/strainer.',
@@ -214,12 +214,12 @@ class RecipeSeeder extends Seeder
                         [
                           'text' => 'Add sausage and half the red pepper flakes (use less if spice-averse; reserve remaining for garnish) to hot pan. Break into smaller pieces until no pink remains and sausage reaches a minimum internal temperature of 160 degrees, 4-6 minutes.',
                           'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Acook-sausage-and-pepper-flakes-in-pan.mp4',
-                          'audio' => 'https://example.com/audio/add-sausage.mp3'
+                          'audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Acook-sauage-and-pepper-flakes-in-pan.mp3'
                         ],
                         [
                           'text' => 'Add shallots and stir occasionally until slightly softened, 1-2 minutes.',
                           'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aadd-shallots-to-sausage-pan.mp4',
-                          'audio' => 'https://example.com/audio/add-shallots.mp3'
+                          'audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Aadd-shallots-and-stir.mp3'
                         ]
                       ]
                     ],
@@ -230,22 +230,22 @@ class RecipeSeeder extends Seeder
                       'substeps' => [
                         [
                           'text' => 'Add Italian seasoning, pesto, and tomato sauce to hot pan. Stir to combine and bring to a simmer.',
-                          'video' => 'https://example.com/video/add-tomato-sauce.mp4',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aadd-spice-and-sauce-to-sausage-in-pan.mp4',
                           'audio' => 'https://example.com/audio/add-tomato-sauce.mp3'
                         ],
                         [
                           'text' => 'Once simmering, stir occasionally until sauce is slightly thickened, 3-5 minutes.',
-                          'video' => 'https://example.com/video/simmer-sauce.mp4',
-                          'audio' => 'https://example.com/audio/simmer-sauce.mp3'
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Astir-sausage-pan-until-sauce-thick.mp4',
+                          'audio' => 'https://example.com/audio/toss-pasta.mp3'
                         ],
                         [
                           'text' => 'If too thick, add reserved pasta cooking water, 1 Tbsp. at a time, until desired consistency is reached.',
-                          'video' => 'https://example.com/video/add-pasta-water.mp4',
-                          'audio' => 'https://example.com/audio/add-pasta-water.mp3'
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aadd-water-to-sausage-sauce-pan.mp4',
+                          'audio' => 'https://example.com/audio/toss-pasta.mp3'
                         ],
                         [
                           'text' => 'Stir in creme fraiche, half the remaining parsley (reserve remaining for garnish), and a pinch of salt and pepper until combined, 1-2 minutes.',
-                          'video' => 'https://example.com/video/finish-sauce.mp4',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Astir-cream-sausage-sauce-in-pan.mp4',
                           'audio' => 'https://example.com/audio/finish-sauce.mp3'
                         ]
                       ]
