@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, ChefHat, Play, Pause, RotateCcw, X, Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import AudioVisualization from '@/components/audio-visualization';
+import SubStepAudioVisualization from '@/components/substep-audio-visualization';
 
 interface InstructionPageProps {
     recipe: App.Data.RecipeData;
@@ -23,6 +24,7 @@ export default function InstructionPage({
     const [currentSubStepIndex, setCurrentSubStepIndex] = useState(0);
     const [showFirstInstructionOverlay, setShowFirstInstructionOverlay] = useState(true);
     const [audioReplayFunction, setAudioReplayFunction] = useState<(() => void) | null>(null);
+    const [currentSubStepAudioReplayFunction, setCurrentSubStepAudioReplayFunction] = useState<(() => void) | null>(null);
 
     // Derived values from the available data
     const totalSteps = recipe.instructions.length;
@@ -123,9 +125,14 @@ export default function InstructionPage({
                 } else {
                     goToNextSubStep();
                 }
-            } else if (event.key.toLowerCase() === 'r' && isFirstInstruction && showFirstInstructionOverlay && audioReplayFunction) {
+            } else if (event.key.toLowerCase() === 'r') {
                 event.preventDefault();
-                audioReplayFunction();
+                // Use intro audio replay function on first instruction overlay, otherwise use current substep audio
+                if (isFirstInstruction && showFirstInstructionOverlay && audioReplayFunction) {
+                    audioReplayFunction();
+                } else if (currentSubStepAudioReplayFunction) {
+                    currentSubStepAudioReplayFunction();
+                }
             }
         };
 
@@ -133,7 +140,7 @@ export default function InstructionPage({
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
         };
-    }, [currentSubStepIndex, instruction.substeps.length, isFirstInstruction, showFirstInstructionOverlay, audioReplayFunction]);
+    }, [currentSubStepIndex, instruction.substeps.length, isFirstInstruction, showFirstInstructionOverlay, audioReplayFunction, currentSubStepAudioReplayFunction]);
 
     // Handle video events
     useEffect(() => {
@@ -201,6 +208,36 @@ export default function InstructionPage({
                     </div>
                 </div>
             </div>
+
+            {/* Audio Visualization - Bottom Middle */}
+            {(!isFirstInstruction || !showFirstInstructionOverlay) && instruction.substeps.length > 0 && instruction.substeps[currentSubStepIndex]?.audio && (
+                <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+                    <div className="bg-black/60 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+                        <div className="flex flex-col items-center gap-4">
+                            <SubStepAudioVisualization 
+                                audioUrl={instruction.substeps[currentSubStepIndex].audio} 
+                                className="justify-center"
+                                onRepeat={(replayFunction) => setCurrentSubStepAudioReplayFunction(() => replayFunction)}
+                                autoPlay={true}
+                            />
+                            
+                            {/* R key for audio replay - positioned below audio bars */}
+                            {currentSubStepAudioReplayFunction && (
+                                <div className="flex items-center justify-center">
+                                    <div className="flex items-center gap-3 p-3 bg-white/10 rounded-lg border border-white/20">
+                                        <div className="w-8 h-8 bg-white/20 rounded text-sm font-mono text-white border border-white/30 shadow-lg flex items-center justify-center">
+                                            R
+                                        </div>
+                                        <span className="text-sm text-white/90 font-medium">
+                                            Press to replay
+                                        </span>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* Main Content - Video takes 2/3, Instructions take 1/3 */}
             <div className="flex h-full">

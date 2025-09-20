@@ -159,9 +159,9 @@ class RecipeSeeder extends Seeder
                       'uuid' => '550e8400-e29b-41d4-a716-446655440101',
                       'substeps' => [
                         [
-                          'text' => 'Once water is boiling, add pasta and cook until al dente.',
+                          'text' => 'Bring 8 cups of lightly salted water to a boil in a medium pot. Once water is boiling, add pasta and cook until al dente.',
                           'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aadd-pasta-to-pot.mp4',
-                          'audio' => 'https://example.com/audio/cook-pasta.mp3'
+                          'audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Aboil-water-8-cups-add-pasta.mp3'
                         ],
                         [
                             'text' => 'Set a timer for 11-13 minutes. While pasta cooks, continue recipe.',
@@ -169,9 +169,9 @@ class RecipeSeeder extends Seeder
                             'audio' => 'https://example.com/audio/continue-recipe.mp3'
                         ],
                         [
-                          'text' => 'Remove from burner. Reserve 1/2 cup pasta cooking water. Drain pasta in a colander/strainer.',
+                          'text' => 'Remove the pot with pasta from the burner. Reserve 1/2 cup of pasta cooking water. Drain the pasta in a colander/strainer.',
                           'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Adraining-pasta-into-colander.mp4',
-                          'audio' => 'https://example.com/audio/drain-pasta.mp3'
+                          'audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Astrain-pasta-save-pasta-water.mp3'
                         ]
                       ]
                     ],
@@ -183,22 +183,22 @@ class RecipeSeeder extends Seeder
                         [
                           'text' => 'Stem and finely chop parsley.',
                           'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Achopping-parsley.mp4',
-                          'audio' => 'https://example.com/audio/chop-parsley.mp3'
+                          'audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Achop-parsley.mp3'
                         ],
                         [
-                          'text' => 'Peel and mince shallot.',
+                          'text' => 'Peel and mince shallots.',
                           'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Amincing-shallots.mp4',
-                          'audio' => 'https://example.com/audio/mince-shallot.mp3'
+                          'audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Amince-shallots.mp3'
                         ],
                         [
                           'text' => 'In a mixing bowl, combine half the parsley (reserve remaining for sauce and garnish), ricotta, and a pinch of salt and pepper. Set aside.',
                           'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Amix-ricotta-and-parsely-in-bowl.mp4',
-                          'audio' => 'https://example.com/audio/mix-ricotta.mp3'
+                          'audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Amix-parsley-ricotta-in-bowl.mp3'
                         ],
                         [
                           'text' => 'Remove Italian sausage from casing, if necessary.',
                           'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aremove-sausage-from-casing.mp4',
-                          'audio' => 'https://example.com/audio/remove-sausage-casing.mp3'
+                          'audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Aremove-sausage-from-casing.mp3'
                         ]
                       ]
                     ],
@@ -208,9 +208,9 @@ class RecipeSeeder extends Seeder
                       'uuid' => '550e8400-e29b-41d4-a716-446655440103',
                       'substeps' => [
                         [
-                          'text' => 'Place a large non-stick pan over medium-high heat and add 2 tsp. olive oil.',
+                          'text' => 'Place a large non-stick pan over medium-high heat and add a drizzle of olive oil.',
                           'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aadd-oil-to-pan.mp4',
-                          'audio' => 'https://example.com/audio/heat-oil.mp3'
+                          'audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Aadd-oil-to-pan.mp3'
                         ],
                         [
                           'text' => 'Add sausage and half the red pepper flakes (use less if spice-averse; reserve remaining for garnish) to hot pan. Break into smaller pieces until no pink remains and sausage reaches a minimum internal temperature of 160 degrees, 4-6 minutes.',
