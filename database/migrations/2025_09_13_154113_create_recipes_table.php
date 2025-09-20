@@ -27,7 +27,6 @@ return new class extends Migration
             $table->json('ingredients'); // Array of objects with name, image, quantity, unit
             $table->json('diets'); // Array of strings
             $table->json('allergens'); // Array of strings
-            $table->string('trait')->nullable();
             $table->string('intro_audio')->nullable();
             $table->json('instructions'); // Array of objects with title, image, substeps (substeps have uuid, text, video, audio)
             $table->timestamps();

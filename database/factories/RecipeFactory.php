@@ -53,7 +53,6 @@ class RecipeFactory extends Factory
             'allergens' => fake()->randomElements([
                 'nuts', 'dairy', 'eggs', 'soy', 'wheat', 'fish', 'shellfish'
             ], fake()->numberBetween(0, 2)),
-            'trait' => fake()->boolean(30) ? fake()->randomElement(['popular', 'trending', 'featured', 'classic', 'seasonal']) : null,
             'intro_audio' => fake()->boolean(30) ? fake()->url() : null,
             'instructions' => collect(range(1, fake()->numberBetween(3, 8)))
                 ->map(fn () => [

@@ -37,7 +37,6 @@ class Recipe extends Model
         'ingredients',
         'diets',
         'allergens',
-        'trait',
         'intro_audio',
         'instructions',
     ];
@@ -76,7 +75,15 @@ class Recipe extends Model
     {
         return $this->belongsToMany(User::class, 'user_recipe')
             ->using(UserRecipe::class)
-            ->withPivot('unlocked', 'expiration')
+            ->withPivot('unlocked', 'expiration', 'saved')
             ->withTimestamps();
+    }
+
+    /**
+     * Get the count of users who have saved this recipe.
+     */
+    public function savedCount(): int
+    {
+        return $this->users()->wherePivot('saved', true)->count();
     }
 }

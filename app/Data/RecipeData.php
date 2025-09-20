@@ -3,6 +3,7 @@
 namespace App\Data;
 
 use App\Models\Recipe;
+use Carbon\Carbon;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -75,7 +76,7 @@ class RecipeData extends Data
                 ->all(),
             diets: $recipe->diets,
             allergens: $recipe->allergens,
-            trait: $recipe->trait,
+            trait: self::calculateTrait($recipe),
             intro_audio: $recipe->intro_audio,
             instructions: collect($recipe->instructions)
                 ->map(fn ($instruction) => new InstructionData(
@@ -92,5 +93,24 @@ class RecipeData extends Data
                 ))
                 ->all(),
         );
+    }
+
+    /**
+     * Calculate the trait for a recipe based on creation date and saved count.
+     */
+    private static function calculateTrait(Recipe $recipe): ?string
+    {
+
+        // Check if recipe is "popular" (10 or more users have saved it)
+        if ($recipe->savedCount() >= 10) {
+            return 'popular';
+        }
+
+        // Check if recipe is "new" (created within the last 30 days)
+        if ($recipe->created_at && $recipe->created_at->greaterThan(Carbon::now()->subDays(30))) {
+            return 'new';
+        }
+
+        return null;
     }
 }

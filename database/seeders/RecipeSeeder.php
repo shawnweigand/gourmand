@@ -150,7 +150,6 @@ class RecipeSeeder extends Seeder
                 ],
                 'diets' => [],
                 'allergens' => ['milk', 'wheat'],
-                'trait' => 'popular',
                 'intro_audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Arecipe-intro.mp3',
                 'instructions' => [
                     [
@@ -362,7 +361,6 @@ class RecipeSeeder extends Seeder
                 ],
                 'diets' => [],
                 'allergens' => ['milk', 'wheat', 'tree-nuts'],
-                'trait' => 'popular',
                 'intro_audio' => 'https://example.com/audio/chicken-feta-baby-kale-wraps-intro.mp3',
                 'instructions' => [
                     [
