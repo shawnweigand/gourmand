@@ -39,6 +39,7 @@ class Recipe extends Model
         'allergens',
         'intro_audio',
         'instructions',
+        'ai_enabled',
     ];
 
     /**
@@ -57,6 +58,7 @@ class Recipe extends Model
             'diets' => 'array',
             'allergens' => 'array',
             'instructions' => 'array',
+            'ai_enabled' => 'boolean',
         ];
     }
 

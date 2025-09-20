@@ -150,6 +150,7 @@ class RecipeSeeder extends Seeder
                 ],
                 'diets' => [],
                 'allergens' => ['milk', 'wheat'],
+                'ai_enabled' => true,
                 'intro_audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Arecipe-intro.mp3',
                 'instructions' => [
                     [
@@ -257,7 +258,7 @@ class RecipeSeeder extends Seeder
                       'substeps' => [
                         [
                           'text' => 'Add pasta to hot pan. Stir occasionally until coated and heated through, 2-3 minutes.',
-                          'video' => 'https://example.com/video/toss-pasta.mp4',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Aadd-pasta-to-sausage-sauce-pan.mp4',
                           'audio' => 'https://example.com/audio/toss-pasta.mp3'
                         ],
                         [
@@ -361,6 +362,7 @@ class RecipeSeeder extends Seeder
                 ],
                 'diets' => [],
                 'allergens' => ['milk', 'wheat', 'tree-nuts'],
+                'ai_enabled' => false,
                 'intro_audio' => 'https://example.com/audio/chicken-feta-baby-kale-wraps-intro.mp3',
                 'instructions' => [
                     [

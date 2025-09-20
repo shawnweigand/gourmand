@@ -39,6 +39,7 @@ allergens: Array<string>;
 trait: string | null;
 intro_audio: string | null;
 instructions: Array<App.Data.InstructionData>;
+ai_enabled: boolean;
 };
 export type SubStepData = {
 text: string;

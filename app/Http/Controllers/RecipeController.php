@@ -33,6 +33,11 @@ class RecipeController extends Controller
      */
     public function instruction(Recipe $recipe, string $instructionUuid): \Inertia\Response
     {
+        // Check if AI is enabled for this recipe
+        if (! $recipe->ai_enabled) {
+            abort(403, 'AI features are not enabled for this recipe');
+        }
+
         $recipeData = RecipeData::from($recipe);
 
         // Find the instruction by UUID

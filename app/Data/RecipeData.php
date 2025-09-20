@@ -37,6 +37,7 @@ class RecipeData extends Data
         /** @var array<InstructionData> */
         #[DataCollectionOf(InstructionData::class)]
         public array $instructions,
+        public bool $ai_enabled,
     ) {}
 
     /**
@@ -92,6 +93,7 @@ class RecipeData extends Data
                         ->all(),
                 ))
                 ->all(),
+            ai_enabled: $recipe->ai_enabled,
         );
     }
 

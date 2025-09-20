@@ -174,13 +174,14 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                                     });
                                 }}
                             />
-                            <WarpDialog>
-                                <WarpDialogTrigger asChild>
-                                    <Button8
-                                        text="Cook with Sous Chef"
-                                        className="my-0 scale-125"
-                                    />
-                                </WarpDialogTrigger>
+                            {recipe.ai_enabled && (
+                                <WarpDialog>
+                                    <WarpDialogTrigger asChild>
+                                        <Button8
+                                            text="Cook with Sous Chef"
+                                            className="my-0 scale-125"
+                                        />
+                                    </WarpDialogTrigger>
                                 <WarpDialogContent>
                                     <div className="bg-white dark:bg-zinc-900 rounded-2xl p-10 shadow-2xl border border-zinc-200 dark:border-zinc-700 max-w-lg mx-4">
                                         <div className="text-center">
@@ -232,7 +233,8 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                                         </div>
                                     </div>
                                 </WarpDialogContent>
-                            </WarpDialog>
+                                </WarpDialog>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -347,10 +349,11 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                     />
                                     {/* Hover Overlay with AI Play Button */}
-                                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-3">
-                                        <WarpDialog>
-                                            <WarpDialogTrigger asChild>
-                                                <div className="flex flex-col items-center gap-3 cursor-pointer">
+                                    {recipe.ai_enabled && (
+                                        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-3">
+                                            <WarpDialog>
+                                                <WarpDialogTrigger asChild>
+                                                    <div className="flex flex-col items-center gap-3 cursor-pointer">
                                                     <div className="relative">
                                                         {/* AI Sparkles around the button */}
                                                         <div className="absolute -top-2 -left-2 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse">
@@ -438,8 +441,9 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                                                     </div>
                                                 </div>
                                             </WarpDialogContent>
-                                        </WarpDialog>
-                                    </div>
+                                            </WarpDialog>
+                                        </div>
+                                    )}
                                 </div>
 
                                 {/* Step Title with Number */}
