@@ -5,7 +5,7 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, Sid
 import { menu } from '@/routes';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, Gem, Folder, NotebookText } from 'lucide-react';
+import { BookOpen, Gem, Folder, NotebookText, Bookmark } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -13,6 +13,11 @@ const mainNavItems: NavItem[] = [
         title: 'Menu',
         href: '/menu',
         icon: NotebookText,
+    },
+    {
+        title: 'Your Cookbook',
+        href: '/cookbook',
+        icon: Bookmark,
     },
     {
         title: 'Credits',

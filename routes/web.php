@@ -38,6 +38,16 @@ Route::middleware([
     Route::get('credits', function () {
         return Inertia::render('credits');
     })->name('credits');
+
+    Route::get('cookbook', function () {
+        /** @var User $user */
+        $user = Auth::user();
+        $savedRecipes = $user->recipes()->wherePivot('saved', true)->get();
+
+        return Inertia::render('cookbook', [
+            'savedRecipes' => fn () => RecipeData::collect($savedRecipes),
+        ]);
+    })->name('cookbook');
 });
 
 // Recipe routes
