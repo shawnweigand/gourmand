@@ -263,7 +263,7 @@ class RecipeSeeder extends Seeder
                         ],
                         [
                           'text' => 'Remove from burner. Stir in Parmesan until combined.',
-                          'video' => 'https://example.com/video/add-parmesan.mp4',
+                          'video' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/vid%3Amix-parmesan-to-pasta-sauce-pan.mp4',
                           'audio' => 'https://example.com/audio/add-parmesan.mp3'
                         ],
                         [
