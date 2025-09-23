@@ -13,27 +13,25 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 interface CookbookProps {
-    savedRecipes: App.Data.RecipeData[];
+    allRecipes: App.Data.RecipeData[];
+    userSavedRecipeSlugs: string[];
 }
 
-export default function Cookbook({ savedRecipes }: CookbookProps) {
+export default function Cookbook({ allRecipes, userSavedRecipeSlugs }: CookbookProps) {
     const [searchQuery, setSearchQuery] = useState('');
 
     // Filter recipes based on search query
     const filteredRecipes = useMemo(() => {
         if (!searchQuery.trim()) {
-            return savedRecipes;
+            return allRecipes;
         }
 
         const query = searchQuery.toLowerCase().trim();
-        return savedRecipes.filter(recipe => 
+        return allRecipes.filter(recipe =>
             recipe.title.toLowerCase().includes(query) ||
             recipe.subtitle.toLowerCase().includes(query)
         );
-    }, [savedRecipes, searchQuery]);
-
-    // Since these are all saved recipes, we can pass all slugs as saved
-    const userSavedRecipeSlugs = savedRecipes.map(recipe => recipe.slug);
+    }, [allRecipes, searchQuery]);
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -43,7 +41,7 @@ export default function Cookbook({ savedRecipes }: CookbookProps) {
                     <SearchBar
                         value={searchQuery}
                         onChange={setSearchQuery}
-                        placeholder="Search your saved recipes..."
+                        placeholder="Search your recipes..."
                         className="w-full max-w-lg"
                     />
                 </div>
@@ -58,9 +56,9 @@ export default function Cookbook({ savedRecipes }: CookbookProps) {
                                 {searchQuery ? 'No recipes found' : 'Your cookbook is empty'}
                             </h2>
                             <p className="text-neutral-600 dark:text-neutral-400">
-                                {searchQuery 
-                                    ? 'Try adjusting your search terms' 
-                                    : 'Start saving recipes from the menu to build your personal cookbook'
+                                {searchQuery
+                                    ? 'Try adjusting your search terms'
+                                    : 'Browse the menu to unlock recipes for your cookbook'
                                 }
                             </p>
                         </div>

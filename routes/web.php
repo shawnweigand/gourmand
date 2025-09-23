@@ -42,10 +42,12 @@ Route::middleware([
     Route::get('cookbook', function () {
         /** @var User $user */
         $user = Auth::user();
-        $savedRecipes = $user->recipes()->wherePivot('saved', true)->get();
+        $allRecipes = $user->recipes()->get();
+        $userSavedRecipeSlugs = $user->recipes()->wherePivot('saved', true)->pluck('slug')->toArray();
 
         return Inertia::render('cookbook', [
-            'savedRecipes' => fn () => RecipeData::collect($savedRecipes),
+            'allRecipes' => fn () => RecipeData::collect($allRecipes),
+            'userSavedRecipeSlugs' => $userSavedRecipeSlugs,
         ]);
     })->name('cookbook');
 });
