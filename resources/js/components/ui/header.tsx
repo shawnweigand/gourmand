@@ -6,7 +6,6 @@ import { Menu, X, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Link, usePage } from "@inertiajs/react"
 import { route } from "ziggy-js"
-import { dashboard, login } from "@/routes"
 import { type SharedData } from "@/types"
 import { smoothScrollToElement } from "@/lib/smooth-scroll"
 
@@ -66,14 +65,14 @@ export function Header() {
           <div className="hidden md:flex items-center gap-3">
             {auth.user ? (
               <Link
-                href={dashboard()}
+                href={route('menu')}
                 className="inline-flex items-center justify-center rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
               >
-                Dashboard
+                Browse Our Menu
               </Link>
             ) : (
               <Link
-                href={login()}
+                href={route('login')}
                 className="inline-flex items-center justify-center rounded-sm border border-transparent px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#19140035] dark:text-[#EDEDEC] dark:hover:border-[#3E3E3A]"
               >
                 Log in
@@ -121,11 +120,11 @@ export function Header() {
             <div className="mt-8 flex flex-col space-y-4">
               {auth.user ? (
                 <Link
-                  href={dashboard()}
+                  href="/menu"
                   className="inline-flex items-center justify-center rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
                   onClick={toggleMenu}
                 >
-                  Dashboard
+                  Menu
                 </Link>
               ) : (
                 <Link

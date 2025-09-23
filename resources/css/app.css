@@ -82,9 +82,9 @@
     --border: oklch(0.85 0.05 140);
     --input: oklch(0.85 0.05 140);
     --ring: oklch(0.7 0.12 140);
-    --chart-1: oklch(0.7 0.12 140);
-    --chart-2: oklch(0.75 0.1 140);
-    --chart-3: oklch(0.65 0.08 140);
+    --chart-1: oklch(0.632 0.157 275.75);
+    --chart-2: oklch(0.721 0.218 138.11);
+    --chart-3: oklch(0.711 0.182 35.36);
     --chart-4: oklch(0.8 0.1 140);
     --chart-5: oklch(0.85 0.08 140);
     --radius: 0.625rem;
@@ -118,9 +118,9 @@
     --border: oklch(0.35 0.05 280);
     --input: oklch(0.35 0.05 280);
     --ring: oklch(0.7 0.12 140);
-    --chart-1: oklch(0.7 0.12 140);
-    --chart-2: oklch(0.75 0.1 140);
-    --chart-3: oklch(0.65 0.08 140);
+    --chart-1: oklch(0.632 0.157 275.75);
+    --chart-2: oklch(0.721 0.218 138.11);
+    --chart-3: oklch(0.711 0.182 35.36);
     --chart-4: oklch(0.8 0.1 140);
     --chart-5: oklch(0.85 0.08 140);
     --sidebar: oklch(0.25 0.02 280);
@@ -177,5 +177,16 @@
     }
     to {
         height: 0;
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
     }
 }

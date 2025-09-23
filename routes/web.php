@@ -1,6 +1,9 @@
 <?php
 
+use App\Data\RecipeData;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\RecipeController;
+use App\Models\Recipe;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,10 +23,37 @@ Route::middleware([
     'auth',
     ValidateSessionWithWorkOS::class,
 ])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+    Route::get('menu', function () {
+        $recipes = Recipe::all();
+        /** @var User $user */
+        $user = Auth::user();
+        $userSavedRecipeSlugs = $user->recipes()->wherePivot('saved', true)->pluck('slug')->toArray();
+
+        return Inertia::render('menu', [
+            'recipes' => fn () => RecipeData::collect($recipes),
+            'userSavedRecipeSlugs' => $userSavedRecipeSlugs,
+        ]);
+    })->name('menu');
+
+    Route::get('credits', function () {
+        return Inertia::render('credits');
+    })->name('credits');
+
+    Route::get('cookbook', function () {
+        /** @var User $user */
+        $user = Auth::user();
+        $savedRecipes = $user->recipes()->wherePivot('saved', true)->get();
+
+        return Inertia::render('cookbook', [
+            'savedRecipes' => fn () => RecipeData::collect($savedRecipes),
+        ]);
+    })->name('cookbook');
 });
+
+// Recipe routes
+Route::resource('recipes', RecipeController::class);
+Route::get('/recipes/{recipe}/instructions/{instruction}', [RecipeController::class, 'instruction'])->name('recipes.instruction');
+Route::post('/recipes/{recipe}/toggle-save', [RecipeController::class, 'toggleSave'])->name('recipes.toggle-save')->middleware('auth');
 
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products

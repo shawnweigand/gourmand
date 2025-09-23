@@ -1,10 +1,10 @@
 services:
   app:
-    container_name: buildnlaunch_app
+    container_name: gourmand_app
     build:
       context: .
       dockerfile: Dockerfile
-    image: buildnlaunch
+    image: gourmand
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
@@ -19,7 +19,7 @@ services:
       PHP_OPCACHE_MAX_ACCELERATED_FILES: 32531
       PHP_OPCACHE_INTERNED_STRINGS_BUFFER: 64
       PHP_OPCACHE_MEMORY_CONSUMPTION: 512
-      PHP_FPM_POOL_NAME: "buildnlaunch_php"
+      PHP_FPM_POOL_NAME: "gourmand_php"
     #   SSL_MODE: "mixed"
     #   SSL_PRIVATE_KEY_FILE: "/etc/ssl/private/sreportal.test-key.pem"
     #   SSL_CERTIFICATE_FILE: "/etc/ssl/private/sreportal.test.pem"
@@ -28,18 +28,18 @@ services:
     #   - "./opt/certs/:/etc/ssl/private/"
 
     networks:
-      - buildnlaunch_app
+      - gourmand_app
     depends_on:
       - vite
       # - pgsql
       # - redis
 
   vite:
-    container_name: buildnlaunch_vite
+    container_name: gourmand_vite
     build:
       context: .
       dockerfile: Dockerfile
-    image: buildnlaunch
+    image: gourmand
     environment:
       NODE_ENV: local
     working_dir: /var/www/html/
@@ -49,38 +49,38 @@ services:
     ports:
       - "5173:5173"
     networks:
-      - buildnlaunch_app
+      - gourmand_app
 
   pgsql:
-    container_name: buildnlaunch_pgsql
+    container_name: gourmand_pgsql
     image: postgres:17
     restart: always
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: buildnlaunch
+      POSTGRES_DB: gourmand
     volumes:
-      - buildnlaunch_pgsql_data:/var/lib/pgsql/data
+      - gourmand_pgsql_data:/var/lib/pgsql/data
     ports:
       - "5432:5432"
     networks:
-      - buildnlaunch_app
+      - gourmand_app
 
   # redis:
-  #   container_name: buildnlaunch_redis
+  #   container_name: gourmand_redis
   #   image: redis:latest
   #   restart: always
   #   ports:
   #     - "6379:6379"
   #   networks:
-  #     - buildnlaunch_app
+  #     - gourmand_app
   #   volumes:
-  #       - buildnlaunch_redis_data:/data
+  #       - gourmand_redis_data:/data
 
 networks:
-  buildnlaunch_app:
+  gourmand_app:
     driver: bridge
 
 volumes:
-  buildnlaunch_pgsql_data:
-  # buildnlaunch_redis_data:
+  gourmand_pgsql_data:
+  # gourmand_redis_data:
