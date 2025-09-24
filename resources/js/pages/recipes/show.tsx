@@ -61,27 +61,17 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                         <div className="absolute top-4 left-4">
                             <AvatarGroupWithTooltips selectedDiets={recipe.diets} />
                         </div>
-                        {(userSavedRecipeSlugs.includes(recipe.slug) || recipe.trait === 'popular' || recipe.trait === 'new') && (
+                        {userSavedRecipeSlugs.includes(recipe.slug) && (
                             <div className="absolute top-4 right-4">
                                 <TooltipProvider delayDuration={300}>
                                     <Tooltip>
                                         <TooltipTrigger asChild>
-                                            {userSavedRecipeSlugs.includes(recipe.slug) ? (
-                                                <div className="bg-red-500 rounded-full p-2 shadow-lg">
-                                                    <Bookmark size={18} className="text-white fill-white" />
-                                                </div>
-                                            ) : recipe.trait === 'new' ? (
-                                                <div className="bg-blue-500 rounded-full p-2 shadow-lg">
-                                                    <BadgeCheck size={18} className="text-white fill-white" />
-                                                </div>
-                                            ) : (
-                                                <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
-                                                    <Star size={18} className="text-white fill-white" />
-                                                </div>
-                                            )}
+                                            <div className="bg-red-500 rounded-full p-2 shadow-lg">
+                                                <Bookmark size={18} className="text-white fill-white" />
+                                            </div>
                                         </TooltipTrigger>
                                         <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
-                                            {userSavedRecipeSlugs.includes(recipe.slug) ? 'Saved' : recipe.trait === 'new' ? 'New' : 'Popular'}
+                                            Saved
                                         </TooltipContent>
                                     </Tooltip>
                                 </TooltipProvider>
@@ -462,7 +452,7 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                                 {instruction.substeps.length > 0 && (
                                     <div className="space-y-2 ml-1">
                                         {instruction.substeps.map((subStep, index) => (
-                                            <div key={subStep.uuid} className="flex gap-3">
+                                            <div key={index} className="flex gap-3">
                                                 <div className="flex-shrink-0 w-6 h-6 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center">
                                                     <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                                                         {index + 1}

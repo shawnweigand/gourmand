@@ -37,6 +37,7 @@ class Recipe extends Model
         'ingredients',
         'diets',
         'allergens',
+        'spice',
         'intro_audio',
         'instructions',
         'ai_enabled',
@@ -57,6 +58,7 @@ class Recipe extends Model
             'ingredients' => 'array',
             'diets' => 'array',
             'allergens' => 'array',
+            'spice' => 'integer',
             'instructions' => 'array',
             'ai_enabled' => 'boolean',
         ];
