@@ -397,7 +397,8 @@ export const CircularTestimonials = ({
         .testimonial-content {
           display: flex;
           flex-direction: column;
-          justify-content: space-between;
+          position: relative;
+          min-height: 400px;
         }
         .name {
           font-weight: bold;
@@ -412,7 +413,10 @@ export const CircularTestimonials = ({
         .arrow-buttons {
           display: flex;
           gap: 1.5rem;
-          padding-top: 3rem;
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          padding-top: 0;
         }
         .arrow-button {
           width: 2.7rem;
@@ -466,7 +470,13 @@ export const CircularTestimonials = ({
           .testimonial-grid {
             grid-template-columns: 1fr 1fr;
           }
+          .testimonial-content {
+            min-height: 500px;
+          }
           .arrow-buttons {
+            position: absolute;
+            bottom: 0;
+            left: 0;
             padding-top: 0;
           }
           .info-grid {

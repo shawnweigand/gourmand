@@ -353,48 +353,27 @@ export function DesignAgency() {
               <InfiniteSlider duration={30} durationOnHover={60} gap={32}>
                 {[
                   {
-                    name: "TechCorp",
-                    logo: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=100&fit=crop&crop=center"
+                    logo: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop&crop=center"
                   },
                   {
-                    name: "InnovateLab",
-                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=200&h=100&fit=crop&crop=center"
+                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=300&fit=crop&crop=center"
                   },
                   {
-                    name: "DigitalFlow",
-                    logo: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=200&h=100&fit=crop&crop=center"
+                    logo: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400&h=300&fit=crop&crop=center"
                   },
                   {
-                    name: "CreativeStudio",
-                    logo: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&h=100&fit=crop&crop=center"
+                    logo: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=300&fit=crop&crop=center"
                   },
                   {
-                    name: "FutureTech",
-                    logo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "DesignHub",
-                    logo: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "WebCraft",
-                    logo: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "PixelPerfect",
-                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=200&h=100&fit=crop&crop=center"
+                    logo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=300&fit=crop&crop=center"
                   }
                 ].map((partner, index) => (
-                  <div
+                  <img
                     key={index}
-                    className="flex items-center justify-center w-64 h-32 bg-background border border-muted rounded-2xl p-6 hover:shadow-md transition-shadow"
-                  >
-                    <img
-                      src={partner.logo}
-                      alt={partner.name}
-                      className="max-h-20 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
-                    />
-                  </div>
+                    src={partner.logo}
+                    alt="Partner logo"
+                    className="w-64 h-48 object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-300 hover:shadow-md"
+                  />
                 ))}
               </InfiniteSlider>
 
@@ -402,97 +381,27 @@ export function DesignAgency() {
               <InfiniteSlider duration={35} durationOnHover={70} gap={32} reverse={true} className="mt-8">
                 {[
                   {
-                    name: "DataViz",
-                    logo: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&h=100&fit=crop&crop=center"
+                    logo: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop&crop=center"
                   },
                   {
-                    name: "CloudTech",
-                    logo: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=200&h=100&fit=crop&crop=center"
+                    logo: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=300&fit=crop&crop=center"
                   },
                   {
-                    name: "MobileFirst",
-                    logo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=200&h=100&fit=crop&crop=center"
+                    logo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=300&fit=crop&crop=center"
                   },
                   {
-                    name: "AICorp",
-                    logo: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=200&h=100&fit=crop&crop=center"
+                    logo: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=300&fit=crop&crop=center"
                   },
                   {
-                    name: "BlockChain",
-                    logo: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "CyberSec",
-                    logo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "GreenTech",
-                    logo: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "FinTech",
-                    logo: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&h=100&fit=crop&crop=center"
+                    logo: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=400&h=300&fit=crop&crop=center"
                   }
                 ].map((partner, index) => (
-                  <div
+                  <img
                     key={index}
-                    className="flex items-center justify-center w-64 h-32 bg-background border border-muted rounded-2xl p-6 hover:shadow-md transition-shadow"
-                  >
-                    <img
-                      src={partner.logo}
-                      alt={partner.name}
-                      className="max-h-20 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
-                    />
-                  </div>
-                ))}
-              </InfiniteSlider>
-
-              {/* Third Slider - Left to Right */}
-              <InfiniteSlider duration={40} durationOnHover={80} gap={32} className="mt-8">
-                {[
-                  {
-                    name: "StartupHub",
-                    logo: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "VentureLab",
-                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "GrowthCo",
-                    logo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "ScaleUp",
-                    logo: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "InnovateX",
-                    logo: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "NextGen",
-                    logo: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "FutureLab",
-                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "TechVenture",
-                    logo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&h=100&fit=crop&crop=center"
-                  }
-                ].map((partner, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-center w-64 h-32 bg-background border border-muted rounded-2xl p-6 hover:shadow-md transition-shadow"
-                  >
-                    <img
-                      src={partner.logo}
-                      alt={partner.name}
-                      className="max-h-20 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
-                    />
-                  </div>
+                    src={partner.logo}
+                    alt="Partner logo"
+                    className="w-64 h-48 object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-300 hover:shadow-md"
+                  />
                 ))}
               </InfiniteSlider>
             </motion.div>
