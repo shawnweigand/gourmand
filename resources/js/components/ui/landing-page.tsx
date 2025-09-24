@@ -13,7 +13,6 @@ import {
   Facebook,
   Github,
   ArrowUpRight,
-  Sparkles,
   Zap,
   Palette,
   Code,
@@ -131,7 +130,7 @@ const testimonials = [
   {
     name: "Smoky Roasted Veggie Tacos",
     designation: "with Zesty Lime Crema",
-    src: "/images/landing-page/veggie-tacos.jpg",
+    src: "/images/landing-page/cards/veggie-tacos.jpg",
     diet: "Vegan",
     allergy: "Gluten-free",
     cuisine: "Mexican",
@@ -142,7 +141,7 @@ const testimonials = [
   {
     name: "Sesame-Ginger Salmon Rice Bowl",
     designation: "with Pickled Cucumbers and Scallions",
-    src: "/images/landing-page/salmon-bowl.jpg",
+    src: "/images/landing-page/cards/salmon-bowl.jpg",
     diet: "Pescetarian",
     allergy: "Dairy-free",
     cuisine: "Japanese",
@@ -153,7 +152,7 @@ const testimonials = [
   {
     name: "Spicy Zucchini Noodles",
     designation: "with Garlic-Parmesan Cream Sauce",
-    src: "/images/landing-page/zucchini-noodles.jpg",
+    src: "/images/landing-page/cards/zucchini-noodles.jpg",
     diet: "Keto",
     allergy: "Nut-free",
     cuisine: "Italian",
@@ -164,7 +163,7 @@ const testimonials = [
   {
     name: "Creamy Lentil & Spinach Curry",
     designation: "with Fragrant Basmati Rice",
-    src: "/images/landing-page/lentil-curry.jpg",
+    src: "/images/landing-page/cards/lentil-curry.jpg",
     diet: "Vegetarian",
     allergy: "Soy-free",
     cuisine: "Indian",
@@ -221,22 +220,33 @@ export function DesignAgency() {
             titleComponent={
               <>
                 <h1 className="text-6xl font-semibold text-foreground dark:text-white">
-                  Do it {" "}
-                  <span className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
-                    like this, {""}
-                  </span>
-                  not that.
+                  No more {" "}
+                  <i className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
+                    what should I make... {""}
+                  </i>
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl mx-auto mt-6">
-                  Our award-winning team crafts beautiful, functional designs that drive growth and engagement.
+                  Get personalized recipes delivered to your inbox. No more wondering what to cook.
                 </p>
-                <div className="flex flex-col gap-3 sm:flex-row justify-center mt-8">
+                <div className="max-w-md mx-auto mt-8 space-y-4">
+                  <div className="flex flex-col gap-3 sm:flex-row">
+                    <Input
+                      type="text"
+                      placeholder="Your name"
+                      className="rounded-xl flex-1 bg-gray-100 dark:bg-gray-800"
+                    />
+                    <Input
+                      type="email"
+                      placeholder="Your email"
+                      className="rounded-xl flex-1 bg-gray-100 dark:bg-gray-800"
+                    />
+                  </div>
                   <Button
                     size="lg"
-                    className="rounded-3xl group mb-4"
+                    className="bg-purple-500 hover:bg-black rounded-xl w-full group"
                     onClick={() => handleSmoothScroll('contact')}
                   >
-                    Get Started
+                    Join the Waitlist
                     <motion.span
                       initial={{ x: 0 }}
                       whileHover={{ x: 5 }}
@@ -283,8 +293,7 @@ export function DesignAgency() {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
                 >
-                  We've got you covered with unique and delicious meals.
-                </motion.p>
+                  Only have 15 min? Dietary restrictions? Spice lover? We've got you covered with recipes that are tailored to you.                </motion.p>
               </div>
             </div>
             <motion.div
@@ -331,7 +340,7 @@ export function DesignAgency() {
                   transition={{ duration: 0.5, delay: 0.2 }}
                   className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
                 >
-                  Generate in minutes
+                  Whatever you're craving
                 </motion.h2>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
@@ -339,7 +348,7 @@ export function DesignAgency() {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
                 >
-                  Hundreds of meals to meet your personal needs.
+                  Limitless meals created for you in <i><u>minutes</u></i>.
                 </motion.p>
               </div>
             </div>
@@ -353,26 +362,26 @@ export function DesignAgency() {
               <InfiniteSlider duration={30} durationOnHover={60} gap={32}>
                 {[
                   {
-                    logo: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop&crop=center"
+                    logo: "/images/landing-page/scroll/buddha-bowl.jpg"
                   },
                   {
-                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=300&fit=crop&crop=center"
+                    logo: "/images/landing-page/scroll/chickpea-salad.jpg"
                   },
                   {
-                    logo: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400&h=300&fit=crop&crop=center"
+                    logo: "/images/landing-page/scroll/lamb-tagine.jpg"
                   },
                   {
-                    logo: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=300&fit=crop&crop=center"
+                    logo: "/images/landing-page/scroll/lemon-chicken.jpg"
                   },
                   {
-                    logo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=300&fit=crop&crop=center"
+                    logo: "/images/landing-page/scroll/lentil-dahl.jpg"
                   }
                 ].map((partner, index) => (
                   <img
                     key={index}
                     src={partner.logo}
                     alt="Partner logo"
-                    className="w-64 h-48 object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-300 hover:shadow-md"
+                    className="w-64 h-48 object-cover rounded-2xl transition-all duration-300 hover:shadow-md"
                   />
                 ))}
               </InfiniteSlider>
@@ -381,26 +390,26 @@ export function DesignAgency() {
               <InfiniteSlider duration={35} durationOnHover={70} gap={32} reverse={true} className="mt-8">
                 {[
                   {
-                    logo: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop&crop=center"
+                    logo: "/images/landing-page/scroll/mushroom-stew.jpg"
                   },
                   {
-                    logo: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=300&fit=crop&crop=center"
+                    logo: "/images/landing-page/scroll/poke-bowl.jpg"
                   },
                   {
-                    logo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=300&fit=crop&crop=center"
+                    logo: "/images/landing-page/scroll/shrimp-tostadas.jpg"
                   },
                   {
-                    logo: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=300&fit=crop&crop=center"
+                    logo: "/images/landing-page/scroll/thai-noodles.jpg"
                   },
                   {
-                    logo: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=400&h=300&fit=crop&crop=center"
+                    logo: "/images/landing-page/scroll/vegan-tacos.jpg"
                   }
                 ].map((partner, index) => (
                   <img
                     key={index}
                     src={partner.logo}
                     alt="Partner logo"
-                    className="w-64 h-48 object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-300 hover:shadow-md"
+                    className="w-64 h-48 object-cover rounded-2xl transition-all duration-300 hover:shadow-md"
                   />
                 ))}
               </InfiniteSlider>
@@ -448,70 +457,68 @@ export function DesignAgency() {
                 {
                   step: 1,
                   title: "Choose Your Preferences",
-                  description: "Select your dietary preferences, allergies, and favorite cuisines to personalize your experience",
-                  image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop&crop=center",
+                  description: "Unique and delicious meals based on how you like to eat.",
+                  image: "/images/landing-page/steps/allergies.png",
                   category: "Step 1"
                 },
                 {
                   step: 2,
-                  title: "Get Customized Recipes",
-                  description: "Receive personalized recipe recommendations tailored to your taste and dietary needs",
-                  image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop&crop=center",
+                  title: "Checkout Your Ingredients",
+                  description: "Shopping takes too long? Checkout the exact ingredients you need with our Instacart integration, all in one place.",
+                  image: "/images/landing-page/steps/ingredients.png",
                   category: "Step 2"
                 },
                 {
                   step: 3,
                   title: "Cook & Enjoy",
-                  description: "Follow our easy-to-follow instructions and create delicious meals in your own kitchen",
-                  image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop&crop=center",
+                  description: "Easy-to-follow instructions to create delicious meals in your own kitchen, step by step.",
+                  image: "/images/landing-page/steps/instructions.png",
                   category: "Step 3"
                 }
               ].map((step, index) => (
-                <motion.div
-                  key={index}
-                  variants={itemFadeIn}
-                  whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                  className="group relative overflow-hidden rounded-3xl border bg-background/80 shadow-sm transition-all hover:shadow-md w-full"
-                >
-                  <div className="relative">
-                    <div className="aspect-video overflow-hidden">
-                      <img
-                        src={step.image}
-                        alt={step.title}
-                        className="h-full w-full object-cover transition-transform group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="absolute top-4 left-4">
-                      <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary text-primary-foreground font-bold text-lg shadow-lg">
-                        {step.step}
+                <div key={index} className="flex flex-col items-center">
+                  <motion.div
+                    variants={itemFadeIn}
+                    className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground font-bold text-xl mb-6"
+                  >
+                    {step.step}
+                  </motion.div>
+                  <motion.div
+                    variants={itemFadeIn}
+                    whileHover={{ y: -10, transition: { duration: 0.3 } }}
+                    className="group relative overflow-hidden rounded-3xl border border-black/5 transition-all w-full"
+                    style={{ backgroundColor: 'rgba(0, 0, 0, 0.02)' }}
+                  >
+                    <div className="relative">
+                      <div className="aspect-video overflow-hidden">
+                        <img
+                          src={step.image}
+                          alt={step.title}
+                          className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                          style={{
+                            objectPosition: step.image.includes('allergies.png') ? 'center 60% ' : 'center'
+                          }}
+                        />
                       </div>
                     </div>
-                  </div>
-                  <div className="p-6">
-                    <div className="mb-2">
-                      <span className="inline-block rounded-3xl bg-primary/10 text-primary px-3 py-1 text-xs font-medium">
-                        {step.category}
-                      </span>
+                    <div className="p-6">
+                      <div className="mb-2">
+                        <span className="inline-block rounded-3xl bg-primary/10 text-primary px-3 py-1 text-xs font-medium">
+                          {step.category}
+                        </span>
+                      </div>
+                      <h3 className="text-xl font-bold mb-2">{step.title}</h3>
+                      <p className="text-muted-foreground text-sm mb-4">{step.description}</p>
                     </div>
-                    <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                    <p className="text-muted-foreground text-sm mb-4">{step.description}</p>
-                    <div className="flex items-center justify-between">
-                      <Link href="#" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                        Learn More
-                      </Link>
-                      <motion.div whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 400, damping: 10 }}>
-                        <ArrowUpRight className="h-4 w-4 text-primary" />
-                      </motion.div>
-                    </div>
-                  </div>
-                </motion.div>
+                  </motion.div>
+                </div>
               ))}
             </motion.div>
           </motion.div>
         </section>
 
         {/* Pricing Section */}
-        <section id="pricing" className="w-full py-12 md:py-24 lg:py-32">
+        {/* <section id="pricing" className="w-full py-12 md:py-24 lg:py-32">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -664,14 +671,108 @@ export function DesignAgency() {
               ))}
             </motion.div>
           </motion.div>
-        </section>
+        </section> */}
 
         {/* FAQs Section */}
-        <FAQs />
+        {/* <FAQs /> */}
+
+        {/* About Section */}
+
+        {/* Final CTA Section */}
+        <section id="final-cta" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6 rounded-3xl mx-auto">
+            <div className="mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 py-12 max-w-7xl">
+              {/* Large main section */}
+              <div className="group relative overflow-hidden rounded-3xl border border-black/5 md:col-span-2"
+                style={{ backgroundColor: 'rgba(0, 0, 0, 0.02)' }}
+              >
+                <div className="relative">
+                  <div className="aspect-video overflow-hidden">
+                    <img
+                      src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&h=720&fit=crop&crop=center"
+                      alt="Join Gourmand Community"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="mb-2">
+                    <span className="inline-block rounded-3xl bg-primary/10 text-primary px-3 py-1 text-xs font-medium">
+                      Join the Community
+                    </span>
+                  </div>
+                  <h3 className="text-2xl font-bold mb-2">Start Your Culinary Journey Today</h3>
+                  <p className="text-muted-foreground text-base mb-4">
+                    Get personalized recipes, cooking tips, and join a community of passionate home cooks. No more wondering what to make for dinner.
+                  </p>
+                  <Button size="lg" className="bg-purple-500 hover:bg-black rounded-xl">
+                    Get Started Free
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+
+              {/* Two smaller sections */}
+              <div className="flex flex-col gap-8">
+                <div className="group relative overflow-hidden rounded-3xl border border-black/5"
+                  style={{ backgroundColor: 'rgba(0, 0, 0, 0.02)' }}
+                >
+                  <div className="relative">
+                    <div className="aspect-video overflow-hidden">
+                      <img
+                        src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=600&h=400&fit=crop&crop=center"
+                        alt="Download App"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <div className="mb-2">
+                      <span className="inline-block rounded-3xl bg-primary/10 text-primary px-3 py-1 text-xs font-medium">
+                        Mobile App
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold mb-2">Download Our App</h3>
+                    <p className="text-muted-foreground text-sm mb-4">Get recipes on the go with our mobile app.</p>
+                    <Button variant="outline" size="sm" className="rounded-xl">
+                      Coming Soon
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="group relative overflow-hidden rounded-3xl border border-black/5"
+                  style={{ backgroundColor: 'rgba(0, 0, 0, 0.02)' }}
+                >
+                  <div className="relative">
+                    <div className="aspect-video overflow-hidden">
+                      <img
+                        src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=400&fit=crop&crop=center"
+                        alt="Follow Social Media"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <div className="mb-2">
+                      <span className="inline-block rounded-3xl bg-primary/10 text-primary px-3 py-1 text-xs font-medium">
+                        Social Media
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold mb-2">Follow Our Journey</h3>
+                    <p className="text-muted-foreground text-sm mb-4">See behind-the-scenes content and cooking tips.</p>
+                    <Button variant="outline" size="sm" className="rounded-xl">
+                      Follow Us
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
-      <footer className="w-full border-t">
+      <footer className="w-full">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -684,11 +785,15 @@ export function DesignAgency() {
               <motion.div
                 whileHover={{ rotate: 5, scale: 1.1 }}
                 transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                className="h-10 w-10 rounded-3xl bg-primary flex items-center justify-center"
+                className="flex items-center justify-center"
               >
-                <Sparkles className="h-5 w-5 text-primary-foreground" />
+                <img
+                  src="/gourmand.png"
+                  alt="Gourmand Logo"
+                  className="h-12 w-12 object-contain"
+                />
               </motion.div>
-              <span className="font-bold text-xl">Studio</span>
+              <span className="font-bold text-xl">Gourmand</span>
             </Link>
             <p className="text-sm text-muted-foreground">
               We create beautiful, functional designs that help businesses grow and connect with their audience.
@@ -710,7 +815,7 @@ export function DesignAgency() {
             </div>
           </div>
           <div className="space-y-3">
-            <h3 className="text-lg font-medium">Company</h3>
+            <h3 className="text-lg font-medium">Primary</h3>
             <nav className="flex flex-col space-y-2 text-sm">
               <button
                 onClick={() => handleSmoothScroll('about')}
@@ -770,19 +875,29 @@ export function DesignAgency() {
             </nav>
           </div>
           <div className="space-y-3">
-            <h3 className="text-lg font-medium">Subscribe to our newsletter</h3>
             <p className="text-sm text-muted-foreground">
-              Stay updated with our latest projects, design tips, and company news.
+              Want to follow along as I build Gourmand? I share my progress publicly 👇
             </p>
-            <form className="flex space-x-3">
-              <Input type="email" placeholder="Enter your email" className="max-w-lg flex-1 rounded-3xl" />
-              <Button type="submit" className="rounded-3xl">
-                Subscribe
-              </Button>
-            </form>
+            <nav className="flex flex-col space-y-2 text-sm">
+              <Link href="#" className="text-muted-foreground hover:text-foreground">
+                TikTok
+              </Link>
+              <Link href="#" className="text-muted-foreground hover:text-foreground">
+                Instagram
+              </Link>
+              <Link href="#" className="text-muted-foreground hover:text-foreground">
+                Community Forum
+              </Link>
+              <Link href="#" className="text-muted-foreground hover:text-foreground">
+                Success Stories
+              </Link>
+              <Link href="#" className="text-muted-foreground hover:text-foreground">
+                Feature Updates
+              </Link>
+            </nav>
           </div>
         </motion.div>
-        <div className="border-t">
+        <div>
           <div className="container flex flex-col items-center justify-between gap-3 py-6 md:h-16 md:flex-row md:py-0 mx-auto">
             <p className="text-xs text-muted-foreground">
               &copy; {new Date().getFullYear()} Design Studio. All rights reserved.

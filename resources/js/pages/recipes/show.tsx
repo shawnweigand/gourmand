@@ -233,16 +233,31 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                 <div className="grid gap-6 lg:grid-cols-3">
                     {/* Ingredients */}
                     <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6">
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="p-2 bg-green-100 dark:bg-green-900 rounded-lg">
-                                <List size={20} className="text-green-600 dark:text-green-400" />
+                        <div className="flex items-center justify-between mb-4">
+                            <div className="flex items-center gap-3">
+                                <div className="p-2 bg-green-100 dark:bg-green-900 rounded-lg">
+                                    <List size={20} className="text-green-600 dark:text-green-400" />
+                                </div>
+                                <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+                                    Ingredients
+                                </h2>
+                                <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
+                                    {recipe.ingredients.length} items
+                                </span>
                             </div>
-                            <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
-                                Ingredients
-                            </h2>
-                            <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
-                                {recipe.ingredients.length} items
-                            </span>
+                            <button
+                                className="w-48 h-12 rounded-lg overflow-hidden transition-all duration-200 hover:shadow-md border-0 hover:border hover:border-zinc-300 dark:hover:border-zinc-600 hover:scale-100 transform-none"
+                                onClick={() => {
+                                    // TODO: Implement Instacart checkout functionality
+                                    console.log('Instacart checkout clicked');
+                                }}
+                            >
+                                <img
+                                    src="/instacart-dark.webp"
+                                    alt="Checkout to Instacart"
+                                    className="w-full h-full object-cover"
+                                />
+                            </button>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {recipe.ingredients.map((ingredient, index) => (
