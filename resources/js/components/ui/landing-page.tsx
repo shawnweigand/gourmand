@@ -129,28 +129,48 @@ const demoPlans = [
 
 const testimonials = [
   {
-    quote: "Working with this design studio was an absolute game-changer for our business. Their attention to detail and creative vision helped us stand out in a crowded market.",
-    name: "Sarah Johnson",
-    designation: "CEO, TechStart Inc.",
-    src: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face"
+    name: "Smoky Roasted Veggie Tacos",
+    designation: "with Zesty Lime Crema",
+    src: "/images/landing-page/veggie-tacos.jpg",
+    diet: "Vegan",
+    allergy: "Gluten-free",
+    cuisine: "Mexican",
+    spice: 2,
+    time: 20,
+    calories: 450,
   },
   {
-    quote: "The team's ability to translate our complex ideas into beautiful, user-friendly designs exceeded all our expectations. We couldn't be happier with the results.",
-    name: "Michael Chen",
-    designation: "Product Manager, InnovateCo",
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+    name: "Sesame-Ginger Salmon Rice Bowl",
+    designation: "with Pickled Cucumbers and Scallions",
+    src: "/images/landing-page/salmon-bowl.jpg",
+    diet: "Pescetarian",
+    allergy: "Dairy-free",
+    cuisine: "Japanese",
+    spice: 3,
+    time: 25,
+    calories: 520,
   },
   {
-    quote: "From concept to launch, the entire process was seamless. Their expertise in both design and development made our project a huge success.",
-    name: "Emily Rodriguez",
-    designation: "Founder, Creative Solutions",
-    src: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face"
+    name: "Spicy Zucchini Noodles",
+    designation: "with Garlic-Parmesan Cream Sauce",
+    src: "/images/landing-page/zucchini-noodles.jpg",
+    diet: "Keto",
+    allergy: "Nut-free",
+    cuisine: "Italian",
+    spice: 4,
+    time: 15,
+    calories: 380,
   },
   {
-    quote: "The level of professionalism and creativity this team brings to every project is unmatched. They truly understand how to create designs that convert.",
-    name: "David Thompson",
-    designation: "Marketing Director, GrowthCorp",
-    src: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face"
+    name: "Creamy Lentil & Spinach Curry",
+    designation: "with Fragrant Basmati Rice",
+    src: "/images/landing-page/lentil-curry.jpg",
+    diet: "Vegetarian",
+    allergy: "Soy-free",
+    cuisine: "Indian",
+    spice: 1,
+    time: 30,
+    calories: 600,
   }
 ];
 
@@ -263,7 +283,7 @@ export function DesignAgency() {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
                 >
-                  We've got you covered.
+                  We've got you covered with unique and delicious meals.
                 </motion.p>
               </div>
             </div>
