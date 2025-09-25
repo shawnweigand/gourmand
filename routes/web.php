@@ -2,6 +2,7 @@
 
 use App\Data\RecipeData;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\EmailSubmissionController;
 use App\Http\Controllers\RecipeController;
 use App\Models\Recipe;
 use App\Models\User;
@@ -17,6 +18,9 @@ use Laravel\WorkOS\Http\Middleware\ValidateSessionWithWorkOS;
 Route::get('/', function () {
     return Inertia::render('landing');
 })->name('home');
+
+// Email submission route
+Route::post('/email/submit', EmailSubmissionController::class)->name('email.submit');
 
 // WorkOS
 Route::middleware([

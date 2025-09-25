@@ -1,6 +1,6 @@
 "use client"
 
-import { Link } from "@inertiajs/react"
+import { Link, useForm } from "@inertiajs/react"
 import { motion } from "framer-motion"
 import {
   ArrowRight,
@@ -176,8 +176,16 @@ const testimonials = [
 
 export function DesignAgency() {
   const [isMonthly, setIsMonthly] = useState(true);
+  const [showSuccess, setShowSuccess] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const switchRef = useRef<HTMLButtonElement>(null);
+
+  const { data, setData, post, processing, errors, reset } = useForm({
+    name: '',
+    email: '',
+    mail_group: 'waitlist',
+    redirect_url: window.location.href,
+  });
 
   const handleToggle = (checked: boolean) => {
     setIsMonthly(!checked);
@@ -212,6 +220,44 @@ export function DesignAgency() {
     smoothScrollToElement(elementId, { duration: 0 });
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    post(route('email.submit'), {
+      onSuccess: () => {
+        reset();
+        setShowSuccess(true);
+
+        // Trigger confetti animation
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: [
+            "hsl(var(--primary))",
+            "hsl(var(--accent))",
+            "hsl(var(--secondary))",
+            "hsl(var(--muted))",
+            "#8B5CF6", // purple
+            "#EC4899", // pink
+          ],
+          ticks: 300,
+          gravity: 0.8,
+          decay: 0.94,
+          startVelocity: 30,
+          shapes: ["circle", "square"],
+        });
+
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          setShowSuccess(false);
+        }, 5000);
+      },
+      onError: (errors) => {
+        console.error('Form submission errors:', errors);
+      }
+    });
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background w-full overflow-x-hidden">
       <main className="flex-1">
@@ -229,34 +275,72 @@ export function DesignAgency() {
                 <p className="max-w-[600px] text-muted-foreground md:text-xl mx-auto mt-6">
                   Get personalized recipes generated in <i><u>minutes</u></i>.
                 </p>
-                <div className="max-w-md mx-auto mt-8 space-y-4">
-                  <div className="flex flex-col gap-3 sm:flex-row">
-                    <Input
-                      type="text"
-                      placeholder="First name"
-                      className="rounded-xl flex-1 bg-gray-100 dark:bg-gray-800"
-                    />
-                    <Input
-                      type="email"
-                      placeholder="Email"
-                      className="rounded-xl flex-1 bg-gray-100 dark:bg-gray-800"
-                    />
-                  </div>
-                  <Button
-                    size="lg"
-                    className="bg-purple-500 hover:bg-black rounded-xl w-full group"
-                    onClick={() => handleSmoothScroll('contact')}
+                {showSuccess ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{ duration: 0.5, type: "spring", stiffness: 300 }}
+                    className="max-w-md mx-auto mt-8 text-center space-y-4"
                   >
-                    Join the Waitlist
-                    <motion.span
-                      initial={{ x: 0 }}
-                      whileHover={{ x: 5 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                    <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-2xl p-6">
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.2, type: "spring", stiffness: 400 }}
+                        className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"
+                      >
+                        <Check className="h-8 w-8 text-white" />
+                      </motion.div>
+                      <h3 className="text-xl font-bold text-green-800 dark:text-green-200 mb-2">
+                        Welcome to the waitlist! 🎉
+                      </h3>
+                      <p className="text-green-700 dark:text-green-300">
+                        You'll be the first to know when Gourmand launches. Get ready for personalized recipes!
+                      </p>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="max-w-md mx-auto mt-8 space-y-4">
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <div className="flex-1">
+                        <Input
+                          type="text"
+                          placeholder="First name"
+                          value={data.name}
+                          onChange={(e) => setData('name', e.target.value)}
+                          className="rounded-xl bg-gray-100 dark:bg-gray-800"
+                        />
+                        {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+                      </div>
+                      <div className="flex-1">
+                        <Input
+                          type="email"
+                          placeholder="Email"
+                          value={data.email}
+                          onChange={(e) => setData('email', e.target.value)}
+                          className="rounded-xl bg-gray-100 dark:bg-gray-800"
+                        />
+                        {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+                      </div>
+                    </div>
+                    {(errors as any).error && <p className="text-red-500 text-sm text-center">{(errors as any).error}</p>}
+                    <Button
+                      type="submit"
+                      size="lg"
+                      className="bg-purple-500 hover:bg-black rounded-xl w-full group"
+                      disabled={processing}
                     >
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </motion.span>
-                  </Button>
-                </div>
+                      {processing ? 'Joining...' : 'Join the Waitlist'}
+                      <motion.span
+                        initial={{ x: 0 }}
+                        whileHover={{ x: 5 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                      >
+                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </motion.span>
+                    </Button>
+                  </form>
+                )}
               </>
             }
           >
