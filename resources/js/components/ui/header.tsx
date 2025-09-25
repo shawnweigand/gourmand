@@ -66,7 +66,7 @@ export function Header() {
               Pricing
             </button>
           </nav> */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* <div className="hidden md:flex items-center gap-3">
             {auth.user ? (
               <Link
                 href={route('menu')}
@@ -82,7 +82,7 @@ export function Header() {
                 Log in
               </Link>
             )}
-          </div>
+          </div> */}
           <button className="flex md:hidden" onClick={toggleMenu}>
             <Menu className="h-6 w-6" />
             <span className="sr-only">Toggle menu</span>
@@ -117,7 +117,7 @@ export function Header() {
             </button>
           </div>
           <div className="container mx-auto px-4 py-8">
-            <nav className="flex flex-col items-center space-y-6">
+            {/* <nav className="flex flex-col items-center space-y-6">
               <button
                 onClick={() => handleSmoothScroll('pricing')}
                 className="text-lg font-medium transition-colors hover:text-primary"
@@ -143,7 +143,7 @@ export function Header() {
                   Log in
                 </Link>
               )}
-            </div>
+            </div> */}
           </div>
         </motion.div>
       )}
