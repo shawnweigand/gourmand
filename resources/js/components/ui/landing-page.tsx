@@ -20,6 +20,7 @@ import {
   MessageSquare,
   Check,
   Star,
+  Music2,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -226,18 +227,18 @@ export function DesignAgency() {
                   </i>
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl mx-auto mt-6">
-                  Get personalized recipes delivered to your inbox. No more wondering what to cook.
+                  Get personalized recipes generated in <i><u>minutes</u></i>.
                 </p>
                 <div className="max-w-md mx-auto mt-8 space-y-4">
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <Input
                       type="text"
-                      placeholder="Your name"
+                      placeholder="First name"
                       className="rounded-xl flex-1 bg-gray-100 dark:bg-gray-800"
                     />
                     <Input
                       type="email"
-                      placeholder="Your email"
+                      placeholder="Email"
                       className="rounded-xl flex-1 bg-gray-100 dark:bg-gray-800"
                     />
                   </div>
@@ -293,7 +294,8 @@ export function DesignAgency() {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
                 >
-                  Only have 15 min? Dietary restrictions? Spice lover? We've got you covered with recipes that are tailored to you.                </motion.p>
+                  Only have 15 min? Dietary restrictions? Spice lover? We've got you covered with recipes that are tailored to your tast.
+                </motion.p>
               </div>
             </div>
             <motion.div
@@ -442,7 +444,7 @@ export function DesignAgency() {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
                 >
-                  Only 3 steps to get ready-made, customized recipes sets.
+                  Only 3 steps to get ready-made, customized recipe sets.
                 </motion.p>
               </div>
             </div>
@@ -463,7 +465,7 @@ export function DesignAgency() {
                 },
                 {
                   step: 2,
-                  title: "Checkout Your Ingredients",
+                  title: "Shop Your Ingredients",
                   description: "Shopping takes too long? Checkout the exact ingredients you need with our Instacart integration, all in one place.",
                   image: "/images/landing-page/steps/ingredients.png",
                   category: "Step 2"
@@ -796,23 +798,24 @@ export function DesignAgency() {
             </p>
             <div className="flex space-x-3">
               {[
-                { icon: <Instagram className="h-5 w-5" />, label: "Instagram" },
-                { icon: <Twitter className="h-5 w-5" />, label: "Twitter" },
-                { icon: <Linkedin className="h-5 w-5" />, label: "LinkedIn" },
-                { icon: <Github className="h-5 w-5" />, label: "GitHub" },
+                { icon: <Music2 className="h-5 w-5" />, label: "TikTok", href: "https://www.tiktok.com/@gourmand.foods" },
+                { icon: <Instagram className="h-5 w-5" />, label: "Instagram", href: "https://www.instagram.com/gourmand.foods_/" },
+                // { icon: <Twitter className="h-5 w-5" />, label: "Twitter" },
+                // { icon: <Linkedin className="h-5 w-5" />, label: "LinkedIn" },
+                // { icon: <Github className="h-5 w-5" />, label: "GitHub" },
               ].map((social, index) => (
                 <motion.div key={index} whileHover={{ y: -5, scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground">
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
                     {social.icon}
                     <span className="sr-only">{social.label}</span>
-                  </Link>
+                  </a>
                 </motion.div>
               ))}
             </div>
           </div>
           <div className="space-y-3">
             <h3 className="text-lg font-medium">Primary</h3>
-            <nav className="flex flex-col space-y-2 text-sm">
+            {/* <nav className="flex flex-col space-y-2 text-sm">
               <button
                 onClick={() => handleSmoothScroll('about')}
                 className="text-muted-foreground hover:text-foreground text-left"
@@ -837,11 +840,11 @@ export function DesignAgency() {
               >
                 Contact
               </button>
-            </nav>
+            </nav> */}
           </div>
           <div className="space-y-3">
             <h3 className="text-lg font-medium">Legal</h3>
-            <nav className="flex flex-col space-y-2 text-sm">
+            {/* <nav className="flex flex-col space-y-2 text-sm">
               <Link href="#" className="text-muted-foreground hover:text-foreground">
                 Privacy Policy
               </Link>
@@ -851,11 +854,11 @@ export function DesignAgency() {
               <Link href="#" className="text-muted-foreground hover:text-foreground">
                 Cookie Policy
               </Link>
-            </nav>
+            </nav> */}
           </div>
           <div className="space-y-3">
             <h3 className="text-lg font-medium">Other Sites</h3>
-            <nav className="flex flex-col space-y-2 text-sm">
+            {/* <nav className="flex flex-col space-y-2 text-sm">
               <Link href="#" className="text-muted-foreground hover:text-foreground">
                 Personal Blog
               </Link>
@@ -868,37 +871,28 @@ export function DesignAgency() {
               <Link href="#" className="text-muted-foreground hover:text-foreground">
                 Photography
               </Link>
-            </nav>
+            </nav> */}
           </div>
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
               Want to follow along as I build Gourmand? I share my progress publicly 👇
             </p>
             <nav className="flex flex-col space-y-2 text-sm">
-              <Link href="#" className="text-muted-foreground hover:text-foreground">
-                TikTok
-              </Link>
-              <Link href="#" className="text-muted-foreground hover:text-foreground">
-                Instagram
-              </Link>
-              <Link href="#" className="text-muted-foreground hover:text-foreground">
-                Community Forum
-              </Link>
-              <Link href="#" className="text-muted-foreground hover:text-foreground">
-                Success Stories
-              </Link>
-              <Link href="#" className="text-muted-foreground hover:text-foreground">
-                Feature Updates
-              </Link>
+              <a href="https://www.tiktok.com/@theshawnshop" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
+                <span className="flex items-center gap-2"><Music2 className="h-5 w-5" /> @theshawnshop</span>
+              </a>
+              <a href="https://www.instagram.com/attheshawnshop/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
+                <span className="flex items-center gap-2"><Instagram className="h-5 w-5" /> @attheshawnshop</span>
+              </a>
             </nav>
           </div>
         </motion.div>
         <div>
           <div className="container flex flex-col items-center justify-between gap-3 py-6 md:h-16 md:flex-row md:py-0 mx-auto">
             <p className="text-xs text-muted-foreground">
-              &copy; {new Date().getFullYear()} Design Studio. All rights reserved.
+              &copy; {new Date().getFullYear()} Gourmand. All rights reserved.
             </p>
-            <p className="text-xs text-muted-foreground">Crafted with passion in New York City</p>
+            {/* <p className="text-xs text-muted-foreground">Crafted with passion in New York City</p> */}
           </div>
         </div>
       </footer>
