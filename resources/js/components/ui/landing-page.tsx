@@ -677,12 +677,9 @@ export function DesignAgency() {
         {/* <FAQs /> */}
 
         {/* About Section */}
-
-        {/* Final CTA Section */}
-        <section id="final-cta" className="w-full py-12 md:py-24 lg:py-32">
+        {/* <section id="final-cta" className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6 rounded-3xl mx-auto">
             <div className="mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 py-12 max-w-7xl">
-              {/* Large main section */}
               <div className="group relative overflow-hidden rounded-3xl border border-black/5 md:col-span-2"
                 style={{ backgroundColor: 'rgba(0, 0, 0, 0.02)' }}
               >
@@ -712,7 +709,6 @@ export function DesignAgency() {
                 </div>
               </div>
 
-              {/* Two smaller sections */}
               <div className="flex flex-col gap-8">
                 <div className="group relative overflow-hidden rounded-3xl border border-black/5"
                   style={{ backgroundColor: 'rgba(0, 0, 0, 0.02)' }}
@@ -768,7 +764,7 @@ export function DesignAgency() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
       </main>
 
       {/* Footer */}
