@@ -137,7 +137,7 @@ const testimonials = [
     cuisine: "Mexican",
     spice: 2,
     time: 20,
-    calories: 450,
+    calories: 300,
   },
   {
     name: "Sesame-Ginger Salmon Rice Bowl",
@@ -147,7 +147,7 @@ const testimonials = [
     allergy: "Dairy-free",
     cuisine: "Japanese",
     spice: 3,
-    time: 25,
+    time: 45,
     calories: 520,
   },
   {
