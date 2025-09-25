@@ -61,7 +61,7 @@ class RecipeSeeder extends Seeder
                 ],
                 'servings' => 2,
                 'description' => 'A hearty, protein-rich pasta dish featuring savory Italian pork sausage and a bold sun-dried tomato pesto sauce. Tossed with rigatoni and a touch of crème fraîche for creaminess, the pasta is finished with Parmesan and fresh parsley. A dollop of herbed ricotta adds a cool, creamy contrast, while a sprinkle of red pepper flakes brings mild heat.',
-                'image' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/idiot-proof-sausage-and-sun-dried-tomato-pasta%3Acover.jpg',
+                'image' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/sausage-and-sun-dried-tomato-pasta%3Acover.jpg',
                 'equipment' => [
                     [
                         'name' => 'Medium Pot',

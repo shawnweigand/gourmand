@@ -260,7 +260,7 @@ export function DesignAgency() {
             }
           >
             <img
-              src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=1400&h=720&fit=crop&crop=center"
+              src="/images/landing-page/recipe.png"
               alt="Hero Image"
               className="absolute inset-0 w-full h-full object-cover rounded-2xl"
               draggable={false}
