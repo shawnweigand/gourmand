@@ -27,6 +27,7 @@ return new class extends Migration
             $table->json('ingredients'); // Array of objects with name, image, quantity, unit
             $table->json('diets'); // Array of strings
             $table->json('allergens'); // Array of strings
+            $table->integer('spice')->default(0); // Spice level from 0-5
             $table->string('intro_audio')->nullable();
             $table->json('instructions'); // Array of objects with title, image, substeps (substeps have uuid, text, video, audio)
             $table->boolean('ai_enabled')->default(false);

@@ -61,27 +61,17 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                         <div className="absolute top-4 left-4">
                             <AvatarGroupWithTooltips selectedDiets={recipe.diets} />
                         </div>
-                        {(userSavedRecipeSlugs.includes(recipe.slug) || recipe.trait === 'popular' || recipe.trait === 'new') && (
+                        {userSavedRecipeSlugs.includes(recipe.slug) && (
                             <div className="absolute top-4 right-4">
                                 <TooltipProvider delayDuration={300}>
                                     <Tooltip>
                                         <TooltipTrigger asChild>
-                                            {userSavedRecipeSlugs.includes(recipe.slug) ? (
-                                                <div className="bg-red-500 rounded-full p-2 shadow-lg">
-                                                    <Bookmark size={18} className="text-white fill-white" />
-                                                </div>
-                                            ) : recipe.trait === 'new' ? (
-                                                <div className="bg-blue-500 rounded-full p-2 shadow-lg">
-                                                    <BadgeCheck size={18} className="text-white fill-white" />
-                                                </div>
-                                            ) : (
-                                                <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
-                                                    <Star size={18} className="text-white fill-white" />
-                                                </div>
-                                            )}
+                                            <div className="bg-red-500 rounded-full p-2 shadow-lg">
+                                                <Bookmark size={18} className="text-white fill-white" />
+                                            </div>
                                         </TooltipTrigger>
                                         <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
-                                            {userSavedRecipeSlugs.includes(recipe.slug) ? 'Saved' : recipe.trait === 'new' ? 'New' : 'Popular'}
+                                            Saved
                                         </TooltipContent>
                                     </Tooltip>
                                 </TooltipProvider>
@@ -92,14 +82,14 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                     {/* Recipe Info */}
                     <div className="flex flex-col gap-6">
                         <div>
-                            {recipe.source_type && recipe.source_url && (
+                            {/* {recipe.source_type && recipe.source_url && (
                                 <div className="flex items-center gap-3 mb-3">
                                     <SourceBadge
                                         displayText={recipe.source_type}
                                         url={recipe.source_url}
                                     />
                                 </div>
-                            )}
+                            )} */}
                             <h1 className="text-3xl font-bold text-zinc-950 dark:text-zinc-50 mb-2">
                                 {recipe.title}
                             </h1>
@@ -110,28 +100,136 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                                 {recipe.description}
                             </p>
 
-                            {/* Allergens */}
-                            {recipe.allergens.length > 0 && (
-                                <div className="mt-4">
-                                    <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
-                                        Allergens
-                                    </h3>
-                                    <div className="flex flex-wrap gap-2">
-                                        {recipe.allergens.map((allergen, index) => (
-                                            <span
-                                                key={index}
-                                                className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400 border border-red-200 dark:border-red-800"
-                                            >
-                                                {allergen}
-                                            </span>
-                                        ))}
+
+                            {/* Recipe Categories */}
+                            <div className="mt-4">
+                                <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 p-4 bg-zinc-50 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700 justify-items-center">
+                                    {/* Manually add "None" diet for this recipe */}
+                                    <div className="text-center p-1 flex flex-col items-center gap-0.5">
+                                        <div className="text-2xl">🍽️</div>
+                                        <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Diet</div>
+                                        <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">None</div>
                                     </div>
+
+                                    {/* Diets */}
+                                    {recipe.diets && recipe.diets.length > 0 && recipe.diets.map((diet, index) => {
+                                        const dietMap: { [key: string]: { emoji: string; name: string } } = {
+                                            'vegetarian': { emoji: '🌱', name: 'Vegetarian' },
+                                            'vegan': { emoji: '🌍', name: 'Vegan' },
+                                            'pescatarian': { emoji: '🐟', name: 'Pescatarian' },
+                                            'keto': { emoji: '🥓', name: 'Keto' },
+                                            'gluten-free': { emoji: '🌾', name: 'Gluten-free' },
+                                            'dairy-free': { emoji: '🥛', name: 'Dairy-free' },
+                                            'none': { emoji: '🍽️', name: 'None' }
+                                        };
+
+                                        const dietLower = diet.toLowerCase();
+                                        const dietData = dietMap[dietLower] || { emoji: '🍽️', name: diet };
+
+                                        return (
+                                            <div key={`diet-${index}`} className="text-center p-1 flex flex-col items-center gap-0.5">
+                                                <div className="text-2xl">{dietData.emoji}</div>
+                                                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Diet</div>
+                                                <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{dietData.name}</div>
+                                            </div>
+                                        );
+                                    })}
+
+                                    {/* Cuisine */}
+                                    {(() => {
+                                        // Infer cuisine from recipe title and description
+                                        const text = `${recipe.title} ${recipe.subtitle} ${recipe.description}`.toLowerCase();
+
+                                        const cuisineMap: { [key: string]: { emoji: string; name: string } } = {
+                                            'italian': { emoji: '🇮🇹', name: 'Italian' },
+                                            'chinese': { emoji: '🇨🇳', name: 'Chinese' },
+                                            'mexican': { emoji: '🇲🇽', name: 'Mexican' },
+                                            'indian': { emoji: '🇮🇳', name: 'Indian' },
+                                            'japanese': { emoji: '🇯🇵', name: 'Japanese' },
+                                            'french': { emoji: '🇫🇷', name: 'French' },
+                                            'thai': { emoji: '🇹🇭', name: 'Thai' },
+                                            'greek': { emoji: '🇬🇷', name: 'Greek' },
+                                            'american': { emoji: '🇺🇸', name: 'American' },
+                                            'spanish': { emoji: '🇪🇸', name: 'Spanish' },
+                                            'korean': { emoji: '🇰🇷', name: 'Korean' }
+                                        };
+
+                                        // Check for cuisine keywords
+                                        const foundCuisine = Object.keys(cuisineMap).find(cuisine =>
+                                            text.includes(cuisine) ||
+                                            text.includes(cuisine + ' style') ||
+                                            text.includes(cuisine + ' inspired')
+                                        );
+
+                                        if (foundCuisine) {
+                                            const cuisineData = cuisineMap[foundCuisine];
+                                            return (
+                                                <div key="cuisine" className="text-center p-1 flex flex-col items-center gap-0.5">
+                                                    <div className="text-2xl">{cuisineData.emoji}</div>
+                                                    <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Cuisine</div>
+                                                    <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{cuisineData.name}</div>
+                                                </div>
+                                            );
+                                        }
+                                        return null;
+                                    })()}
+
+                                    {/* Allergens */}
+                                    {recipe.allergens && recipe.allergens.length > 0 && recipe.allergens.map((allergen, index) => {
+                                        const allergenMap: { [key: string]: { emoji: string; name: string } } = {
+                                            'peanuts': { emoji: '🥜', name: 'Peanuts & Tree nuts' },
+                                            'tree nuts': { emoji: '🥜', name: 'Peanuts & Tree nuts' },
+                                            'tree-nuts': { emoji: '🥜', name: 'Peanuts & Tree nuts' },
+                                            'nuts': { emoji: '🥜', name: 'Peanuts & Tree nuts' },
+                                            'milk': { emoji: '🥛', name: 'Dairy' },
+                                            'dairy': { emoji: '🥛', name: 'Dairy' },
+                                            'eggs': { emoji: '🥚', name: 'Eggs' },
+                                            'egg': { emoji: '🥚', name: 'Eggs' },
+                                            'fish': { emoji: '🐟', name: 'Fish' },
+                                            'shellfish': { emoji: '🍤', name: 'Shellfish' },
+                                            'wheat': { emoji: '🌾', name: 'Wheat' },
+                                            'gluten': { emoji: '🌾', name: 'Wheat' },
+                                            'soy': { emoji: '🌱', name: 'Soy' },
+                                            'sesame': { emoji: '🌰', name: 'Sesame' }
+                                        };
+
+                                        const allergenLower = allergen.toLowerCase();
+                                        const allergenData = allergenMap[allergenLower] || { emoji: '⚠️', name: allergen };
+
+                                        return (
+                                            <div key={`allergen-${index}`} className="text-center p-1 flex flex-col items-center gap-0.5">
+                                                <div className="text-2xl">{allergenData.emoji}</div>
+                                                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Allergy</div>
+                                                <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{allergenData.name}</div>
+                                            </div>
+                                        );
+                                    })}
+
+                                    {/* Spice Level */}
+                                    {recipe.spice !== undefined && (
+                                        <div className="text-center p-1 flex flex-col items-center gap-0.5">
+                                            <div className="text-2xl">
+                                                {recipe.spice === 0 ? '😌' :
+                                                 recipe.spice === 1 ? '😊' :
+                                                 recipe.spice === 2 ? '🌶️' :
+                                                 recipe.spice === 3 ? '🥵' : '🔥'}
+                                            </div>
+                                            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Spice</div>
+                                            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                                                {recipe.spice === 0 ? 'None' :
+                                                 recipe.spice === 1 ? 'Mild' :
+                                                 recipe.spice === 2 ? 'Medium' :
+                                                 recipe.spice === 3 ? 'Spicy' : 'Hot'}
+                                            </div>
+                                        </div>
+                                    )}
+
                                 </div>
-                            )}
+                            </div>
                         </div>
 
                         {/* Recipe Stats */}
-                        <div className="grid grid-cols-3 gap-4 p-4 bg-zinc-50 dark:bg-zinc-800 rounded-xl">
+                        <div className="grid grid-cols-3 gap-4 p-4 bg-zinc-50 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700">
                             <div className="text-center">
                                 <div className="flex items-center justify-center gap-2 mb-1">
                                     <Clock size={18} className="text-zinc-500" />
@@ -176,12 +274,12 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                             />
                             {recipe.ai_enabled && (
                                 <WarpDialog>
-                                    <WarpDialogTrigger asChild>
+                                    {/* <WarpDialogTrigger asChild>
                                         <Button8
                                             text="Cook with Sous Chef"
                                             className="my-0 scale-125"
                                         />
-                                    </WarpDialogTrigger>
+                                    </WarpDialogTrigger> */}
                                 <WarpDialogContent>
                                     <div className="bg-white dark:bg-zinc-900 rounded-2xl p-10 shadow-2xl border border-zinc-200 dark:border-zinc-700 max-w-lg mx-4">
                                         <div className="text-center">
@@ -243,16 +341,31 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                 <div className="grid gap-6 lg:grid-cols-3">
                     {/* Ingredients */}
                     <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6">
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="p-2 bg-green-100 dark:bg-green-900 rounded-lg">
-                                <List size={20} className="text-green-600 dark:text-green-400" />
+                        <div className="flex items-center justify-between mb-4">
+                            <div className="flex items-center gap-3">
+                                <div className="p-2 bg-green-100 dark:bg-green-900 rounded-lg">
+                                    <List size={20} className="text-green-600 dark:text-green-400" />
+                                </div>
+                                <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+                                    Ingredients
+                                </h2>
+                                <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
+                                    {recipe.ingredients.length} items
+                                </span>
                             </div>
-                            <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
-                                Ingredients
-                            </h2>
-                            <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
-                                {recipe.ingredients.length} items
-                            </span>
+                            <button
+                                className="w-48 h-12 rounded-lg overflow-hidden transition-all duration-200 hover:shadow-md border-0 hover:border hover:border-zinc-300 dark:hover:border-zinc-600 hover:scale-100 transform-none"
+                                onClick={() => {
+                                    // TODO: Implement Instacart checkout functionality
+                                    console.log('Instacart checkout clicked');
+                                }}
+                            >
+                                <img
+                                    src="/instacart-dark.webp"
+                                    alt="Checkout to Instacart"
+                                    className="w-full h-full object-cover"
+                                />
+                            </button>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {recipe.ingredients.map((ingredient, index) => (
@@ -462,7 +575,7 @@ export default function RecipeShow({ recipe, userCredits, userSavedRecipeSlugs }
                                 {instruction.substeps.length > 0 && (
                                     <div className="space-y-2 ml-1">
                                         {instruction.substeps.map((subStep, index) => (
-                                            <div key={subStep.uuid} className="flex gap-3">
+                                            <div key={index} className="flex gap-3">
                                                 <div className="flex-shrink-0 w-6 h-6 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center">
                                                     <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                                                         {index + 1}

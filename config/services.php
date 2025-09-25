@@ -55,4 +55,11 @@ return [
         'redirect' => 'http://example.com/callback-url',
     ],
 
+    'mailerlite' => [
+        'api_key' => env('MAILERLITE_API_KEY'),
+        'group_ids' => [
+            'waitlist' => "166515649451918498"
+        ]
+    ],
+
 ];

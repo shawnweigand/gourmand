@@ -1,6 +1,6 @@
 "use client"
 
-import { Link } from "@inertiajs/react"
+import { Link, useForm } from "@inertiajs/react"
 import { motion } from "framer-motion"
 import {
   ArrowRight,
@@ -13,7 +13,6 @@ import {
   Facebook,
   Github,
   ArrowUpRight,
-  Sparkles,
   Zap,
   Palette,
   Code,
@@ -21,6 +20,7 @@ import {
   MessageSquare,
   Check,
   Star,
+  Music2,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -37,6 +37,7 @@ import { CircularTestimonials } from "@/components/ui/circular-testimonials"
 import { InfiniteSlider } from "@/components/ui/infinite-slider"
 import FAQs from "@/components/ui/faqs-component"
 import DisplayCards from "@/components/ui/display-cards"
+import { ContainerScroll } from "@/components/ui/container-scroll-animation"
 
 // Animation variants
 const fadeIn = {
@@ -128,35 +129,63 @@ const demoPlans = [
 
 const testimonials = [
   {
-    quote: "Working with this design studio was an absolute game-changer for our business. Their attention to detail and creative vision helped us stand out in a crowded market.",
-    name: "Sarah Johnson",
-    designation: "CEO, TechStart Inc.",
-    src: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face"
+    name: "Smoky Roasted Veggie Tacos",
+    designation: "with Zesty Lime Crema",
+    src: "/images/landing-page/cards/veggie-tacos.jpg",
+    diet: "Vegan",
+    allergy: "Gluten-free",
+    cuisine: "Mexican",
+    spice: 2,
+    time: 20,
+    calories: 300,
   },
   {
-    quote: "The team's ability to translate our complex ideas into beautiful, user-friendly designs exceeded all our expectations. We couldn't be happier with the results.",
-    name: "Michael Chen",
-    designation: "Product Manager, InnovateCo",
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+    name: "Sesame-Ginger Salmon Rice Bowl",
+    designation: "with Pickled Cucumbers and Scallions",
+    src: "/images/landing-page/cards/salmon-bowl.jpg",
+    diet: "Pescetarian",
+    allergy: "Dairy-free",
+    cuisine: "Japanese",
+    spice: 3,
+    time: 45,
+    calories: 520,
   },
   {
-    quote: "From concept to launch, the entire process was seamless. Their expertise in both design and development made our project a huge success.",
-    name: "Emily Rodriguez",
-    designation: "Founder, Creative Solutions",
-    src: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face"
+    name: "Spicy Zucchini Noodles",
+    designation: "with Garlic-Parmesan Cream Sauce",
+    src: "/images/landing-page/cards/zucchini-noodles.jpg",
+    diet: "Keto",
+    allergy: "Nut-free",
+    cuisine: "Italian",
+    spice: 4,
+    time: 15,
+    calories: 380,
   },
   {
-    quote: "The level of professionalism and creativity this team brings to every project is unmatched. They truly understand how to create designs that convert.",
-    name: "David Thompson",
-    designation: "Marketing Director, GrowthCorp",
-    src: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face"
+    name: "Creamy Lentil & Spinach Curry",
+    designation: "with Fragrant Basmati Rice",
+    src: "/images/landing-page/cards/lentil-curry.jpg",
+    diet: "Vegetarian",
+    allergy: "Soy-free",
+    cuisine: "Indian",
+    spice: 1,
+    time: 30,
+    calories: 600,
   }
 ];
 
 export function DesignAgency() {
   const [isMonthly, setIsMonthly] = useState(true);
+  const [showSuccess, setShowSuccess] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const switchRef = useRef<HTMLButtonElement>(null);
+
+  const { data, setData, post, processing, errors, reset } = useForm({
+    name: '',
+    email: '',
+    mail_group: 'waitlist',
+    redirect_url: window.location.href,
+  });
 
   const handleToggle = (checked: boolean) => {
     setIsMonthly(!checked);
@@ -191,348 +220,137 @@ export function DesignAgency() {
     smoothScrollToElement(elementId, { duration: 0 });
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    post(route('email.submit'), {
+      onSuccess: () => {
+        reset();
+        setShowSuccess(true);
+
+        // Trigger confetti animation
+        confetti({
+          particleCount: 100,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: [
+            "hsl(var(--primary))",
+            "hsl(var(--accent))",
+            "hsl(var(--secondary))",
+            "hsl(var(--muted))",
+            "#8B5CF6", // purple
+            "#EC4899", // pink
+          ],
+          ticks: 300,
+          gravity: 0.8,
+          decay: 0.94,
+          startVelocity: 30,
+          shapes: ["circle", "square"],
+        });
+
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          setShowSuccess(false);
+        }, 5000);
+      },
+      onError: (errors) => {
+        console.error('Form submission errors:', errors);
+      }
+    });
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-background w-full overflow-x-hidden">
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="w-full py-12 md:py-24 lg:py-32 xl:py-48 overflow-hidden">
-          <div className="container px-4 md:px-6 rounded-3xl mx-auto">
-            <div className="grid gap-3 lg:grid-cols-[1fr_400px] lg:gap-3 xl:grid-cols-[1fr_600px]">
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeIn}
-                className="flex flex-col justify-center space-y-4 py-10"
-              >
-                <div className="space-y-3">
+        {/* Hero Section with Container Scroll Animation */}
+        <section className="w-full overflow-hidden -mt-36 pt-32">
+          <ContainerScroll
+            titleComponent={
+              <>
+                <h1 className="text-6xl font-semibold text-foreground dark:text-white">
+                  No more {" "}
+                  <i className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
+                    what should I make... {""}
+                  </i>
+                </h1>
+                <p className="max-w-[600px] text-muted-foreground md:text-xl mx-auto mt-6">
+                  Get personalized recipes generated in <i><u>minutes</u></i>.
+                </p>
+                {showSuccess ? (
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                    className="inline-flex items-center rounded-3xl bg-muted px-3 py-1 text-sm"
+                    initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{ duration: 0.5, type: "spring", stiffness: 300 }}
+                    className="max-w-md mx-auto mt-8 text-center space-y-4"
                   >
-                    <Zap className="mr-1 h-3 w-3" />
-                    Creative Design Studio
+                    <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-2xl p-6">
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ delay: 0.2, type: "spring", stiffness: 400 }}
+                        className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"
+                      >
+                        <Check className="h-8 w-8 text-white" />
+                      </motion.div>
+                      <h3 className="text-xl font-bold text-green-800 dark:text-green-200 mb-2">
+                        Welcome to the waitlist! 🎉
+                      </h3>
+                      <p className="text-green-700 dark:text-green-300">
+                        You'll be the first to know when Gourmand launches. Get ready for personalized recipes!
+                      </p>
+                    </div>
                   </motion.div>
-                  <motion.h1
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.2 }}
-                    className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none"
-                  >
-                    Do it {" "}
-                    <span className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
-                      like this, {""}
-                    </span>
-                    not that.
-                  </motion.h1>
-                  <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.4 }}
-                    className="max-w-[600px] text-muted-foreground md:text-xl"
-                  >
-                    Our award-winning team crafts beautiful, functional designs that drive growth and engagement.
-                  </motion.p>
-                </div>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.6 }}
-                  className="flex flex-col gap-3 sm:flex-row"
-                >
-                  <Button
-                    size="lg"
-                    className="rounded-3xl group"
-                    onClick={() => handleSmoothScroll('contact')}
-                  >
-                    Get Started
-                    <motion.span
-                      initial={{ x: 0 }}
-                      whileHover={{ x: 5 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                ) : (
+                  <form onSubmit={handleSubmit} className="max-w-md mx-auto mt-8 space-y-4">
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <div className="flex-1">
+                        <Input
+                          type="text"
+                          placeholder="First name"
+                          value={data.name}
+                          onChange={(e) => setData('name', e.target.value)}
+                          className="rounded-xl bg-gray-100 dark:bg-gray-800"
+                        />
+                        {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+                      </div>
+                      <div className="flex-1">
+                        <Input
+                          type="email"
+                          placeholder="Email"
+                          value={data.email}
+                          onChange={(e) => setData('email', e.target.value)}
+                          className="rounded-xl bg-gray-100 dark:bg-gray-800"
+                        />
+                        {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+                      </div>
+                    </div>
+                    {(errors as any).error && <p className="text-red-500 text-sm text-center">{(errors as any).error}</p>}
+                    <Button
+                      type="submit"
+                      size="lg"
+                      className="bg-purple-500 hover:bg-black rounded-xl w-full group"
+                      disabled={processing}
                     >
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </motion.span>
-                  </Button>
-                </motion.div>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 100 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="flex items-center justify-center"
-              >
-                <div className="relative h-[350px] w-full md:h-[450px] lg:h-[500px] xl:h-[550px] overflow-hidden rounded-3xl">
-                  <img
-                    src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=800&h=600&fit=crop&crop=center"
-                    alt="Hero Image"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* Client Logos */}
-        <section id="clients" className="w-full py-12 md:py-16 lg:py-20">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-            className="container px-4 md:px-6 border border-muted rounded-3xl bg-muted/20 mx-auto"
+                      {processing ? 'Joining...' : 'Join the Waitlist'}
+                      <motion.span
+                        initial={{ x: 0 }}
+                        whileHover={{ x: 5 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                      >
+                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      </motion.span>
+                    </Button>
+                  </form>
+                )}
+              </>
+            }
           >
-            <div className="flex flex-col items-center justify-center space-y-4 text-center py-10">
-              <div className="space-y-3">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="inline-block rounded-3xl bg-muted px-3 py-1 text-sm"
-                >
-                  Trusted by
-                </motion.div>
-                <motion.h2
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
-                >
-                  Our Clients
-                </motion.h2>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
-                >
-                  We've had the pleasure of working with some amazing companies
-                </motion.p>
-              </div>
-            </div>
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="mx-auto grid grid-cols-2 items-center gap-3 py-8 md:grid-cols-3 lg:grid-cols-6"
-            >
-              {[...Array(6)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  variants={itemFadeIn}
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center justify-center"
-                >
-                  <div className="rounded-3xl border p-6 bg-background/80 hover:shadow-md transition-all">
-                    <img
-                      src={`https://images.unsplash.com/photo-${1568602471122 + i}?w=160&h=80&fit=crop&crop=center`}
-                      alt={`Client Logo ${i + 1}`}
-                      width={160}
-                      height={80}
-                      className="grayscale transition-all hover:grayscale-0"
-                    />
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-        </section>
-
-        {/* Infinite Slider Section */}
-        <section id="partners" className="w-full py-12 md:py-16 lg:py-20">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-            className="container px-4 md:px-6 rounded-3xl mx-auto"
-          >
-            <div className="flex flex-col items-center justify-center space-y-4 text-center py-10">
-              <div className="space-y-3">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="inline-block rounded-3xl bg-muted px-3 py-1 text-sm"
-                >
-                  Partners
-                </motion.div>
-                <motion.h2
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
-                >
-                  Trusted by Industry Leaders
-                </motion.h2>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
-                >
-                  We're proud to work with some of the most innovative companies in the world
-                </motion.p>
-              </div>
-            </div>
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="py-8"
-            >
-              {/* First Slider - Left to Right */}
-              <InfiniteSlider duration={30} durationOnHover={60} gap={32}>
-                {[
-                  {
-                    name: "TechCorp",
-                    logo: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "InnovateLab",
-                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "DigitalFlow",
-                    logo: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "CreativeStudio",
-                    logo: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "FutureTech",
-                    logo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "DesignHub",
-                    logo: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "WebCraft",
-                    logo: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "PixelPerfect",
-                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=200&h=100&fit=crop&crop=center"
-                  }
-                ].map((partner, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-center w-64 h-32 bg-background border border-muted rounded-2xl p-6 hover:shadow-md transition-shadow"
-                  >
-                    <img
-                      src={partner.logo}
-                      alt={partner.name}
-                      className="max-h-20 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
-                    />
-                  </div>
-                ))}
-              </InfiniteSlider>
-
-              {/* Second Slider - Right to Left (Opposite Direction) */}
-              <InfiniteSlider duration={35} durationOnHover={70} gap={32} reverse={true} className="mt-8">
-                {[
-                  {
-                    name: "DataViz",
-                    logo: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "CloudTech",
-                    logo: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "MobileFirst",
-                    logo: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "AICorp",
-                    logo: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "BlockChain",
-                    logo: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "CyberSec",
-                    logo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "GreenTech",
-                    logo: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "FinTech",
-                    logo: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&h=100&fit=crop&crop=center"
-                  }
-                ].map((partner, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-center w-64 h-32 bg-background border border-muted rounded-2xl p-6 hover:shadow-md transition-shadow"
-                  >
-                    <img
-                      src={partner.logo}
-                      alt={partner.name}
-                      className="max-h-20 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
-                    />
-                  </div>
-                ))}
-              </InfiniteSlider>
-
-              {/* Third Slider - Left to Right */}
-              <InfiniteSlider duration={40} durationOnHover={80} gap={32} className="mt-8">
-                {[
-                  {
-                    name: "StartupHub",
-                    logo: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "VentureLab",
-                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "GrowthCo",
-                    logo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "ScaleUp",
-                    logo: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "InnovateX",
-                    logo: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "NextGen",
-                    logo: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "FutureLab",
-                    logo: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=200&h=100&fit=crop&crop=center"
-                  },
-                  {
-                    name: "TechVenture",
-                    logo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&h=100&fit=crop&crop=center"
-                  }
-                ].map((partner, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-center w-64 h-32 bg-background border border-muted rounded-2xl p-6 hover:shadow-md transition-shadow"
-                  >
-                    <img
-                      src={partner.logo}
-                      alt={partner.name}
-                      className="max-h-20 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
-                    />
-                  </div>
-                ))}
-              </InfiniteSlider>
-            </motion.div>
-          </motion.div>
+            <img
+              src="/images/landing-page/recipe.png"
+              alt="Hero Image"
+              className="absolute inset-0 w-full h-full object-cover rounded-2xl"
+              draggable={false}
+            />
+          </ContainerScroll>
         </section>
 
         {/* Testimonials Section */}
@@ -546,21 +364,13 @@ export function DesignAgency() {
           >
             <div className="flex flex-col items-center justify-center space-y-4 text-center py-10">
               <div className="space-y-3">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="inline-block rounded-3xl bg-muted px-3 py-1 text-sm"
-                >
-                  Testimonials
-                </motion.div>
                 <motion.h2
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                   className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
                 >
-                  What Our Clients Say
+                  Meals made for you
                 </motion.h2>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
@@ -568,7 +378,7 @@ export function DesignAgency() {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
                 >
-                  Don't just take our word for it - hear from the clients who've experienced our work firsthand
+                  Only have 15 min? Dietary restrictions? Spice lover? We've got you covered with recipes that are tailored to your tast.
                 </motion.p>
               </div>
             </div>
@@ -599,6 +409,100 @@ export function DesignAgency() {
           </motion.div>
         </section>
 
+        {/* Infinite Slider Section */}
+        <section id="partners" className="w-full py-12 md:py-16 lg:py-20">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeIn}
+            className="container px-4 md:px-6 rounded-3xl mx-auto"
+          >
+            <div className="flex flex-col items-center justify-center space-y-4 text-center py-10">
+              <div className="space-y-3">
+                <motion.h2
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
+                >
+                  Whatever you're craving
+                </motion.h2>
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
+                >
+                  Limitless meals created for you in <i><u>minutes</u></i>.
+                </motion.p>
+              </div>
+            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="py-8"
+            >
+              {/* First Slider - Left to Right */}
+              <InfiniteSlider duration={30} durationOnHover={60} gap={32}>
+                {[
+                  {
+                    logo: "/images/landing-page/scroll/buddha-bowl.jpg"
+                  },
+                  {
+                    logo: "/images/landing-page/scroll/chickpea-salad.jpg"
+                  },
+                  {
+                    logo: "/images/landing-page/scroll/lamb-tagine.jpg"
+                  },
+                  {
+                    logo: "/images/landing-page/scroll/lemon-chicken.jpg"
+                  },
+                  {
+                    logo: "/images/landing-page/scroll/lentil-dahl.jpg"
+                  }
+                ].map((partner, index) => (
+                  <img
+                    key={index}
+                    src={partner.logo}
+                    alt="Partner logo"
+                    className="w-64 h-48 object-cover rounded-2xl transition-all duration-300 hover:shadow-md"
+                  />
+                ))}
+              </InfiniteSlider>
+
+              {/* Second Slider - Right to Left (Opposite Direction) */}
+              <InfiniteSlider duration={35} durationOnHover={70} gap={32} reverse={true} className="mt-8">
+                {[
+                  {
+                    logo: "/images/landing-page/scroll/mushroom-stew.jpg"
+                  },
+                  {
+                    logo: "/images/landing-page/scroll/poke-bowl.jpg"
+                  },
+                  {
+                    logo: "/images/landing-page/scroll/shrimp-tostadas.jpg"
+                  },
+                  {
+                    logo: "/images/landing-page/scroll/thai-noodles.jpg"
+                  },
+                  {
+                    logo: "/images/landing-page/scroll/vegan-tacos.jpg"
+                  }
+                ].map((partner, index) => (
+                  <img
+                    key={index}
+                    src={partner.logo}
+                    alt="Partner logo"
+                    className="w-64 h-48 object-cover rounded-2xl transition-all duration-300 hover:shadow-md"
+                  />
+                ))}
+              </InfiniteSlider>
+            </motion.div>
+          </motion.div>
+        </section>
+
         {/* Work Section */}
         <section id="work" className="w-full py-12 md:py-24 lg:py-32">
           <motion.div
@@ -610,21 +514,13 @@ export function DesignAgency() {
           >
             <div className="flex flex-col items-center justify-center space-y-4 text-center py-10">
               <div className="space-y-3">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="inline-block rounded-3xl bg-muted px-3 py-1 text-sm"
-                >
-                  Portfolio
-                </motion.div>
                 <motion.h2
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                   className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
                 >
-                  Our Work
+                  Food made simple
                 </motion.h2>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
@@ -632,7 +528,7 @@ export function DesignAgency() {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
                 >
-                  Explore our latest projects and see how we bring creative visions to life
+                  Only 3 steps to get ready-made, customized recipe sets.
                 </motion.p>
               </div>
             </div>
@@ -641,347 +537,74 @@ export function DesignAgency() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="mx-auto flex items-center justify-center gap-8 py-12"
+              className="mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 py-12 max-w-7xl"
             >
               {[
                 {
-                  title: "E-commerce Platform",
-                  description: "Modern online store with seamless user experience",
-                  image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop&crop=center",
-                  category: "Web Development"
+                  step: 1,
+                  title: "Choose Your Preferences",
+                  description: "Unique and delicious meals based on how you like to eat.",
+                  image: "/images/landing-page/steps/allergies.png",
+                  category: "Step 1"
                 },
                 {
-                  title: "Mobile Banking App",
-                  description: "Secure and intuitive financial management solution",
-                  image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop&crop=center",
-                  category: "Mobile App"
+                  step: 2,
+                  title: "Shop Your Ingredients",
+                  description: "Shopping takes too long? Checkout the exact ingredients you need with our Instacart integration, all in one place.",
+                  image: "/images/landing-page/steps/ingredients.png",
+                  category: "Step 2"
                 },
                 {
-                  title: "Brand Identity Design",
-                  description: "Complete visual identity for a tech startup",
-                  image: "https://images.unsplash.com/photo-1558655146-d09347e92766?w=600&h=400&fit=crop&crop=center",
-                  category: "Branding"
+                  step: 3,
+                  title: "Cook & Enjoy",
+                  description: "Easy-to-follow instructions to create delicious meals in your own kitchen, step by step.",
+                  image: "/images/landing-page/steps/instructions.png",
+                  category: "Step 3"
                 }
-              ].map((project, index) => (
-                <div key={index} className="flex items-center">
+              ].map((step, index) => (
+                <div key={index} className="flex flex-col items-center">
+                  <motion.div
+                    variants={itemFadeIn}
+                    className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground font-bold text-xl mb-6"
+                  >
+                    {step.step}
+                  </motion.div>
                   <motion.div
                     variants={itemFadeIn}
                     whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                    className="group relative overflow-hidden rounded-3xl border bg-background/80 shadow-sm transition-all hover:shadow-md w-80"
+                    className="group relative overflow-hidden rounded-3xl border border-black/5 transition-all w-full"
+                    style={{ backgroundColor: 'rgba(0, 0, 0, 0.02)' }}
                   >
-                    <div className="aspect-video overflow-hidden">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="h-full w-full object-cover transition-transform group-hover:scale-105"
-                      />
+                    <div className="relative">
+                      <div className="aspect-video overflow-hidden">
+                        <img
+                          src={step.image}
+                          alt={step.title}
+                          className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                          style={{
+                            objectPosition: step.image.includes('allergies.png') ? 'center 60% ' : 'center'
+                          }}
+                        />
+                      </div>
                     </div>
                     <div className="p-6">
                       <div className="mb-2">
-                        <span className="inline-block rounded-3xl bg-muted px-3 py-1 text-xs font-medium">
-                          {project.category}
+                        <span className="inline-block rounded-3xl bg-primary/10 text-primary px-3 py-1 text-xs font-medium">
+                          {step.category}
                         </span>
                       </div>
-                      <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                      <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
-                      <div className="flex items-center justify-between">
-                        <Link href="#" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                          View Project
-                        </Link>
-                        <motion.div whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 400, damping: 10 }}>
-                          <ArrowUpRight className="h-4 w-4 text-primary" />
-                        </motion.div>
-                      </div>
+                      <h3 className="text-xl font-bold mb-2">{step.title}</h3>
+                      <p className="text-muted-foreground text-sm mb-4">{step.description}</p>
                     </div>
                   </motion.div>
-                  {index < 2 && (
-                    <motion.div
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.5, delay: 0.3 + index * 0.2 }}
-                      className="mx-4 flex items-center justify-center"
-                    >
-                      <div className="rounded-full bg-primary/10 p-3">
-                        <ArrowRight className="h-6 w-6 text-primary" />
-                      </div>
-                    </motion.div>
-                  )}
                 </div>
-              ))}
-            </motion.div>
-          </motion.div>
-        </section>
-
-        {/* About Section */}
-        <section id="about" className="w-full py-12 md:py-24 lg:py-32">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-            className="container px-4 md:px-6 border border-muted rounded-3xl bg-muted/20 mx-auto"
-          >
-            <div className="grid gap-3 lg:grid-cols-2 lg:gap-3">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-                className="space-y-3 p-6"
-              >
-                <div className="space-y-3">
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                    className="inline-block rounded-3xl bg-muted px-3 py-1 text-sm"
-                  >
-                    About Us
-                  </motion.div>
-                  <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
-                  >
-                    We're passionate about great design
-                  </motion.h2>
-                  <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    className="text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
-                  >
-                    Founded in 2020, we're a team of creative professionals dedicated to crafting exceptional digital experiences. Our mission is to help businesses grow through thoughtful design and innovative solutions.
-                  </motion.p>
-                </div>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                  className="grid grid-cols-2 gap-3 pt-6"
-                >
-                  <div className="space-y-2">
-                    <div className="text-3xl font-bold text-primary">50+</div>
-                    <div className="text-sm text-muted-foreground">Projects Completed</div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-3xl font-bold text-primary">25+</div>
-                    <div className="text-sm text-muted-foreground">Happy Clients</div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-3xl font-bold text-primary">5+</div>
-                    <div className="text-sm text-muted-foreground">Years Experience</div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="text-3xl font-bold text-primary">100%</div>
-                    <div className="text-sm text-muted-foreground">Client Satisfaction</div>
-                  </div>
-                </motion.div>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-                className="flex items-center justify-center"
-              >
-                <div className="relative h-[400px] w-full overflow-hidden rounded-3xl">
-                  <img
-                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop&crop=center"
-                    alt="Our Team"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        </section>
-
-        {/* Display Cards Section */}
-        <section id="showcase" className="w-full py-12 md:py-24 lg:py-32">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-            className="container px-4 md:px-6 rounded-3xl mx-auto"
-          >
-            <div className="flex flex-col items-center justify-center space-y-4 text-center py-10">
-              <div className="space-y-3">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="inline-block rounded-3xl bg-muted px-3 py-1 text-sm"
-                >
-                  Showcase
-                </motion.div>
-                <motion.h2
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
-                >
-                  Featured Work
-                </motion.h2>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
-                >
-                  Explore our most recent and impactful projects that showcase our creative expertise
-                </motion.p>
-              </div>
-            </div>
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex justify-center py-12"
-            >
-              <DisplayCards
-                cards={[
-                  {
-                    icon: <Sparkles className="size-4 text-primary" />,
-                    title: "E-commerce Platform",
-                    description: "Modern online store with seamless UX",
-                    date: "2 weeks ago",
-                    iconClassName: "text-primary",
-                    titleClassName: "text-primary",
-                    className: "[grid-area:stack] hover:-translate-y-10 before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-border before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-background/50 grayscale-[100%] hover:before:opacity-0 before:transition-opacity before:duration:700 hover:grayscale-0 before:left-0 before:top-0",
-                  },
-                  {
-                    icon: <Palette className="size-4 text-primary" />,
-                    title: "Brand Identity",
-                    description: "Complete visual identity for startup",
-                    date: "1 month ago",
-                    iconClassName: "text-primary",
-                    titleClassName: "text-primary",
-                    className: "[grid-area:stack] translate-x-16 translate-y-10 hover:-translate-y-1 before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-border before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-background/50 grayscale-[100%] hover:before:opacity-0 before:transition-opacity before:duration:700 hover:grayscale-0 before:left-0 before:top-0",
-                  },
-                  {
-                    icon: <Code className="size-4 text-primary" />,
-                    title: "Mobile App",
-                    description: "Cross-platform fitness tracking app",
-                    date: "3 days ago",
-                    iconClassName: "text-primary",
-                    titleClassName: "text-primary",
-                    className: "[grid-area:stack] translate-x-32 translate-y-20 hover:translate-y-10",
-                  },
-                ]}
-              />
-            </motion.div>
-          </motion.div>
-        </section>
-
-        {/* Services Section */}
-        <section id="services" className="w-full py-12 md:py-24 lg:py-32">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-            className="container px-4 md:px-6 rounded-3xl mx-auto"
-          >
-            <div className="flex flex-col items-center justify-center space-y-4 text-center py-10">
-              <div className="space-y-3">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="inline-block rounded-3xl bg-muted px-3 py-1 text-sm"
-                >
-                  Services
-                </motion.div>
-                <motion.h2
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
-                >
-                  What We Do
-                </motion.h2>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="mx-auto max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
-                >
-                  We offer a comprehensive range of design and development services to help your business thrive
-                </motion.p>
-              </div>
-            </div>
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="mx-auto grid max-w-5xl items-center gap-3 py-12 md:grid-cols-2 lg:grid-cols-3"
-            >
-              {[
-                {
-                  icon: <Palette className="h-10 w-10 text-primary" />,
-                  title: "UI/UX Design",
-                  description:
-                    "We create intuitive, engaging user experiences that delight your customers and drive conversions.",
-                },
-                {
-                  icon: <Code className="h-10 w-10 text-primary" />,
-                  title: "Web Development",
-                  description:
-                    "Our developers build fast, responsive, and accessible websites that work across all devices.",
-                },
-                {
-                  icon: <Sparkles className="h-10 w-10 text-primary" />,
-                  title: "Brand Identity",
-                  description:
-                    "We craft distinctive brand identities that communicate your values and resonate with your audience.",
-                },
-                {
-                  icon: <Zap className="h-10 w-10 text-primary" />,
-                  title: "Mobile Apps",
-                  description: "We design and develop native and cross-platform mobile applications that users love.",
-                },
-                {
-                  icon: <LineChart className="h-10 w-10 text-primary" />,
-                  title: "Digital Marketing",
-                  description:
-                    "We help you reach your target audience and grow your business with data-driven marketing strategies.",
-                },
-                {
-                  icon: <MessageSquare className="h-10 w-10 text-primary" />,
-                  title: "Content Creation",
-                  description: "We produce engaging content that tells your story and connects with your customers.",
-                },
-              ].map((service, index) => (
-                <motion.div
-                  key={index}
-                  variants={itemFadeIn}
-                  whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                  className="group relative overflow-hidden rounded-3xl border p-6 shadow-sm transition-all hover:shadow-md bg-background/80"
-                >
-                  <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-all duration-300"></div>
-                  <div className="relative space-y-3">
-                    <div className="mb-4">{service.icon}</div>
-                    <h3 className="text-xl font-bold">{service.title}</h3>
-                    <p className="text-muted-foreground">{service.description}</p>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between">
-                    <Link href="#" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                      Learn more
-                    </Link>
-                    <motion.div whileHover={{ x: 5 }} transition={{ type: "spring", stiffness: 400, damping: 10 }}>
-                      <ArrowRight className="h-4 w-4 text-primary" />
-                    </motion.div>
-                  </div>
-                </motion.div>
               ))}
             </motion.div>
           </motion.div>
         </section>
 
         {/* Pricing Section */}
-        <section id="pricing" className="w-full py-12 md:py-24 lg:py-32">
+        {/* <section id="pricing" className="w-full py-12 md:py-24 lg:py-32">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -1134,142 +757,104 @@ export function DesignAgency() {
               ))}
             </motion.div>
           </motion.div>
-        </section>
+        </section> */}
 
         {/* FAQs Section */}
-        <FAQs />
+        {/* <FAQs /> */}
 
-        {/* Contact Section */}
-        <section id="contact" className="w-full py-12 md:py-24 lg:py-32">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeIn}
-            className="container grid items-center gap-3 px-4 md:px-6 lg:grid-cols-2 border border-muted rounded-3xl bg-muted/20 mx-auto"
-          >
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-3 p-6"
-            >
-              <div className="inline-block rounded-3xl bg-muted px-3 py-1 text-sm">Contact</div>
-              <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight">Let's Work Together</h2>
-              <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Ready to start your next project? Get in touch with us to discuss how we can help bring your vision to
-                life.
-              </p>
-              <div className="mt-8 space-y-4">
-                <motion.div whileHover={{ x: 5 }} className="flex items-start gap-3">
-                  <div className="rounded-3xl bg-muted p-2">
-                    <MapPin className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium">Our Location</h3>
-                    <p className="text-sm text-muted-foreground">123 Design Street, Creative City, 10001</p>
-                  </div>
-                </motion.div>
-                <motion.div whileHover={{ x: 5 }} className="flex items-start gap-3">
-                  <div className="rounded-3xl bg-muted p-2">
-                    <Mail className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium">Email Us</h3>
-                    <p className="text-sm text-muted-foreground">hello@designstudio.com</p>
-                  </div>
-                </motion.div>
-                <motion.div whileHover={{ x: 5 }} className="flex items-start gap-3">
-                  <div className="rounded-3xl bg-muted p-2">
-                    <Phone className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium">Call Us</h3>
-                    <p className="text-sm text-muted-foreground">+1 (555) 123-4567</p>
-                  </div>
-                </motion.div>
-              </div>
-              <div className="mt-8 flex space-x-3">
-                {[
-                  { icon: <Instagram className="h-5 w-5" />, label: "Instagram" },
-                  { icon: <Twitter className="h-5 w-5" />, label: "Twitter" },
-                  { icon: <Linkedin className="h-5 w-5" />, label: "LinkedIn" },
-                  { icon: <Facebook className="h-5 w-5" />, label: "Facebook" },
-                ].map((social, index) => (
-                  <motion.div key={index} whileHover={{ y: -5, scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                    <Link
-                      href="#"
-                      className="rounded-3xl border p-2 text-muted-foreground hover:text-foreground hover:border-primary transition-colors"
-                    >
-                      {social.icon}
-                      <span className="sr-only">{social.label}</span>
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="rounded-3xl border bg-background p-6 shadow-sm"
-            >
-              <h3 className="text-xl font-bold">Send Us a Message</h3>
-              <p className="text-sm text-muted-foreground">
-                Fill out the form below and we'll get back to you shortly.
-              </p>
-              <form className="mt-6 space-y-3">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="first-name"
-                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                    >
-                      First name
-                    </label>
-                    <Input id="first-name" placeholder="Enter your first name" className="rounded-3xl" />
-                  </div>
-                  <div className="space-y-2">
-                    <label
-                      htmlFor="last-name"
-                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                    >
-                      Last name
-                    </label>
-                    <Input id="last-name" placeholder="Enter your last name" className="rounded-3xl" />
+        {/* About Section */}
+        {/* <section id="final-cta" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6 rounded-3xl mx-auto">
+            <div className="mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 py-12 max-w-7xl">
+              <div className="group relative overflow-hidden rounded-3xl border border-black/5 md:col-span-2"
+                style={{ backgroundColor: 'rgba(0, 0, 0, 0.02)' }}
+              >
+                <div className="relative">
+                  <div className="aspect-video overflow-hidden">
+                    <img
+                      src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&h=720&fit=crop&crop=center"
+                      alt="Join Gourmand Community"
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <label
-                    htmlFor="email"
-                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                  >
-                    Email
-                  </label>
-                  <Input id="email" type="email" placeholder="Enter your email" className="rounded-3xl" />
-                </div>
-                <div className="space-y-2">
-                  <label
-                    htmlFor="message"
-                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                  >
-                    Message
-                  </label>
-                  <Textarea id="message" placeholder="Enter your message" className="min-h-[120px] rounded-3xl" />
-                </div>
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                  <Button type="submit" className="w-full rounded-3xl">
-                    Send Message
+                <div className="p-6">
+                  <div className="mb-2">
+                    <span className="inline-block rounded-3xl bg-primary/10 text-primary px-3 py-1 text-xs font-medium">
+                      Join the Community
+                    </span>
+                  </div>
+                  <h3 className="text-2xl font-bold mb-2">Start Your Culinary Journey Today</h3>
+                  <p className="text-muted-foreground text-base mb-4">
+                    Get personalized recipes, cooking tips, and join a community of passionate home cooks. No more wondering what to make for dinner.
+                  </p>
+                  <Button size="lg" className="bg-purple-500 hover:bg-black rounded-xl">
+                    Get Started Free
+                    <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
-                </motion.div>
-              </form>
-            </motion.div>
-          </motion.div>
-        </section>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-8">
+                <div className="group relative overflow-hidden rounded-3xl border border-black/5"
+                  style={{ backgroundColor: 'rgba(0, 0, 0, 0.02)' }}
+                >
+                  <div className="relative">
+                    <div className="aspect-video overflow-hidden">
+                      <img
+                        src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=600&h=400&fit=crop&crop=center"
+                        alt="Download App"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <div className="mb-2">
+                      <span className="inline-block rounded-3xl bg-primary/10 text-primary px-3 py-1 text-xs font-medium">
+                        Mobile App
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold mb-2">Download Our App</h3>
+                    <p className="text-muted-foreground text-sm mb-4">Get recipes on the go with our mobile app.</p>
+                    <Button variant="outline" size="sm" className="rounded-xl">
+                      Coming Soon
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="group relative overflow-hidden rounded-3xl border border-black/5"
+                  style={{ backgroundColor: 'rgba(0, 0, 0, 0.02)' }}
+                >
+                  <div className="relative">
+                    <div className="aspect-video overflow-hidden">
+                      <img
+                        src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&h=400&fit=crop&crop=center"
+                        alt="Follow Social Media"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <div className="mb-2">
+                      <span className="inline-block rounded-3xl bg-primary/10 text-primary px-3 py-1 text-xs font-medium">
+                        Social Media
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold mb-2">Follow Our Journey</h3>
+                    <p className="text-muted-foreground text-sm mb-4">See behind-the-scenes content and cooking tips.</p>
+                    <Button variant="outline" size="sm" className="rounded-xl">
+                      Follow Us
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section> */}
       </main>
 
       {/* Footer */}
-      <footer className="w-full border-t">
+      <footer className="w-full">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -1282,34 +867,39 @@ export function DesignAgency() {
               <motion.div
                 whileHover={{ rotate: 5, scale: 1.1 }}
                 transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                className="h-10 w-10 rounded-3xl bg-primary flex items-center justify-center"
+                className="flex items-center justify-center"
               >
-                <Sparkles className="h-5 w-5 text-primary-foreground" />
+                <img
+                  src="/gourmand.png"
+                  alt="Gourmand Logo"
+                  className="h-12 w-12 object-contain"
+                />
               </motion.div>
-              <span className="font-bold text-xl">Studio</span>
+              <span className="font-bold text-xl">Gourmand</span>
             </Link>
             <p className="text-sm text-muted-foreground">
               We create beautiful, functional designs that help businesses grow and connect with their audience.
             </p>
             <div className="flex space-x-3">
               {[
-                { icon: <Instagram className="h-5 w-5" />, label: "Instagram" },
-                { icon: <Twitter className="h-5 w-5" />, label: "Twitter" },
-                { icon: <Linkedin className="h-5 w-5" />, label: "LinkedIn" },
-                { icon: <Github className="h-5 w-5" />, label: "GitHub" },
+                { icon: <Music2 className="h-5 w-5" />, label: "TikTok", href: "https://www.tiktok.com/@gourmand.foods" },
+                { icon: <Instagram className="h-5 w-5" />, label: "Instagram", href: "https://www.instagram.com/gourmand.foods_/" },
+                // { icon: <Twitter className="h-5 w-5" />, label: "Twitter" },
+                // { icon: <Linkedin className="h-5 w-5" />, label: "LinkedIn" },
+                // { icon: <Github className="h-5 w-5" />, label: "GitHub" },
               ].map((social, index) => (
                 <motion.div key={index} whileHover={{ y: -5, scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                  <Link href="#" className="text-muted-foreground hover:text-foreground">
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
                     {social.icon}
                     <span className="sr-only">{social.label}</span>
-                  </Link>
+                  </a>
                 </motion.div>
               ))}
             </div>
           </div>
           <div className="space-y-3">
-            <h3 className="text-lg font-medium">Company</h3>
-            <nav className="flex flex-col space-y-2 text-sm">
+            <h3 className="text-lg font-medium">Primary</h3>
+            {/* <nav className="flex flex-col space-y-2 text-sm">
               <button
                 onClick={() => handleSmoothScroll('about')}
                 className="text-muted-foreground hover:text-foreground text-left"
@@ -1334,11 +924,11 @@ export function DesignAgency() {
               >
                 Contact
               </button>
-            </nav>
+            </nav> */}
           </div>
           <div className="space-y-3">
             <h3 className="text-lg font-medium">Legal</h3>
-            <nav className="flex flex-col space-y-2 text-sm">
+            {/* <nav className="flex flex-col space-y-2 text-sm">
               <Link href="#" className="text-muted-foreground hover:text-foreground">
                 Privacy Policy
               </Link>
@@ -1348,11 +938,11 @@ export function DesignAgency() {
               <Link href="#" className="text-muted-foreground hover:text-foreground">
                 Cookie Policy
               </Link>
-            </nav>
+            </nav> */}
           </div>
           <div className="space-y-3">
             <h3 className="text-lg font-medium">Other Sites</h3>
-            <nav className="flex flex-col space-y-2 text-sm">
+            {/* <nav className="flex flex-col space-y-2 text-sm">
               <Link href="#" className="text-muted-foreground hover:text-foreground">
                 Personal Blog
               </Link>
@@ -1365,27 +955,28 @@ export function DesignAgency() {
               <Link href="#" className="text-muted-foreground hover:text-foreground">
                 Photography
               </Link>
-            </nav>
+            </nav> */}
           </div>
           <div className="space-y-3">
-            <h3 className="text-lg font-medium">Subscribe to our newsletter</h3>
             <p className="text-sm text-muted-foreground">
-              Stay updated with our latest projects, design tips, and company news.
+              Want to follow along as I build Gourmand? I share my progress publicly 👇
             </p>
-            <form className="flex space-x-3">
-              <Input type="email" placeholder="Enter your email" className="max-w-lg flex-1 rounded-3xl" />
-              <Button type="submit" className="rounded-3xl">
-                Subscribe
-              </Button>
-            </form>
+            <nav className="flex flex-col space-y-2 text-sm">
+              <a href="https://www.tiktok.com/@theshawnshop" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
+                <span className="flex items-center gap-2"><Music2 className="h-5 w-5" /> @theshawnshop</span>
+              </a>
+              <a href="https://www.instagram.com/attheshawnshop/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground">
+                <span className="flex items-center gap-2"><Instagram className="h-5 w-5" /> @attheshawnshop</span>
+              </a>
+            </nav>
           </div>
         </motion.div>
-        <div className="border-t">
+        <div>
           <div className="container flex flex-col items-center justify-between gap-3 py-6 md:h-16 md:flex-row md:py-0 mx-auto">
             <p className="text-xs text-muted-foreground">
-              &copy; {new Date().getFullYear()} Design Studio. All rights reserved.
+              &copy; {new Date().getFullYear()} Gourmand. All rights reserved.
             </p>
-            <p className="text-xs text-muted-foreground">Crafted with passion in New York City</p>
+            {/* <p className="text-xs text-muted-foreground">Crafted with passion in New York City</p> */}
           </div>
         </div>
       </footer>

@@ -34,7 +34,7 @@ import { toast } from "sonner";
 
 
 // Helper function to generate flipKey arrays and diet IDs based on product properties
-const generateFlipKeyAndDiets = (cookingTime: number, calories: number, protein: number, isPopular: boolean, dietCount: number) => {
+const generateFlipKeyAndDiets = (cookingTime: number, calories: number, protein: number, spice: number, dietCount: number) => {
     const flipKey: string[] = [];
 
     // Add diet tags based on dietCount (using the same diet IDs from avatar-group-with-tooltip)
@@ -42,9 +42,11 @@ const generateFlipKeyAndDiets = (cookingTime: number, calories: number, protein:
     const selectedDiets = dietTags.slice(0, dietCount);
     flipKey.push(...selectedDiets);
 
-    // Add popular tag
-    if (isPopular) {
-        flipKey.push("popular");
+    // Add spice-based tags
+    if (spice >= 4) {
+        flipKey.push("very-spicy");
+    } else if (spice >= 2) {
+        flipKey.push("spicy");
     }
 
     // Add time-based tags
@@ -75,20 +77,36 @@ type FlipRevealWithAnimationProps = {
     showClass?: string;
     hideClass?: string;
     enableAnimation?: boolean;
+    savedRecipes?: Set<string>;
 } & ComponentProps<"div">;
 
-const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableAnimation = true, ...props }: FlipRevealWithAnimationProps) => {
+const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableAnimation = true, savedRecipes, ...props }: FlipRevealWithAnimationProps) => {
     const wrapperRef = useRef<HTMLDivElement | null>(null);
 
-    const isShow = (key: string | null) => {
+    const isShow = (key: string | null, recipeSlug?: string) => {
         if (!key) return false;
         if (keys.includes("all")) return true;
+
+        // Check if recipe is saved when saved filter is active
+        if (keys.includes("saved") && recipeSlug && savedRecipes) {
+            if (!savedRecipes.has(recipeSlug)) {
+                return false;
+            }
+        }
 
         // Split the comma-separated flipKey back into an array
         const flipKeyArray = key.split(',');
 
-        // Check if ALL selected filter keys are present in the flipKey array
-        return keys.every(filterKey => flipKeyArray.includes(filterKey));
+        // Filter out "saved" from keys since we handle it separately above
+        const otherKeys = keys.filter(filterKey => filterKey !== "saved");
+
+        // If no other keys selected (only "saved"), show all saved recipes
+        if (otherKeys.length === 0) {
+            return keys.includes("saved") && recipeSlug && savedRecipes && savedRecipes.has(recipeSlug);
+        }
+
+        // Check if ALL selected filter keys (excluding saved) are present in the flipKey array
+        return otherKeys.every(filterKey => flipKeyArray.includes(filterKey));
     };
 
     useGSAP(
@@ -102,7 +120,8 @@ const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableA
 
                 items.forEach((item) => {
                     const key = item.getAttribute("data-flip");
-                    if (isShow(key)) {
+                    const recipeSlug = item.getAttribute("data-recipe-slug");
+                    if (isShow(key, recipeSlug || undefined)) {
                         item.classList.add(showClass);
                         item.classList.remove(hideClass);
                     } else {
@@ -133,7 +152,8 @@ const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableA
                 // No animation - just set classes immediately
                 items.forEach((item) => {
                     const key = item.getAttribute("data-flip");
-                    if (isShow(key)) {
+                    const recipeSlug = item.getAttribute("data-recipe-slug");
+                    if (isShow(key, recipeSlug || undefined)) {
                         item.classList.add(showClass);
                         item.classList.remove(hideClass);
                     } else {
@@ -174,7 +194,7 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
         event.stopPropagation();
 
         const wasAlreadySaved = savedRecipes.has(recipeSlug);
-        
+
         // Find the recipe title for the toast message
         const recipe = stateRecipes.find(r => r.slug === recipeSlug);
         const recipeTitle = recipe?.title || 'Recipe';
@@ -217,13 +237,13 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                     }
                     return newSet;
                 });
-                
+
                 // Show error toast
                 toast.error('Something went wrong', {
                     description: 'Failed to update recipe. Please try again.',
                     duration: 4000,
                 });
-                
+
                 console.error('Failed to toggle save status:', errors);
             }
         });
@@ -255,6 +275,9 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                         setSelectedKeys(keys);
                     }
                 }}>
+                <ToggleGroupItem value="saved" className="sm:px-4">
+                    <Bookmark className="h-4 w-4" />
+                </ToggleGroupItem>
                 <ToggleGroupItem value="all" className="sm:px-4">
                     All
                 </ToggleGroupItem>
@@ -285,20 +308,26 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                 <ToggleGroupItem value="high-protein" className="sm:px-4">
                     High Protein
                 </ToggleGroupItem>
+                <ToggleGroupItem value="spicy" className="sm:px-4">
+                    Spicy
+                </ToggleGroupItem>
+                <ToggleGroupItem value="very-spicy" className="sm:px-4">
+                    Very Spicy
+                </ToggleGroupItem>
             </ToggleGroup>
-            <FlipRevealWithAnimation className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={selectedKeys} showClass="flex" hideClass="hidden" enableAnimation={hasInteracted}>
+            <FlipRevealWithAnimation className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={selectedKeys} showClass="flex" hideClass="hidden" enableAnimation={hasInteracted} savedRecipes={savedRecipes}>
                 {stateRecipes.map((recipe) => {
                     const { flipKey, dietIds } = generateFlipKeyAndDiets(
                         recipe.ready_in_minutes,
                         recipe.nutrition.calories,
                         recipe.nutrition.protein,
-                        recipe.trait === 'popular',
+                        recipe.spice,
                         recipe.diets.length
                     );
                     const isSaved = savedRecipes.has(recipe.slug);
-                    
+
                     return (
-                    <FlipRevealItem key={recipe.slug} flipKey={flipKey}>
+                    <FlipRevealItem key={recipe.slug} flipKey={flipKey} data-recipe-slug={recipe.slug}>
                         <MorphingDialog
                             transition={{
                                 type: "spring",
@@ -321,28 +350,6 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                     <div className="absolute top-3 left-3">
                                         <AvatarGroupWithTooltips selectedDiets={dietIds} />
                                     </div>
-                                    {(recipe.trait === 'popular' || recipe.trait === 'new') && (
-                                        <div className="absolute top-3 right-3">
-                                            <TooltipProvider delayDuration={300}>
-                                                <Tooltip>
-                                                    <TooltipTrigger asChild>
-                                                        {recipe.trait === 'new' ? (
-                                                            <div className="bg-blue-500 rounded-full p-2 shadow-lg">
-                                                                <BadgeCheck size={16} className="text-white fill-white" />
-                                                            </div>
-                                                        ) : (
-                                                            <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
-                                                                <Star size={16} className="text-white fill-white" />
-                                                            </div>
-                                                        )}
-                                                    </TooltipTrigger>
-                                                    <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
-                                                        {recipe.trait === 'new' ? 'New' : 'Popular'}
-                                                    </TooltipContent>
-                                                </Tooltip>
-                                            </TooltipProvider>
-                                        </div>
-                                    )}
                                 </div>
                                 <div className="flex flex-grow flex-col p-6 relative">
                                     <div className="flex flex-row items-start justify-between mb-2">
@@ -443,28 +450,6 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                                     <div className="absolute top-4 left-4 z-20">
                                         <AvatarGroupWithTooltips selectedDiets={dietIds} />
                                     </div>
-                                    {(recipe.trait === 'popular' || recipe.trait === 'new') && (
-                                        <div className="absolute top-4 right-4 z-20">
-                                            <TooltipProvider delayDuration={300}>
-                                                <Tooltip>
-                                                    <TooltipTrigger asChild>
-                                                        {recipe.trait === 'new' ? (
-                                                            <div className="bg-blue-500 rounded-full p-2 shadow-lg">
-                                                                <BadgeCheck size={18} className="text-white fill-white" />
-                                                            </div>
-                                                        ) : (
-                                                            <div className="bg-yellow-400 rounded-full p-2 shadow-lg">
-                                                                <Star size={18} className="text-white fill-white" />
-                                                            </div>
-                                                        )}
-                                                    </TooltipTrigger>
-                                                    <TooltipContent side="bottom" className="bg-black text-white font-medium [&>svg]:fill-black">
-                                                        {recipe.trait === 'new' ? 'New' : 'Popular'}
-                                                    </TooltipContent>
-                                                </Tooltip>
-                                            </TooltipProvider>
-                                        </div>
-                                    )}
                                 </div>
                                     <div className="p-6 relative">
                                         <div className="flex flex-row items-center justify-between mb-3">

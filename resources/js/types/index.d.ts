@@ -79,7 +79,7 @@ export interface Recipe {
     }>;
     diets: string[];
     allergens: string[];
-    trait?: string;
+    spice: number;
     intro_audio?: string;
     instructions: Array<{
         id: string;

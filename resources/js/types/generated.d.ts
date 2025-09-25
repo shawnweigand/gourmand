@@ -36,7 +36,7 @@ equipment: Array<App.Data.EquipmentData>;
 ingredients: Array<App.Data.IngredientData>;
 diets: Array<string>;
 allergens: Array<string>;
-trait: string | null;
+spice: number;
 intro_audio: string | null;
 instructions: Array<App.Data.InstructionData>;
 ai_enabled: boolean;

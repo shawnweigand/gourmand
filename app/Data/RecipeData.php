@@ -32,7 +32,7 @@ class RecipeData extends Data
         public array $diets,
         /** @var array<string> */
         public array $allergens,
-        public ?string $trait,
+        public int $spice,
         public ?string $intro_audio,
         /** @var array<InstructionData> */
         #[DataCollectionOf(InstructionData::class)]
@@ -77,7 +77,7 @@ class RecipeData extends Data
                 ->all(),
             diets: $recipe->diets,
             allergens: $recipe->allergens,
-            trait: self::calculateTrait($recipe),
+            spice: $recipe->spice,
             intro_audio: $recipe->intro_audio,
             instructions: collect($recipe->instructions)
                 ->map(fn ($instruction) => new InstructionData(
@@ -97,22 +97,4 @@ class RecipeData extends Data
         );
     }
 
-    /**
-     * Calculate the trait for a recipe based on creation date and saved count.
-     */
-    private static function calculateTrait(Recipe $recipe): ?string
-    {
-
-        // Check if recipe is "popular" (10 or more users have saved it)
-        if ($recipe->savedCount() >= 10) {
-            return 'popular';
-        }
-
-        // Check if recipe is "new" (created within the last 30 days)
-        if ($recipe->created_at && $recipe->created_at->greaterThan(Carbon::now()->subDays(30))) {
-            return 'new';
-        }
-
-        return null;
-    }
 }

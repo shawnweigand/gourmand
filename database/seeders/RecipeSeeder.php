@@ -61,7 +61,7 @@ class RecipeSeeder extends Seeder
                 ],
                 'servings' => 2,
                 'description' => 'A hearty, protein-rich pasta dish featuring savory Italian pork sausage and a bold sun-dried tomato pesto sauce. Tossed with rigatoni and a touch of crème fraîche for creaminess, the pasta is finished with Parmesan and fresh parsley. A dollop of herbed ricotta adds a cool, creamy contrast, while a sprinkle of red pepper flakes brings mild heat.',
-                'image' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/idiot-proof-sausage-and-sun-dried-tomato-pasta%3Acover.jpg',
+                'image' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/sausage-and-sun-dried-tomato-pasta%3Acover.jpg',
                 'equipment' => [
                     [
                         'name' => 'Medium Pot',
@@ -150,6 +150,7 @@ class RecipeSeeder extends Seeder
                 ],
                 'diets' => [],
                 'allergens' => ['milk', 'wheat'],
+                'spice' => 2,
                 'ai_enabled' => true,
                 'intro_audio' => 'https://pub-8b1986a538404c9589fd24e114ff57a4.r2.dev/audio%3Arecipe-intro.mp3',
                 'instructions' => [
@@ -362,6 +363,7 @@ class RecipeSeeder extends Seeder
                 ],
                 'diets' => [],
                 'allergens' => ['milk', 'wheat', 'tree-nuts'],
+                'spice' => 1,
                 'ai_enabled' => false,
                 'intro_audio' => 'https://example.com/audio/chicken-feta-baby-kale-wraps-intro.mp3',
                 'instructions' => [
@@ -405,8 +407,25 @@ class RecipeSeeder extends Seeder
             ],
         ];
 
-        foreach ($recipes as $recipeData) {
-            Recipe::create($recipeData);
+        // Get the first user
+        $firstUser = \App\Models\User::first();
+
+        if ($firstUser) {
+            foreach ($recipes as $recipeData) {
+                $recipe = Recipe::create($recipeData);
+
+                // Attach the recipe to the first user with unlocked and saved status
+                $firstUser->recipes()->attach($recipe->id, [
+                    'unlocked' => true,
+                    'saved' => false, // Set to false by default, user can save manually
+                    'expiration' => null,
+                ]);
+            }
+        } else {
+            // If no users exist, just create recipes without attaching
+            foreach ($recipes as $recipeData) {
+                Recipe::create($recipeData);
+            }
         }
     }
 }

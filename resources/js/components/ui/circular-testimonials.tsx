@@ -10,10 +10,15 @@ import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface Testimonial {
-  quote: string;
   name: string;
   designation: string;
   src: string;
+  diet?: string;
+  allergy?: string;
+  cuisine?: string;
+  spice?: number;
+  time?: number;
+  calories?: number;
 }
 interface Colors {
   name?: string;
@@ -45,6 +50,82 @@ function calculateGap(width: number) {
     return Math.max(minGap, maxGap + 0.06018 * (width - maxWidth));
   return minGap + (maxGap - minGap) * ((width - minWidth) / (maxWidth - minWidth));
 }
+
+// Helper functions to get emojis based on values
+const getDietEmoji = (diet: string) => {
+  const dietMap: { [key: string]: string } = {
+    'Vegetarian': '🌱',
+    'Vegan': '🌍',
+    'Pescatarian': '🐟',
+    'Pescetarian': '🐟',
+    'Keto': '🥓',
+    'Gluten-free': '🌾',
+    'Dairy-free': '🥛',
+    'None': '🍽️'
+  };
+  return dietMap[diet] || '🥗';
+};
+
+const getAllergyEmoji = (allergy: string) => {
+  const allergyMap: { [key: string]: string } = {
+    'Peanuts & Tree nuts': '🥜',
+    'Nut-free': '🥜',
+    'Milk / Dairy': '🥛',
+    'Dairy-free': '🥛',
+    'Eggs': '🥚',
+    'Fish': '🐟',
+    'Shellfish': '🍤',
+    'Wheat': '🌾',
+    'Gluten-free': '🌾',
+    'Soy': '🌱',
+    'Soy-free': '🌱',
+    'None': '🍽️'
+  };
+  return allergyMap[allergy] || '⚠️';
+};
+
+const getCuisineEmoji = (cuisine: string) => {
+  const cuisineMap: { [key: string]: string } = {
+    'Italian': '🇮🇹',
+    'Chinese': '🇨🇳',
+    'Mexican': '🇲🇽',
+    'Indian': '🇮🇳',
+    'Japanese': '🇯🇵',
+    'French': '🇫🇷',
+    'Thai': '🇹🇭',
+    'Greek': '🇬🇷',
+    'American': '🇺🇸',
+    'Spanish': '🇪🇸',
+    'Korean': '🇰🇷',
+    'Any': '🍽️'
+  };
+  return cuisineMap[cuisine] || '🌍';
+};
+
+const getSpiceEmoji = (spice: number) => {
+  const spiceMap: { [key: number]: string } = {
+    0: '😌',
+    1: '😊',
+    2: '🌶️',
+    3: '🥵',
+    4: '🔥',
+    5: '🔥'
+  };
+  return spiceMap[spice] || '🌶️';
+};
+
+const getTimeEmoji = (time: number) => {
+  if (time <= 15) return '⚡';
+  if (time <= 30) return '⏳';
+  if (time <= 45) return '⏰';
+  return '🐌';
+};
+
+const getCalorieEmoji = (calories: number) => {
+  if (calories <= 300) return '📉';
+  if (calories <= 500) return '⚖️';
+  return '📈';
+};
 
 export const CircularTestimonials = ({
   testimonials,
@@ -214,34 +295,51 @@ export const CircularTestimonials = ({
               >
                 {activeTestimonial.designation}
               </p>
-              <motion.p
-                className="quote"
-                style={{ color: colorTestimony, fontSize: fontSizeQuote }}
-              >
-                {activeTestimonial.quote.split(" ").map((word, i) => (
-                  <motion.span
-                    key={i}
-                    initial={{
-                      filter: "blur(10px)",
-                      opacity: 0,
-                      y: 5,
-                    }}
-                    animate={{
-                      filter: "blur(0px)",
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    transition={{
-                      duration: 0.22,
-                      ease: "easeInOut",
-                      delay: 0.025 * i,
-                    }}
-                    style={{ display: "inline-block" }}
-                  >
-                    {word}&nbsp;
-                  </motion.span>
-                ))}
-              </motion.p>
+              {/* Additional Info Grid */}
+              <div className="info-grid">
+                {activeTestimonial.diet && (
+                  <div className="info-item">
+                    <div className="info-emoji">{getDietEmoji(activeTestimonial.diet)}</div>
+                    <div className="info-label">Diet</div>
+                    <div className="info-value">{activeTestimonial.diet}</div>
+                  </div>
+                )}
+                {activeTestimonial.allergy && (
+                  <div className="info-item">
+                    <div className="info-emoji">{getAllergyEmoji(activeTestimonial.allergy)}</div>
+                    <div className="info-label">Allergy</div>
+                    <div className="info-value">{activeTestimonial.allergy}</div>
+                  </div>
+                )}
+                {activeTestimonial.cuisine && (
+                  <div className="info-item">
+                    <div className="info-emoji">{getCuisineEmoji(activeTestimonial.cuisine)}</div>
+                    <div className="info-label">Cuisine</div>
+                    <div className="info-value">{activeTestimonial.cuisine}</div>
+                  </div>
+                )}
+                {activeTestimonial.spice !== undefined && (
+                  <div className="info-item">
+                    <div className="info-emoji">{getSpiceEmoji(activeTestimonial.spice)}</div>
+                    <div className="info-label">Spice</div>
+                    <div className="info-value">{activeTestimonial.spice}/5</div>
+                  </div>
+                )}
+                {activeTestimonial.time && (
+                  <div className="info-item">
+                    <div className="info-emoji">{getTimeEmoji(activeTestimonial.time)}</div>
+                    <div className="info-label">Time</div>
+                    <div className="info-value">{activeTestimonial.time} min</div>
+                  </div>
+                )}
+                {activeTestimonial.calories && (
+                  <div className="info-item">
+                    <div className="info-emoji">{getCalorieEmoji(activeTestimonial.calories)}</div>
+                    <div className="info-label">Calories</div>
+                    <div className="info-value">{activeTestimonial.calories}</div>
+                  </div>
+                )}
+              </div>
             </motion.div>
           </AnimatePresence>
           <div className="arrow-buttons">
@@ -272,7 +370,7 @@ export const CircularTestimonials = ({
           </div>
         </div>
       </div>
-      <style jsx>{`
+      <style>{`
         .testimonial-container {
           width: 100%;
           max-width: 56rem;
@@ -299,7 +397,8 @@ export const CircularTestimonials = ({
         .testimonial-content {
           display: flex;
           flex-direction: column;
-          justify-content: space-between;
+          position: relative;
+          min-height: 400px;
         }
         .name {
           font-weight: bold;
@@ -314,7 +413,10 @@ export const CircularTestimonials = ({
         .arrow-buttons {
           display: flex;
           gap: 1.5rem;
-          padding-top: 3rem;
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          padding-top: 0;
         }
         .arrow-button {
           width: 2.7rem;
@@ -330,12 +432,55 @@ export const CircularTestimonials = ({
         .word {
           display: inline-block;
         }
+        .info-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+          gap: 1rem;
+          margin-top: 2rem;
+          padding: 1.5rem;
+          background: rgba(0, 0, 0, 0.02);
+          border-radius: 1rem;
+          border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .info-item {
+          text-align: center;
+          padding: 0.5rem;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.25rem;
+        }
+        .info-label {
+          font-size: 0.75rem;
+          font-weight: 500;
+          color: #6b7280;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+        .info-emoji {
+          font-size: 2rem;
+          line-height: 1;
+        }
+        .info-value {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #1f2937;
+        }
         @media (min-width: 768px) {
           .testimonial-grid {
             grid-template-columns: 1fr 1fr;
           }
+          .testimonial-content {
+            min-height: 500px;
+          }
           .arrow-buttons {
+            position: absolute;
+            bottom: 0;
+            left: 0;
             padding-top: 0;
+          }
+          .info-grid {
+            grid-template-columns: repeat(3, 1fr);
           }
         }
       `}</style>
