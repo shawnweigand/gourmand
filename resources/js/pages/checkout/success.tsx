@@ -2,7 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { CheckCircle, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { home } from '@/routes';
+import { route } from 'ziggy-js';
 
 export default function CheckoutSuccess() {
     return (

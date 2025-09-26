@@ -1,8 +1,8 @@
-import { destroy } from '@/actions/App/Http/Controllers/Settings/ProfileController.ts';
 import HeadingSmall from '@/components/heading-small';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Form } from '@inertiajs/react';
+import { route } from 'ziggy-js';
 
 export default function DeleteUser() {
     return (
@@ -25,7 +25,8 @@ export default function DeleteUser() {
                             like to permanently delete your account.
                         </DialogDescription>
                         <Form
-                            {...destroy.form()}
+                            action={route('settings.profile.destroy')}
+                            method="delete"
                             options={{
                                 preserveScroll: true,
                             }}

@@ -1,4 +1,3 @@
-import { update } from '@/actions/App/Http/Controllers/Settings/ProfileController.ts';
 import DeleteUser from '@/components/delete-user';
 import HeadingSmall from '@/components/heading-small';
 import InputError from '@/components/input-error';
@@ -7,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AppLayout from '@/layouts/app-layout';
 import SettingsLayout from '@/layouts/settings/layout';
-import { edit } from '@/routes/profile';
+import { route } from 'ziggy-js';
 import { type BreadcrumbItem, type SharedData } from '@/types';
 import { Transition } from '@headlessui/react';
 import { Form, Head, usePage } from '@inertiajs/react';
@@ -15,7 +14,7 @@ import { Form, Head, usePage } from '@inertiajs/react';
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Profile settings',
-        href: edit().url,
+        href: route('settings.profile.edit'),
     },
 ];
 
@@ -31,7 +30,8 @@ export default function Profile() {
                     <HeadingSmall title="Profile information" description="Update your name and email address" />
 
                     <Form
-                        {...update.form()}
+                        action={route('settings.profile.update')}
+                        method="patch"
                         options={{
                             preserveScroll: true,
                         }}
