@@ -268,12 +268,12 @@ export function DesignAgency() {
               <>
                 <h1 className="text-6xl font-semibold text-foreground dark:text-white">
                   No more {" "}
-                  <i className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
+                  <i className="text-primary">
                     what should I make... {""}
                   </i>
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl mx-auto mt-6">
-                  Get personalized recipes generated in <i><u>minutes</u></i>.
+                  Recieve personalized recipes, easy-to-folow instructions, and fresh ingredients in <i><u>minutes</u></i>.
                 </p>
                 {showSuccess ? (
                   <motion.div
@@ -378,7 +378,7 @@ export function DesignAgency() {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
                 >
-                  Only have 15 min? Dietary restrictions? Spice lover? We've got you covered with recipes that are tailored to your tast.
+                  Only have 15 min? Dietary restrictions? Spice lover? We've got you covered with recipes that are tailored to your taste.
                 </motion.p>
               </div>
             </div>
@@ -434,7 +434,7 @@ export function DesignAgency() {
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
                 >
-                  Limitless meals created for you in <i><u>minutes</u></i>.
+                  Limitless meals curated for you in <i><u>minutes</u></i>.
                 </motion.p>
               </div>
             </div>
@@ -543,14 +543,14 @@ export function DesignAgency() {
                 {
                   step: 1,
                   title: "Choose Your Preferences",
-                  description: "Unique and delicious meals based on how you like to eat.",
+                  description: "Unique and delicious meals based on how you like to eat. Just fill in your preferences and we'll take care of the rest.",
                   image: "/images/landing-page/steps/allergies.png",
                   category: "Step 1"
                 },
                 {
                   step: 2,
                   title: "Shop Your Ingredients",
-                  description: "Shopping takes too long? Checkout the exact ingredients you need with our Instacart integration, all in one place.",
+                  description: "Recipe portion too small? Don't want to shop groceries? Add additional ingredients to your cart and checkout the exact ingredients you need with our Instacart integration, all in one place.",
                   image: "/images/landing-page/steps/ingredients.png",
                   category: "Step 2"
                 },
