@@ -1,4 +1,4 @@
-import { dashboard, login } from '@/routes';
+import { home, login } from '@/routes';
 import { type SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
 
