@@ -13,7 +13,7 @@ serviceAccount:
   imagePullSecret: docker-registry-secret
 
 ingress:
-  host: thegourmand.com
+  host: gourmand.food
   tls: true
   externalPort: 80
   internalPort: 8080
