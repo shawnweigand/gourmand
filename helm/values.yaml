@@ -1,0 +1,36 @@
+deployment:
+  replicas: 1
+  image:
+    repository: shawnweigand/prod
+    tag: gourmand
+  probes:
+    enabled: true
+  registry:
+    imagePullSecret: docker-registry-secret
+
+serviceAccount:
+  name: docker-registry-serviceaccount
+  imagePullSecret: docker-registry-secret
+
+ingress:
+  host: thegourmand.com
+  tls: true
+  externalPort: 80
+  internalPort: 8080
+
+issuer:
+  email: weigandshawn@gmail.com
+  server: https://acme-v02.api.letsencrypt.org/directory
+
+pdb:
+  minAvailable: 1
+
+config:
+  APP_NAME: "Gourmand"
+  VITE_APP_NAME: "Gourmand"
+  APP_URL: https://gourmand.food
+  APP_ENV: production
+  DB_CONNECTION: sqlsrv
+  DB_PORT: 1433
+  SESSION_DRIVER: cookie
+  WORKOS_REDIRECT_URL: https://gourmand.food/authenticate
