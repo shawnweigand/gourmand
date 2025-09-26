@@ -399,7 +399,7 @@ export const CircularTestimonials = ({
           flex-direction: column;
           position: relative;
           min-height: 400px;
-          margin-bottom: 4rem;
+          margin-bottom: 6rem;
         }
         .name {
           font-weight: bold;
@@ -415,7 +415,7 @@ export const CircularTestimonials = ({
           display: flex;
           gap: 1.5rem;
           position: absolute;
-          bottom: -3rem;
+          bottom: -5rem;
           left: 0;
           padding-top: 0;
         }
