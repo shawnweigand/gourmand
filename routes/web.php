@@ -34,7 +34,9 @@ Route::middleware([
     ValidateSessionWithWorkOS::class,
 ])->group(function () {
     Route::get('kitchen', function () {
-        return Inertia::render('kitchen');
+        return Inertia::render('kitchen', [
+            'preferences' => \App\PreferencesData::fromArray(Auth::user()->preferences),
+        ]);
     })->name('kitchen');
 
     Route::get('menu', function () {

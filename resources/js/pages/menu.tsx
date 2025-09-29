@@ -33,7 +33,7 @@ export default function Menu({ preferences }: MenuProps) {
             <div className="flex h-full flex-1 flex-col overflow-x-auto">
                 <Globe3D preferences={preferences} />
                 <div className="rounded-xl p-4">
-                    {/* Menu content cleared */}
+                    {/* Menu content */}
                 </div>
             </div>
         </AppLayout>

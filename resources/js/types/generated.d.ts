@@ -53,5 +53,16 @@ email: string;
 avatar: string | null;
 credits: number;
 email_verified_at: string | null;
+preferences: App.Data.PreferencesData | null;
+};
+export type PreferencesData = {
+diet: Array<string> | null;
+allergies: Array<string> | null;
+cuisine: string | null;
+spice: string | null;
+calorie: string | null;
+time: string | null;
+serving: string | null;
+mealType: string | null;
 };
 }
