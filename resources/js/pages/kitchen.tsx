@@ -1,8 +1,11 @@
 import { Button } from '@/components/ui/button';
 import { Button8 } from '@/components/ui/button-8';
+import { WarpDialog, WarpDialogContent, WarpDialogTrigger } from '@/components/ui/warp-dialog';
+import { CountAnimation } from '@/components/ui/count-animation';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router } from '@inertiajs/react';
+import { Sparkles, Plus } from 'lucide-react';
 
 // Define the types locally since the generated types aren't working properly
 interface PreferencesData {
@@ -25,9 +28,10 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 interface KitchenPageProps {
     preferences: PreferencesData;
+    userCredits: number;
 }
 
-export default function Kitchen({ preferences }: KitchenPageProps) {
+export default function Kitchen({ preferences, userCredits }: KitchenPageProps) {
     // Helper functions to get emojis based on values (same as circular testimonials)
     const getDietEmoji = (diet: string) => {
         const dietMap: { [key: string]: string } = {
@@ -195,10 +199,65 @@ export default function Kitchen({ preferences }: KitchenPageProps) {
 
                 {/* Generate Recipe Button */}
                 <div className="flex justify-center mb-10">
-                    <Button8
-                        text="Generate Recipe"
-                        className="my-0"
-                    />
+                    <WarpDialog>
+                        <WarpDialogTrigger asChild>
+                            <Button8
+                                text="Generate Recipe"
+                                className="my-0"
+                            />
+                        </WarpDialogTrigger>
+                        <WarpDialogContent>
+                            <div className="bg-white dark:bg-zinc-900 rounded-2xl p-10 shadow-2xl border border-zinc-200 dark:border-zinc-700 max-w-lg mx-4">
+                                <div className="text-center">
+                                    <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <Sparkles className="w-10 h-10 text-white" />
+                                    </div>
+                                    <h2 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100 mb-3">
+                                        Welcome to <span className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">Sous Chef</span>
+                                    </h2>
+                                    <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed">
+                                        Your AI cooking assistant is ready to help you create a personalized recipe!
+                                    </p>
+                                    <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-6">
+                                        <div className="flex items-center justify-between mb-3">
+                                            <div className="flex items-center gap-2">
+                                                <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+                                                    <span className="text-white text-sm font-bold">💎</span>
+                                                </div>
+                                                <span className="text-base font-medium text-blue-900 dark:text-blue-100">
+                                                    You have <CountAnimation number={userCredits} className="inline-block font-bold text-blue-600 dark:text-blue-400 text-xl" /> credits remaining
+                                                </span>
+                                            </div>
+                                            <div className="text-sm text-blue-700 dark:text-blue-300 font-medium">
+                                                This will use 1 credit
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="flex gap-4 justify-center">
+                                        <Button
+                                            variant="default"
+                                            className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-8 py-3 text-lg"
+                                            onClick={() => {
+                                                // TODO: Implement recipe generation functionality
+                                                console.log('Generate recipe clicked');
+                                            }}
+                                        >
+                                            Generate Recipe
+                                        </Button>
+                                        <Button
+                                            className="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 text-lg"
+                                            onClick={() => {
+                                                router.visit(route('credits'));
+                                            }}
+                                        >
+                                            <Plus size={16} className="ml-2" />
+                                            Add Credits
+                                        </Button>
+                                    </div>
+                                </div>
+                            </div>
+                        </WarpDialogContent>
+                    </WarpDialog>
                 </div>
 
                 <div className="preferences-header mb-4 text-center">

@@ -1,6 +1,6 @@
 "use client";
 
-import { Link, useForm } from "@inertiajs/react";
+import { Link, useForm, router } from "@inertiajs/react";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 
@@ -56,9 +56,13 @@ export default function Globe3D({ preferences }: HeroProps) {
   // Initialize form with existing preferences
   useEffect(() => {
     if (preferences && !isPreferencesEmpty(preferences)) {
+      // Filter out "None" values when setting form data
+      const dietValues = preferences.diet?.filter(diet => diet !== 'None') || [];
+      const allergyValues = preferences.allergies?.filter(allergy => allergy !== 'None') || [];
+
       setData({
-        diet: preferences.diet || [],
-        allergies: preferences.allergies || [],
+        diet: dietValues,
+        allergies: allergyValues,
         cuisine: preferences.cuisine || '',
         spice: preferences.spice || '',
         calorie: preferences.calorie || '',
@@ -67,18 +71,22 @@ export default function Globe3D({ preferences }: HeroProps) {
         mealType: preferences.mealType || '',
       });
 
-      // Set selected states based on preferences
+      // Set selected states based on preferences (excluding "None" values)
       if (preferences.diet) {
-        const dietIndices = preferences.diet.map((dietName: string) =>
-          dietTypes.findIndex(diet => diet.name === dietName)
-        ).filter((index: number) => index !== -1);
+        const dietIndices = preferences.diet
+          .filter(diet => diet !== 'None')
+          .map((dietName: string) =>
+            dietTypes.findIndex(diet => diet.name === dietName)
+          ).filter((index: number) => index !== -1);
         setSelectedDiet(dietIndices);
       }
 
       if (preferences.allergies) {
-        const allergyIndices = preferences.allergies.map((allergyName: string) =>
-          allergies.findIndex(allergy => allergy.name === allergyName)
-        ).filter((index: number) => index !== -1);
+        const allergyIndices = preferences.allergies
+          .filter(allergy => allergy !== 'None')
+          .map((allergyName: string) =>
+            allergies.findIndex(allergy => allergy.name === allergyName)
+          ).filter((index: number) => index !== -1);
         setSelectedAllergy(allergyIndices);
       }
 
@@ -214,24 +222,27 @@ export default function Globe3D({ preferences }: HeroProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Console log the form data for debugging
-    console.log('Form Data:', {
-      diet: data.diet,
-      allergies: data.allergies,
+    // Prepare form data with "None" for empty arrays
+    const formData = {
+      diet: data.diet.length > 0 ? data.diet : ['None'],
+      allergies: data.allergies.length > 0 ? data.allergies : ['None'],
       cuisine: data.cuisine,
       spice: data.spice,
       calorie: data.calorie,
       time: data.time,
       serving: data.serving,
       mealType: data.mealType,
-    });
+    };
 
-    // Submit to the controller
-    post('/preferences/save', {
+    // Console log the form data for debugging
+    console.log('Form Data:', formData);
+
+    // Submit using router.post with the prepared data
+    router.post('/preferences/save', formData, {
       onSuccess: () => {
         console.log('Preferences saved successfully!');
       },
-      onError: (errors) => {
+      onError: (errors: any) => {
         console.error('Error saving preferences:', errors);
       }
     });
