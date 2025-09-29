@@ -269,7 +269,7 @@ export function DesignAgency() {
                 <h1 className="text-6xl font-semibold text-foreground dark:text-white">
                   No more {" "}
                   <i className="text-primary">
-                    what should I make... {""}
+                    "what should I make?" {""}
                   </i>
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl mx-auto mt-6">

@@ -1,9 +1,12 @@
 <?php
 
 use App\Data\RecipeData;
+use App\Data\UserData;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\EmailSubmissionController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\SaveUserPreferencesController;
+use App\PreferencesData;
 use App\Models\Recipe;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -22,50 +25,53 @@ Route::get('/', function () {
 // Email submission route
 Route::post('/email/submit', EmailSubmissionController::class)->name('email.submit');
 
+// User preferences route
+Route::post('/preferences/save', SaveUserPreferencesController::class)->name('preferences.save')->middleware('auth');
+
 // WorkOS
-// Route::middleware([
-//     'auth',
-//     ValidateSessionWithWorkOS::class,
-// ])->group(function () {
-//     Route::get('menu', function () {
-//         $recipes = Recipe::all();
-//         /** @var User $user */
-//         $user = Auth::user();
-//         $userSavedRecipeSlugs = $user->recipes()->wherePivot('saved', true)->pluck('slug')->toArray();
+Route::middleware([
+    'auth',
+    ValidateSessionWithWorkOS::class,
+])->group(function () {
+    Route::get('kitchen', function () {
+        return Inertia::render('kitchen');
+    })->name('kitchen');
 
-//         return Inertia::render('menu', [
-//             'recipes' => fn () => RecipeData::collect($recipes),
-//             'userSavedRecipeSlugs' => $userSavedRecipeSlugs,
-//         ]);
-//     })->name('menu');
+    Route::get('menu', function () {
+        /** @var User $user */
+        $user = Auth::user();
+        return Inertia::render('menu', [
+            'preferences' => PreferencesData::fromArray($user->preferences),
+        ]);
+    })->name('menu');
 
-//     Route::get('credits', function () {
-//         return Inertia::render('credits');
-//     })->name('credits');
+    Route::get('credits', function () {
+        return Inertia::render('credits');
+    })->name('credits');
 
-//     Route::get('cookbook', function () {
-//         /** @var User $user */
-//         $user = Auth::user();
-//         $allRecipes = $user->recipes()->get();
-//         $userSavedRecipeSlugs = $user->recipes()->wherePivot('saved', true)->pluck('slug')->toArray();
+    Route::get('cookbook', function () {
+        /** @var User $user */
+        $user = Auth::user();
+        $allRecipes = $user->recipes()->get();
+        $userSavedRecipeSlugs = $user->recipes()->wherePivot('saved', true)->pluck('slug')->toArray();
 
-//         return Inertia::render('cookbook', [
-//             'allRecipes' => fn () => RecipeData::collect($allRecipes),
-//             'userSavedRecipeSlugs' => $userSavedRecipeSlugs,
-//         ]);
-//     })->name('cookbook');
-// });
+        return Inertia::render('cookbook', [
+            'allRecipes' => fn () => RecipeData::collect($allRecipes),
+            'userSavedRecipeSlugs' => $userSavedRecipeSlugs,
+        ]);
+    })->name('cookbook');
+});
 
 // Recipe routes
-// Route::resource('recipes', RecipeController::class);
-// Route::get('/recipes/{recipe}/instructions/{instruction}', [RecipeController::class, 'instruction'])->name('recipes.instruction');
-// Route::post('/recipes/{recipe}/toggle-save', [RecipeController::class, 'toggleSave'])->name('recipes.toggle-save')->middleware('auth');
+Route::resource('recipes', RecipeController::class);
+Route::get('/recipes/{recipe}/instructions/{instruction}', [RecipeController::class, 'instruction'])->name('recipes.instruction');
+Route::post('/recipes/{recipe}/toggle-save', [RecipeController::class, 'toggleSave'])->name('recipes.toggle-save')->middleware('auth');
 
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products
-// Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');
-// Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout-success');
-// Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout-cancel');
+Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');
+Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout-success');
+Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout-cancel');
 
 // Socialite [https://laravel.com/docs/12.x/socialite#routing]
 // Other providers: https://socialiteproviders.com/
@@ -73,25 +79,25 @@ Route::post('/email/submit', EmailSubmissionController::class)->name('email.subm
 //     return Socialite::driver('github')->redirect();
 // });
 
-// Route::get('/auth/callback', function () {
-//     // replace socialite with driver
-//     $socialiteUser = Socialite::driver('github')->user();
-//
-//     $user = User::updateOrCreate([
-//         'socialite_id' => $socialiteUser->id,
-//     ], [
-//         'name' => $socialiteUser->name,
-//         'email' => $socialiteUser->email,
-//         'token' => $socialiteUser->token,
-//         'refresh_token' => $socialiteUser->refreshToken,
-//         'expires_in' => $socialiteUser->expiresIn,
-//         // 'avatar' => $socialiteUser->getAvatar(),
-//     ]);
+Route::get('/auth/callback', function () {
+    // replace socialite with driver
+    $socialiteUser = Socialite::driver('github')->user();
 
-//     Auth::login($user);
+    $user = User::updateOrCreate([
+        'socialite_id' => $socialiteUser->id,
+    ], [
+        'name' => $socialiteUser->name,
+        'email' => $socialiteUser->email,
+        'token' => $socialiteUser->token,
+        'refresh_token' => $socialiteUser->refreshToken,
+        'expires_in' => $socialiteUser->expiresIn,
+        // 'avatar' => $socialiteUser->getAvatar(),
+    ]);
 
-//     return redirect('/dashboard');
-// });
+    Auth::login($user);
 
-// require __DIR__.'/settings.php';
-// require __DIR__.'/auth.php';
+    return redirect('/dashboard');
+});
+
+require __DIR__.'/settings.php';
+require __DIR__.'/auth.php';

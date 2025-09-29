@@ -3,6 +3,7 @@
 namespace App\Data;
 
 use App\Models\User;
+use App\PreferencesData;
 use Carbon\Carbon;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -17,6 +18,7 @@ class UserData extends Data
         public ?string $avatar,
         public int $credits,
         public ?Carbon $email_verified_at,
+        public ?PreferencesData $preferences,
     ) {}
 
     /**
@@ -31,6 +33,7 @@ class UserData extends Data
             avatar: $user->avatar,
             credits: $user->credits,
             email_verified_at: $user->email_verified_at,
+            preferences: PreferencesData::fromArray($user->preferences),
         );
     }
 }

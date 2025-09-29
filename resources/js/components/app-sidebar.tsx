@@ -5,10 +5,15 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, Sid
 import { route } from 'ziggy-js';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, Gem, Folder, NotebookText, Bookmark } from 'lucide-react';
+import { BookOpen, Gem, Folder, NotebookText, Bookmark, ChefHat } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
+    {
+        title: 'Kitchen',
+        href: '/kitchen',
+        icon: ChefHat,
+    },
     {
         title: 'Menu',
         href: '/menu',

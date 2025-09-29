@@ -26,6 +26,7 @@ class User extends Authenticatable
         'workos_id',
         'avatar',
         'credits',
+        'preferences',
     ];
 
     /**
@@ -49,6 +50,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'credits' => 'integer',
+            'preferences' => 'array',
         ];
     }
 
