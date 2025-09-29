@@ -6,7 +6,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\EmailSubmissionController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\SaveUserPreferencesController;
-use App\PreferencesData;
+use App\Data\PreferencesData;
 use App\Models\Recipe;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -34,10 +34,18 @@ Route::middleware([
     ValidateSessionWithWorkOS::class,
 ])->group(function () {
     Route::get('kitchen', function () {
+        $user = Auth::user();
         return Inertia::render('kitchen', [
-            'preferences' => \App\PreferencesData::fromArray(Auth::user()->preferences),
+            'preferences' => PreferencesData::fromArray($user->preferences),
+            'userCredits' => $user->credits
         ]);
     })->name('kitchen');
+
+    Route::get('kitchen/builder', function () {
+        return Inertia::render('kitchen/builder', [
+            'preferences' => PreferencesData::fromArray(Auth::user()->preferences),
+        ]);
+    })->name('kitchen.builder');
 
     Route::get('menu', function () {
         /** @var User $user */

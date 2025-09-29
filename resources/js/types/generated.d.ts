@@ -21,6 +21,16 @@ protein: number;
 carbs: number;
 fat: number;
 };
+export type PreferencesData = {
+diet: Array<any> | null;
+allergies: Array<any> | null;
+cuisine: string | null;
+spice: string | null;
+calorie: string | null;
+time: string | null;
+serving: string | null;
+mealType: string | null;
+};
 export type RecipeData = {
 slug: string;
 source_type: string | null;
@@ -53,16 +63,6 @@ email: string;
 avatar: string | null;
 credits: number;
 email_verified_at: string | null;
-preferences: App.Data.PreferencesData | null;
-};
-export type PreferencesData = {
-diet: Array<string> | null;
-allergies: Array<string> | null;
-cuisine: string | null;
-spice: string | null;
-calorie: string | null;
-time: string | null;
-serving: string | null;
-mealType: string | null;
+preferences: any | null;
 };
 }

@@ -11,19 +11,8 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-interface PreferencesData {
-    diet?: string[];
-    allergies?: string[];
-    cuisine?: string;
-    spice?: string;
-    calorie?: string;
-    time?: string;
-    serving?: string;
-    mealType?: string;
-}
-
 interface MenuProps {
-    preferences: PreferencesData;
+    preferences: App.Data.PreferencesData;
 }
 
 export default function Menu({ preferences }: MenuProps) {

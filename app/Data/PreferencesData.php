@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Data;
 
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;

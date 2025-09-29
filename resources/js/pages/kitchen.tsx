@@ -7,18 +7,6 @@ import { type BreadcrumbItem } from '@/types';
 import { Head, router } from '@inertiajs/react';
 import { Sparkles, Plus } from 'lucide-react';
 
-// Define the types locally since the generated types aren't working properly
-interface PreferencesData {
-    diet: string[] | null;
-    allergies: string[] | null;
-    cuisine: string | null;
-    spice: string | null;
-    calorie: string | null;
-    time: string | null;
-    serving: string | null;
-    mealType: string | null;
-}
-
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Kitchen',
@@ -27,7 +15,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 interface KitchenPageProps {
-    preferences: PreferencesData;
+    preferences: App.Data.PreferencesData;
     userCredits: number;
 }
 
@@ -238,8 +226,7 @@ export default function Kitchen({ preferences, userCredits }: KitchenPageProps) 
                                             variant="default"
                                             className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-8 py-3 text-lg"
                                             onClick={() => {
-                                                // TODO: Implement recipe generation functionality
-                                                console.log('Generate recipe clicked');
+                                                router.visit(route('kitchen.builder'));
                                             }}
                                         >
                                             Generate Recipe

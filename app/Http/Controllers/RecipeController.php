@@ -23,7 +23,7 @@ class RecipeController extends Controller
 
         return Inertia::render('recipes/show', [
             'recipe' => RecipeData::from($recipe),
-            'userCredits' => Auth::check() && $user ? $user->credits : 10,
+            'userCredits' => Auth::check() && $user ? $user->credits : 0,
             'userSavedRecipeSlugs' => $userSavedRecipeSlugs,
         ]);
     }

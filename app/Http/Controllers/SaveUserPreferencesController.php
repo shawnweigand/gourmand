@@ -57,6 +57,6 @@ class SaveUserPreferencesController extends Controller
             ->where('id', $user->id)
             ->update(['preferences' => json_encode($preferences)]);
 
-        return redirect()->route('kitchen');
+        return back()->with('success', 'Your preferences have been saved successfully!');
     }
 }

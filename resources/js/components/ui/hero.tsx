@@ -4,19 +4,8 @@ import { Link, useForm, router } from "@inertiajs/react";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 
-interface PreferencesData {
-  diet?: string[];
-  allergies?: string[];
-  cuisine?: string;
-  spice?: string;
-  calorie?: string;
-  time?: string;
-  serving?: string;
-  mealType?: string;
-}
-
 interface HeroProps {
-  preferences?: PreferencesData;
+  preferences?: App.Data.PreferencesData;
 }
 
 export default function Globe3D({ preferences }: HeroProps) {
@@ -41,7 +30,7 @@ export default function Globe3D({ preferences }: HeroProps) {
   });
 
   // Helper function to check if preferences are empty
-  const isPreferencesEmpty = (prefs: PreferencesData | undefined): boolean => {
+  const isPreferencesEmpty = (prefs: App.Data.PreferencesData | undefined): boolean => {
     if (!prefs) return true;
     return !prefs.diet?.length &&
            !prefs.allergies?.length &&
