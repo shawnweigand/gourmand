@@ -47,7 +47,7 @@ Route::middleware([
 
     Route::get('kitchen/builder', function () {
         return Inertia::render('kitchen/builder', [
-            'preferences' => PreferencesData::fromArray(Auth::user()->preferences),
+            'preferences' => fn () => PreferencesData::fromArray(Auth::user()->preferences),
         ]);
     })->name('kitchen.builder');
 
