@@ -1,16 +1,14 @@
 <?php
 
+use App\Data\PreferencesData;
 use App\Data\RecipeData;
-use App\Data\UserData;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\EmailSubmissionController;
 use App\Http\Controllers\KitchenBuilderController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\SaveUserPreferencesController;
-use App\Data\PreferencesData;
 use App\Models\Recipe;
 use App\Models\User;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -36,14 +34,19 @@ Route::middleware([
 ])->group(function () {
     Route::get('kitchen', function () {
         $user = Auth::user();
+
         // if (!is_null($user->builder)) {
         //     return redirect()->route('kitchen.builder');
         // }
         return Inertia::render('kitchen', [
             // 'preferences' => PreferencesData::fromArray($user->preferences),
-            'userCredits' => $user->credits
+            'userCredits' => $user->credits,
         ]);
     })->name('kitchen');
+
+    Route::get('kitchen/draft', function () {
+        return Inertia::render('kitchen/draft');
+    })->name('kitchen.draft');
 
     // Route::get('kitchen/builder', function () {
     //     $user = Auth::user();
@@ -86,7 +89,6 @@ Route::middleware([
 Route::resource('recipes', RecipeController::class);
 Route::get('/recipes/{recipe}/instructions/{instruction}', [RecipeController::class, 'instruction'])->name('recipes.instruction');
 Route::post('/recipes/{recipe}/toggle-save', [RecipeController::class, 'toggleSave'])->name('recipes.toggle-save')->middleware('auth');
-
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products
 Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');

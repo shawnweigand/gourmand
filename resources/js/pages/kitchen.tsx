@@ -201,8 +201,7 @@ export default function Kitchen({ userCredits }: KitchenPageProps) {
                         variant="outline"
                         className="px-6 py-3 text-base"
                         onClick={() => {
-                            // TODO: Implement write recipe functionality
-                            console.log('Write Recipe clicked');
+                            router.visit(route('kitchen.draft'));
                         }}
                     >
                         Write Recipe
