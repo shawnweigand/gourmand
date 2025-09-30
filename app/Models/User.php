@@ -27,6 +27,7 @@ class User extends Authenticatable
         'avatar',
         'credits',
         'preferences',
+        'builder',
     ];
 
     /**
@@ -51,6 +52,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'credits' => 'integer',
             'preferences' => 'array',
+            'builder' => 'array',
         ];
     }
 
