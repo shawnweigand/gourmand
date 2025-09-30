@@ -15,11 +15,11 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 interface KitchenPageProps {
-    preferences: App.Data.PreferencesData;
+    // preferences: App.Data.PreferencesData;
     userCredits: number;
 }
 
-export default function Kitchen({ preferences, userCredits }: KitchenPageProps) {
+export default function Kitchen({ userCredits }: KitchenPageProps) {
     // Helper functions to get emojis based on values (same as circular testimonials)
     const getDietEmoji = (diet: string) => {
         const dietMap: { [key: string]: string } = {
@@ -102,67 +102,67 @@ export default function Kitchen({ preferences, userCredits }: KitchenPageProps) 
     // Build kitchen stats from user preferences
     const kitchenStats = [];
 
-    // Add all diet types
-    if (preferences?.diet && preferences.diet.length > 0) {
-        preferences.diet.forEach((diet) => {
-            kitchenStats.push({
-                emoji: getDietEmoji(diet),
-                label: 'Diet',
-                value: diet,
-            });
-        });
-    }
+    // // Add all diet types
+    // if (preferences?.diet && preferences.diet.length > 0) {
+    //     preferences.diet.forEach((diet) => {
+    //         kitchenStats.push({
+    //             emoji: getDietEmoji(diet),
+    //             label: 'Diet',
+    //             value: diet,
+    //         });
+    //     });
+    // }
 
-    // Add all allergies
-    if (preferences?.allergies && preferences.allergies.length > 0) {
-        preferences.allergies.forEach((allergy) => {
-            kitchenStats.push({
-                emoji: getAllergyEmoji(allergy),
-                label: 'Allergy',
-                value: allergy,
-            });
-        });
-    }
+    // // Add all allergies
+    // if (preferences?.allergies && preferences.allergies.length > 0) {
+    //     preferences.allergies.forEach((allergy) => {
+    //         kitchenStats.push({
+    //             emoji: getAllergyEmoji(allergy),
+    //             label: 'Allergy',
+    //             value: allergy,
+    //         });
+    //     });
+    // }
 
-    if (preferences?.cuisine) {
-        kitchenStats.push({
-            emoji: getCuisineEmoji(preferences.cuisine),
-            label: 'Cuisine',
-            value: preferences.cuisine,
-        });
-    }
+    // if (preferences?.cuisine) {
+    //     kitchenStats.push({
+    //         emoji: getCuisineEmoji(preferences.cuisine),
+    //         label: 'Cuisine',
+    //         value: preferences.cuisine,
+    //     });
+    // }
 
-    if (preferences?.spice) {
-        kitchenStats.push({
-            emoji: getSpiceEmoji(preferences.spice),
-            label: 'Spice',
-            value: preferences.spice,
-        });
-    }
+    // if (preferences?.spice) {
+    //     kitchenStats.push({
+    //         emoji: getSpiceEmoji(preferences.spice),
+    //         label: 'Spice',
+    //         value: preferences.spice,
+    //     });
+    // }
 
-    if (preferences?.time) {
-        kitchenStats.push({
-            emoji: getTimeEmoji(preferences.time),
-            label: 'Time',
-            value: preferences.time,
-        });
-    }
+    // if (preferences?.time) {
+    //     kitchenStats.push({
+    //         emoji: getTimeEmoji(preferences.time),
+    //         label: 'Time',
+    //         value: preferences.time,
+    //     });
+    // }
 
-    if (preferences?.calorie) {
-        kitchenStats.push({
-            emoji: getCalorieEmoji(preferences.calorie),
-            label: 'Calories',
-            value: preferences.calorie,
-        });
-    }
+    // if (preferences?.calorie) {
+    //     kitchenStats.push({
+    //         emoji: getCalorieEmoji(preferences.calorie),
+    //         label: 'Calories',
+    //         value: preferences.calorie,
+    //     });
+    // }
 
-    if (preferences?.serving) {
-        kitchenStats.push({
-            emoji: '👥',
-            label: 'Serving',
-            value: preferences.serving,
-        });
-    }
+    // if (preferences?.serving) {
+    //     kitchenStats.push({
+    //         emoji: '👥',
+    //         label: 'Serving',
+    //         value: preferences.serving,
+    //     });
+    // }
 
     // If no preferences are set, show default message
     if (kitchenStats.length === 0) {
@@ -187,7 +187,7 @@ export default function Kitchen({ preferences, userCredits }: KitchenPageProps) 
 
                 {/* Recipe Action Buttons */}
                 <div className="flex justify-center gap-4 mb-6">
-                    <Button
+                    {/* <Button
                         variant="outline"
                         className="px-6 py-3 text-base"
                         onClick={() => {
@@ -196,7 +196,7 @@ export default function Kitchen({ preferences, userCredits }: KitchenPageProps) 
                         }}
                     >
                         Extract Recipe
-                    </Button>
+                    </Button> */}
                     <Button
                         variant="outline"
                         className="px-6 py-3 text-base"
@@ -210,7 +210,7 @@ export default function Kitchen({ preferences, userCredits }: KitchenPageProps) 
                 </div>
 
                 {/* Generate Recipe Button */}
-                <div className="flex justify-center mb-10">
+                {/* <div className="flex justify-center mb-10">
                     <WarpDialog>
                         <WarpDialogTrigger asChild>
                             <Button8
@@ -269,9 +269,9 @@ export default function Kitchen({ preferences, userCredits }: KitchenPageProps) 
                             </div>
                         </WarpDialogContent>
                     </WarpDialog>
-                </div>
+                </div> */}
 
-                <div className="preferences-header mb-4 text-center">
+                {/* <div className="preferences-header mb-4 text-center">
                     <h2 className="preferences-title text-2xl font-bold">Your Preferences</h2>
                 </div>
                 <div className="kitchen-content">
@@ -287,7 +287,7 @@ export default function Kitchen({ preferences, userCredits }: KitchenPageProps) 
                 </div>
                 <div className="flex justify-center my-6">
                     <Button onClick={() => router.visit(route('menu'))} variant="outline" size="sm">Modify Preferences</Button>
-                </div>
+                </div> */}
             </div>
 
             <style>{`

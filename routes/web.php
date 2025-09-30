@@ -36,34 +36,34 @@ Route::middleware([
 ])->group(function () {
     Route::get('kitchen', function () {
         $user = Auth::user();
-        if (!is_null($user->builder)) {
-            return redirect()->route('kitchen.builder');
-        }
+        // if (!is_null($user->builder)) {
+        //     return redirect()->route('kitchen.builder');
+        // }
         return Inertia::render('kitchen', [
-            'preferences' => PreferencesData::fromArray($user->preferences),
+            // 'preferences' => PreferencesData::fromArray($user->preferences),
             'userCredits' => $user->credits
         ]);
     })->name('kitchen');
 
-    Route::get('kitchen/builder', function () {
-        $user = Auth::user();
-        if (is_null($user->builder)) {
-            return redirect()->route('kitchen');
-        }
-        return Inertia::render('kitchen/builder', [
-            'preferences' => fn () => PreferencesData::fromArray(Auth::user()->preferences),
-        ]);
-    })->name('kitchen.builder');
+    // Route::get('kitchen/builder', function () {
+    //     $user = Auth::user();
+    //     if (is_null($user->builder)) {
+    //         return redirect()->route('kitchen');
+    //     }
+    //     return Inertia::render('kitchen/builder', [
+    //         'preferences' => fn () => PreferencesData::fromArray(Auth::user()->preferences),
+    //     ]);
+    // })->name('kitchen.builder');
 
-    Route::post('kitchen/builder/initialize', KitchenBuilderController::class)->name('kitchen.builder.initialize');
+    // Route::post('kitchen/builder/initialize', KitchenBuilderController::class)->name('kitchen.builder.initialize');
 
-    Route::get('menu', function () {
-        /** @var User $user */
-        $user = Auth::user();
-        return Inertia::render('menu', [
-            'preferences' => PreferencesData::fromArray($user->preferences),
-        ]);
-    })->name('menu');
+    // Route::get('menu', function () {
+    //     /** @var User $user */
+    //     $user = Auth::user();
+    //     return Inertia::render('menu', [
+    //         'preferences' => PreferencesData::fromArray($user->preferences),
+    //     ]);
+    // })->name('menu');
 
     Route::get('credits', function () {
         return Inertia::render('credits');

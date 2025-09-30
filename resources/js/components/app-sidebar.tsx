@@ -14,11 +14,11 @@ const mainNavItems: NavItem[] = [
         href: '/kitchen',
         icon: ChefHat,
     },
-    {
-        title: 'Menu',
-        href: '/menu',
-        icon: NotebookText,
-    },
+    // {
+    //     title: 'Menu',
+    //     href: '/menu',
+    //     icon: NotebookText,
+    // },
     {
         title: 'Your Cookbook',
         href: '/cookbook',
