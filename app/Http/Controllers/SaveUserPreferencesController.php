@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Inertia\Inertia;
 
 class SaveUserPreferencesController extends Controller
 {
@@ -29,7 +28,7 @@ class SaveUserPreferencesController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        if (!$user) {
+        if (! $user) {
             return back()->withErrors(['auth' => 'You must be logged in to save preferences.']);
         }
 
@@ -45,15 +44,15 @@ class SaveUserPreferencesController extends Controller
 
         // Filter out empty values and create a clean preferences array
         $preferences = array_filter($validated, function ($value) {
-            return !is_null($value) && $value !== '';
+            return ! is_null($value) && $value !== '';
         });
 
         // Remove empty arrays (but keep arrays with "None")
         $preferences = array_filter($preferences, function ($value) {
-            return !is_array($value) || !empty($value);
+            return ! is_array($value) || ! empty($value);
         });
 
-        $user->update(['preferences' => json_encode($preferences)]);
+        $user->update(['preferences' => $preferences]);
 
         return redirect()->route('kitchen');
     }
