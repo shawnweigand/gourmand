@@ -46,6 +46,10 @@ Route::middleware([
     })->name('kitchen');
 
     Route::get('kitchen/builder', function () {
+        $user = Auth::user();
+        if (is_null($user->builder)) {
+            return redirect()->route('kitchen');
+        }
         return Inertia::render('kitchen/builder', [
             'preferences' => fn () => PreferencesData::fromArray(Auth::user()->preferences),
         ]);

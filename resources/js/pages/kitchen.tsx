@@ -185,6 +185,30 @@ export default function Kitchen({ preferences, userCredits }: KitchenPageProps) 
                     </p>
                 </div>
 
+                {/* Recipe Action Buttons */}
+                <div className="flex justify-center gap-4 mb-6">
+                    <Button
+                        variant="outline"
+                        className="px-6 py-3 text-base"
+                        onClick={() => {
+                            // TODO: Implement extract recipe functionality
+                            console.log('Extract Recipe clicked');
+                        }}
+                    >
+                        Extract Recipe
+                    </Button>
+                    <Button
+                        variant="outline"
+                        className="px-6 py-3 text-base"
+                        onClick={() => {
+                            // TODO: Implement write recipe functionality
+                            console.log('Write Recipe clicked');
+                        }}
+                    >
+                        Write Recipe
+                    </Button>
+                </div>
+
                 {/* Generate Recipe Button */}
                 <div className="flex justify-center mb-10">
                     <WarpDialog>
