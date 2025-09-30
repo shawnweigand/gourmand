@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class SaveUserPreferencesController extends Controller
@@ -27,6 +26,7 @@ class SaveUserPreferencesController extends Controller
             'mealType' => 'required|string|in:Breakfast,Lunch,Dinner,Snack,Any',
         ]);
 
+        /** @var User $user */
         $user = Auth::user();
 
         if (!$user) {
@@ -53,9 +53,7 @@ class SaveUserPreferencesController extends Controller
             return !is_array($value) || !empty($value);
         });
 
-        DB::table('users')
-            ->where('id', $user->id)
-            ->update(['preferences' => json_encode($preferences)]);
+        $user->update(['preferences' => json_encode($preferences)]);
 
         return redirect()->route('kitchen');
     }

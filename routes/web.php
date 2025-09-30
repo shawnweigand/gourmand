@@ -4,6 +4,7 @@ use App\Data\RecipeData;
 use App\Data\UserData;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\EmailSubmissionController;
+use App\Http\Controllers\KitchenBuilderController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\SaveUserPreferencesController;
 use App\Data\PreferencesData;
@@ -35,6 +36,9 @@ Route::middleware([
 ])->group(function () {
     Route::get('kitchen', function () {
         $user = Auth::user();
+        if (!is_null($user->builder)) {
+            return redirect()->route('kitchen.builder');
+        }
         return Inertia::render('kitchen', [
             'preferences' => PreferencesData::fromArray($user->preferences),
             'userCredits' => $user->credits
@@ -46,6 +50,8 @@ Route::middleware([
             'preferences' => PreferencesData::fromArray(Auth::user()->preferences),
         ]);
     })->name('kitchen.builder');
+
+    Route::post('kitchen/builder/initialize', KitchenBuilderController::class)->name('kitchen.builder.initialize');
 
     Route::get('menu', function () {
         /** @var User $user */

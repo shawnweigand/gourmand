@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->integer('credits')->default(10)->after('avatar');
-            $table->json('builder')->nullable()->after('preferences');
         });
     }
 
@@ -23,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['credits', 'builder']);
+            $table->dropColumn('credits');
         });
     }
 };
