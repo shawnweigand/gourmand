@@ -91,11 +91,20 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
         className="flex w-full flex-col overflow-hidden border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900"
       >
         <div className="relative">
-          <MorphingDialogImage
-            src={recipe.image_url || '/images/recipes/placeholder.jpg'}
-            alt={recipe.title}
-            className="h-80 w-full object-cover"
-          />
+          {recipe.image_url ? (
+            <MorphingDialogImage
+              src={recipe.image_url}
+              alt={recipe.title}
+              className="h-80 w-full object-cover"
+            />
+          ) : (
+            <div className="h-80 w-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+              <div className="text-center">
+                <Utensils size={48} className="text-zinc-400 dark:text-zinc-500 mx-auto mb-2" />
+                <p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium">No image available</p>
+              </div>
+            </div>
+          )}
           <div className="absolute top-3 left-3">
             <AvatarGroupWithTooltips selectedDiets={dietIds} />
           </div>
@@ -172,14 +181,23 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
           }}
           className="pointer-events-auto relative flex h-auto w-full flex-col overflow-visible border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900 sm:w-[500px]"
         >
-          <div className="relative h-full w-full group">
-            <MorphingDialogImage
-              src={recipe.image_url || '/images/recipes/placeholder.jpg'}
-              alt={recipe.title}
-              className="h-full w-full rounded-t-3xl"
-            />
+          <div className="relative h-80 w-full group">
+            {recipe.image_url ? (
+              <MorphingDialogImage
+                src={recipe.image_url}
+                alt={recipe.title}
+                className="h-full w-full rounded-t-3xl"
+              />
+            ) : (
+              <div className="h-full w-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center rounded-t-3xl">
+                <div className="text-center">
+                  <Utensils size={64} className="text-zinc-400 dark:text-zinc-500 mx-auto mb-3" />
+                  <p className="text-zinc-500 dark:text-zinc-400 text-base font-medium">No image available</p>
+                </div>
+              </div>
+            )}
             {/* Nutrition overlay on hover */}
-            {recipe.calories && recipe.protein && recipe.carbs && recipe.fat && (
+            {recipe.image_url && recipe.calories && recipe.protein && recipe.carbs && recipe.fat && (
               <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-t-3xl z-30">
                 <div className="w-72 h-72">
                   <NutritionPieChart

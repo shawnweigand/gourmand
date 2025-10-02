@@ -18,6 +18,10 @@ class RecipeV2Controller extends Controller
      */
     public function create(RecipeV2 $recipe): Response
     {
+        if ($recipe->user_id !== Auth::id()) {
+            abort(403);
+        }
+
         return Inertia::render('recipes/draft-v2', [
             'recipe' => RecipeV2Data::fromModel($recipe),
         ]);

@@ -1,10 +1,9 @@
 import { Head, Link, router } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
-import { FlipButton } from '@/components/ui/flip-button';
 import { WarpDialog, WarpDialogContent, WarpDialogTrigger } from '@/components/ui/warp-dialog';
 import { Button } from '@/components/ui/button';
 import NutritionPieChart from '@/components/nutrition-pie-chart';
-import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play } from 'lucide-react';
+import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie } from 'lucide-react';
 import { type BreadcrumbItem } from '@/types';
 
 interface RecipeDraftV2Props {
@@ -27,36 +26,28 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={`${recipe.title} - Recipe`} />
 
-            <div className="flex h-full flex-1 flex-col gap-6 overflow-x-auto rounded-xl p-4">
-                {/* Back Button */}
-                <div className="flex items-center gap-4">
-                    <Link
-                        href="/menu"
-                        className="flex items-center gap-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
-                    >
-                        <ArrowLeft size={20} />
-                        <span className="text-sm font-medium">Back to Menu</span>
-                    </Link>
-                </div>
+            <div className="flex flex-1 flex-col gap-6 overflow-auto rounded-xl p-4">
 
                 {/* Recipe Header */}
                 <div className="grid gap-6 lg:grid-cols-2">
                     {/* Recipe Image */}
                     <div className="relative">
                         <div className="aspect-[4/3] overflow-hidden rounded-2xl">
-                            <img
-                                src={recipe.image_url || '/images/recipes/default-recipe.jpg'}
-                                alt={recipe.title}
-                                className="h-full w-full object-cover"
-                            />
-                        </div>
-                        {recipe.is_saved && (
-                            <div className="absolute top-4 right-4">
-                                <div className="bg-red-500 rounded-full p-2 shadow-lg">
-                                    <span className="text-white text-sm font-bold">SAVED</span>
+                            {recipe.image_url ? (
+                                <img
+                                    src={recipe.image_url}
+                                    alt={recipe.title}
+                                    className="h-full w-full object-cover"
+                                />
+                            ) : (
+                                <div className="h-full w-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+                                    <div className="text-center">
+                                        <Utensils size={64} className="text-zinc-400 dark:text-zinc-500 mx-auto mb-3" />
+                                        <p className="text-zinc-500 dark:text-zinc-400 text-base font-medium">No image available</p>
+                                    </div>
                                 </div>
-                            </div>
-                        )}
+                            )}
+                        </div>
                     </div>
 
                     {/* Recipe Info */}
@@ -180,15 +171,17 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                                 </div>
                                 <div className="text-sm text-zinc-500">minutes</div>
                             </div>
-                            <div className="text-center">
-                                <div className="flex items-center justify-center gap-2 mb-1">
-                                    <Flame size={18} className="text-orange-500" />
+                            {recipe.calories && (
+                                <div className="text-center">
+                                    <div className="flex items-center justify-center gap-2 mb-1">
+                                        <Flame size={18} className="text-orange-500" />
+                                    </div>
+                                    <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+                                        {recipe.calories}
+                                    </div>
+                                    <div className="text-sm text-zinc-500">calories</div>
                                 </div>
-                                <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
-                                    {recipe.calories || 'N/A'}
-                                </div>
-                                <div className="text-sm text-zinc-500">calories</div>
-                            </div>
+                            )}
                             <div className="text-center">
                                 <div className="flex items-center justify-center gap-2 mb-1">
                                     <Utensils size={18} className="text-zinc-500" />
@@ -200,20 +193,6 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                             </div>
                         </div>
 
-                        {/* Start Cooking Buttons */}
-                        <div className="flex flex-col items-center gap-4">
-                            <FlipButton
-                                frontText="Let's Cook!"
-                                backText="Grab your apron"
-                                className="h-14 px-12 text-lg font-semibold"
-                                onClick={() => {
-                                    document.getElementById('cooking-instructions')?.scrollIntoView({
-                                        behavior: 'smooth',
-                                        block: 'start'
-                                    });
-                                }}
-                            />
-                        </div>
                     </div>
                 </div>
 
@@ -267,17 +246,33 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                     </div>
 
                     {/* Nutrition Chart */}
-                    {recipe.calories && recipe.protein && recipe.carbs && recipe.fat && (
-                        <NutritionPieChart
-                            nutrition={{
-                                calories: recipe.calories,
-                                protein: recipe.protein,
-                                carbs: recipe.carbs,
-                                fat: recipe.fat
-                            }}
-                            className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700"
-                        />
-                    )}
+                    <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6">
+                        <div className="flex items-center gap-3 mb-4">
+                            <div className="p-2 bg-orange-100 dark:bg-orange-900 rounded-lg">
+                                <ChartPie size={20} className="text-orange-600 dark:text-orange-400" />
+                            </div>
+                            <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+                                Nutrition
+                            </h2>
+                        </div>
+                        {recipe.calories && recipe.protein && recipe.carbs && recipe.fat ? (
+                            <NutritionPieChart
+                                nutrition={{
+                                    calories: recipe.calories,
+                                    protein: recipe.protein,
+                                    carbs: recipe.carbs,
+                                    fat: recipe.fat
+                                }}
+                            />
+                        ) : (
+                            <div className="flex items-center justify-center h-48">
+                                <div className="text-center">
+                                    <ChartPie size={48} className="text-zinc-300 dark:text-zinc-600 mx-auto mb-3" />
+                                    <p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium">Nutrition information not available</p>
+                                </div>
+                            </div>
+                        )}
+                    </div>
 
                     {/* Equipment */}
                     <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6">
@@ -334,15 +329,22 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                         {recipe.instructions.map((instruction: App.Data.RecipeV2.RecipeV2InstructionData, index: number) => (
                             <div key={index} className="group relative bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6 hover:shadow-lg transition-all duration-300">
                                 {/* Step Image */}
-                                {instruction.image_url && (
-                                    <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
+                                <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
+                                    {instruction.image_url ? (
                                         <img
                                             src={instruction.image_url}
                                             alt={`Step ${index + 1}`}
                                             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                         />
-                                    </div>
-                                )}
+                                    ) : (
+                                        <div className="h-full w-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+                                            <div className="text-center">
+                                                <Utensils size={32} className="text-zinc-400 dark:text-zinc-500 mx-auto mb-2" />
+                                                <p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium">No image</p>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
 
                                 {/* Step Description */}
                                 <div className="flex items-center gap-3 mb-3">
