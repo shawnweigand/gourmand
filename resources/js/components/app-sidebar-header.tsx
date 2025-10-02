@@ -15,7 +15,7 @@ export function AppSidebarHeader({ breadcrumbs = [] }: { breadcrumbs?: Breadcrum
                 <SidebarTrigger className="-ml-1" />
                 <Breadcrumbs breadcrumbs={breadcrumbs} />
             </div>
-            <div className="ml-auto flex items-center gap-3">
+            {/* <div className="ml-auto flex items-center gap-3">
                 <div className="hidden sm:block min-w-32">
                     <CreditProgress
                         currentCredits={auth.user.credits}
@@ -31,7 +31,7 @@ export function AppSidebarHeader({ breadcrumbs = [] }: { breadcrumbs?: Breadcrum
                 >
                     💎 {auth.user.credits}
                 </Link>
-            </div>
+            </div> */}
         </header>
     );
 }

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 
 import { FlipReveal, FlipRevealItem } from "@/components/ui/flip-reveal";
+import { RecipeV2Card } from "@/components/recipe-v2-card";
 import { ComponentProps, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -78,18 +79,23 @@ type FlipRevealWithAnimationProps = {
     hideClass?: string;
     enableAnimation?: boolean;
     savedRecipes?: Set<string>;
+    savedRecipeUuids?: Set<string>;
 } & ComponentProps<"div">;
 
-const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableAnimation = true, savedRecipes, ...props }: FlipRevealWithAnimationProps) => {
+const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableAnimation = true, savedRecipes, savedRecipeUuids, ...props }: FlipRevealWithAnimationProps) => {
     const wrapperRef = useRef<HTMLDivElement | null>(null);
 
-    const isShow = (key: string | null, recipeSlug?: string) => {
+    const isShow = useCallback((key: string | null, recipeSlug?: string, recipeUuid?: string) => {
         if (!key) return false;
         if (keys.includes("all")) return true;
 
         // Check if recipe is saved when saved filter is active
-        if (keys.includes("saved") && recipeSlug && savedRecipes) {
-            if (!savedRecipes.has(recipeSlug)) {
+        if (keys.includes("saved")) {
+            if (recipeSlug && savedRecipes && savedRecipes.has(recipeSlug)) {
+                // Regular recipe is saved
+            } else if (recipeUuid && savedRecipeUuids && savedRecipeUuids.has(recipeUuid)) {
+                // RecipeV2 is saved
+            } else {
                 return false;
             }
         }
@@ -102,12 +108,15 @@ const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableA
 
         // If no other keys selected (only "saved"), show all saved recipes
         if (otherKeys.length === 0) {
-            return keys.includes("saved") && recipeSlug && savedRecipes && savedRecipes.has(recipeSlug);
+            return keys.includes("saved") && (
+                (recipeSlug && savedRecipes && savedRecipes.has(recipeSlug)) ||
+                (recipeUuid && savedRecipeUuids && savedRecipeUuids.has(recipeUuid))
+            );
         }
 
         // Check if ALL selected filter keys (excluding saved) are present in the flipKey array
         return otherKeys.every(filterKey => flipKeyArray.includes(filterKey));
-    };
+    }, [keys, savedRecipes, savedRecipeUuids]);
 
     useGSAP(
         () => {
@@ -121,7 +130,8 @@ const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableA
                 items.forEach((item) => {
                     const key = item.getAttribute("data-flip");
                     const recipeSlug = item.getAttribute("data-recipe-slug");
-                    if (isShow(key, recipeSlug || undefined)) {
+                    const recipeUuid = item.getAttribute("data-recipe-id");
+                    if (isShow(key, recipeSlug || undefined, recipeUuid || undefined)) {
                         item.classList.add(showClass);
                         item.classList.remove(hideClass);
                     } else {
@@ -153,7 +163,8 @@ const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableA
                 items.forEach((item) => {
                     const key = item.getAttribute("data-flip");
                     const recipeSlug = item.getAttribute("data-recipe-slug");
-                    if (isShow(key, recipeSlug || undefined)) {
+                    const recipeUuid = item.getAttribute("data-recipe-id");
+                    if (isShow(key, recipeSlug || undefined, recipeUuid || undefined)) {
                         item.classList.add(showClass);
                         item.classList.remove(hideClass);
                     } else {
@@ -163,7 +174,7 @@ const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableA
                 });
             }
         },
-        { scope: wrapperRef, dependencies: [keys, enableAnimation] },
+        { scope: wrapperRef, dependencies: [isShow, enableAnimation, showClass, hideClass] },
     );
 
     return <div {...props} ref={wrapperRef} />;
@@ -171,13 +182,17 @@ const FlipRevealWithAnimation = ({ keys, hideClass = "", showClass = "", enableA
 
 interface FlipRevealDemoProps {
     recipes: App.Data.RecipeData[];
+    recipesV2?: App.Data.RecipeV2.RecipeV2Data[];
     userSavedRecipeSlugs: string[];
+    userSavedRecipeUuids?: string[];
+    searchQuery?: string;
 }
 
-export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemoProps) => {
+export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, userSavedRecipeUuids = [], searchQuery = '' }: FlipRevealDemoProps) => {
     const [selectedKeys, setSelectedKeys] = useState<string[]>(["all"]);
     const [hasInteracted, setHasInteracted] = useState<boolean>(false);
     const [savedRecipes, setSavedRecipes] = useState<Set<string>>(new Set(userSavedRecipeSlugs));
+    const [savedRecipeUuids, setSavedRecipeUuids] = useState<Set<string>>(new Set(userSavedRecipeUuids));
     const [stateRecipes, setStateRecipes] = useState<App.Data.RecipeData[]>(recipes);
 
     // Sync state when props change
@@ -186,10 +201,28 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
     }, [recipes]);
 
     useEffect(() => {
-        setSavedRecipes(new Set(userSavedRecipeSlugs));
+        setSavedRecipes(prev => {
+            const newSet = new Set(userSavedRecipeSlugs);
+            // Only update if the sets are different
+            if (prev.size !== newSet.size || ![...prev].every(item => newSet.has(item))) {
+                return newSet;
+            }
+            return prev;
+        });
     }, [userSavedRecipeSlugs]);
 
-    const handleToggleSave = (recipeSlug: string, event: React.MouseEvent) => {
+    useEffect(() => {
+        setSavedRecipeUuids(prev => {
+            const newSet = new Set(userSavedRecipeUuids);
+            // Only update if the sets are different
+            if (prev.size !== newSet.size || ![...prev].every(item => newSet.has(item))) {
+                return newSet;
+            }
+            return prev;
+        });
+    }, [userSavedRecipeUuids]);
+
+    const handleToggleSave = useCallback((recipeSlug: string, event: React.MouseEvent) => {
         event.preventDefault();
         event.stopPropagation();
 
@@ -247,7 +280,88 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                 console.error('Failed to toggle save status:', errors);
             }
         });
-    };
+    }, [savedRecipes, stateRecipes]);
+
+    const handleToggleSaveV2 = useCallback((recipeUuid: string, event: React.MouseEvent) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        const wasAlreadySaved = savedRecipeUuids.has(recipeUuid);
+
+        // Find the recipe title for the toast message
+        const recipe = recipesV2.find(r => r.uuid === recipeUuid);
+        const recipeTitle = recipe?.title || 'Recipe';
+
+        // Optimistically update the UI
+        setSavedRecipeUuids(prev => {
+            const newSet = new Set(prev);
+            if (newSet.has(recipeUuid)) {
+                newSet.delete(recipeUuid);
+            } else {
+                newSet.add(recipeUuid);
+            }
+            return newSet;
+        });
+
+        // Show immediate toast feedback
+        if (wasAlreadySaved) {
+            toast.success(`${recipeTitle} removed from saved recipes`, {
+                description: "You can add it back anytime",
+                duration: 3000,
+            });
+        } else {
+            toast.success(`${recipeTitle} saved!`, {
+                description: "Added to your recipe book",
+                duration: 3000,
+            });
+        }
+
+        router.post(route('recipe-v2.toggle-save', { recipe: recipeUuid }), {}, {
+            preserveState: true,
+            preserveScroll: true,
+            onError: (errors) => {
+                // Revert the optimistic update on error
+                setSavedRecipeUuids(prev => {
+                    const newSet = new Set(prev);
+                    if (newSet.has(recipeUuid)) {
+                        newSet.delete(recipeUuid);
+                    } else {
+                        newSet.add(recipeUuid);
+                    }
+                    return newSet;
+                });
+
+                // Show error toast
+                toast.error('Something went wrong', {
+                    description: 'Failed to update recipe. Please try again.',
+                    duration: 4000,
+                });
+
+                console.error('Failed to toggle save status:', errors);
+            }
+        });
+    }, [savedRecipeUuids, recipesV2]);
+
+    const handleToggleGroupChange = useCallback((keys: string[]) => {
+        setHasInteracted(true);
+
+        // If "all" is being toggled on, clear other selections
+        if (keys.includes("all") && !selectedKeys.includes("all")) {
+            setSelectedKeys(["all"]);
+        }
+        // If other keys are being selected and "all" was previously selected, remove "all"
+        else if (keys.length > 0 && keys.includes("all") && selectedKeys.includes("all") && keys.length > 1) {
+            setSelectedKeys(keys.filter(key => key !== "all"));
+        }
+        // If no keys selected, default to "all"
+        else if (keys.length === 0) {
+            setSelectedKeys(["all"]);
+        }
+        // Normal case: just update the selected keys
+        else {
+            setSelectedKeys(keys);
+        }
+    }, [selectedKeys]);
 
     return (
         <div className="flex min-h-120 flex-col items-center gap-8">
@@ -255,26 +369,7 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                 type="multiple"
                 className="bg-background rounded-md border p-1"
                 value={selectedKeys}
-                onValueChange={(keys) => {
-                    setHasInteracted(true);
-
-                    // If "all" is being toggled on, clear other selections
-                    if (keys.includes("all") && !selectedKeys.includes("all")) {
-                        setSelectedKeys(["all"]);
-                    }
-                    // If other keys are being selected and "all" was previously selected, remove "all"
-                    else if (keys.length > 0 && keys.includes("all") && selectedKeys.includes("all") && keys.length > 1) {
-                        setSelectedKeys(keys.filter(key => key !== "all"));
-                    }
-                    // If no keys selected, default to "all"
-                    else if (keys.length === 0) {
-                        setSelectedKeys(["all"]);
-                    }
-                    // Normal case: just update the selected keys
-                    else {
-                        setSelectedKeys(keys);
-                    }
-                }}>
+                onValueChange={handleToggleGroupChange}>
                 <ToggleGroupItem value="saved" className="sm:px-4">
                     <Bookmark className="h-4 w-4" />
                 </ToggleGroupItem>
@@ -314,8 +409,49 @@ export const FlipRevealDemo = ({ recipes, userSavedRecipeSlugs }: FlipRevealDemo
                 <ToggleGroupItem value="very-spicy" className="sm:px-4">
                     Very Spicy
                 </ToggleGroupItem>
+                <ToggleGroupItem value="draft" className="sm:px-4">
+                    Draft
+                </ToggleGroupItem>
             </ToggleGroup>
-            <FlipRevealWithAnimation className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={selectedKeys} showClass="flex" hideClass="hidden" enableAnimation={hasInteracted} savedRecipes={savedRecipes}>
+            <FlipRevealWithAnimation className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={selectedKeys} showClass="flex" hideClass="hidden" enableAnimation={hasInteracted} savedRecipes={savedRecipes} savedRecipeUuids={savedRecipeUuids}>
+                {/* RecipeV2 Cards - Custom Recipes */}
+                {recipesV2.map((recipe) => {
+                    const isSaved = savedRecipeUuids.has(recipe.uuid);
+                    
+                    // Generate flip key for filtering compatibility
+                    const flipKey = ['recipev2'];
+                    if (recipe.diet) {
+                        flipKey.push(recipe.diet.toLowerCase());
+                    }
+                    if (recipe.cook_time < 30) {
+                        flipKey.push('under-30-min');
+                    }
+                    if (recipe.calories && recipe.calories < 500) {
+                        flipKey.push('under-500-cal');
+                    }
+                    if (recipe.protein && recipe.protein > 30) {
+                        flipKey.push('high-protein');
+                    }
+                    if (recipe.spice >= 4) {
+                        flipKey.push('very-spicy');
+                    } else if (recipe.spice >= 2) {
+                        flipKey.push('spicy');
+                    }
+                    if (recipe.is_draft) {
+                        flipKey.push('draft');
+                    }
+                    return (
+                        <FlipRevealItem key={`v2-${recipe.uuid}`} flipKey={flipKey.join(',')} data-recipe-id={recipe.uuid}>
+                            <RecipeV2Card
+                                recipe={recipe}
+                                isSaved={isSaved}
+                                onToggleSave={handleToggleSaveV2}
+                            />
+                        </FlipRevealItem>
+                    );
+                })}
+                
+                {/* Regular Recipe Cards */}
                 {stateRecipes.map((recipe) => {
                     const { flipKey, dietIds } = generateFlipKeyAndDiets(
                         recipe.ready_in_minutes,

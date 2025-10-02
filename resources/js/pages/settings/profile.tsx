@@ -12,10 +12,10 @@ import { Transition } from '@headlessui/react';
 import { Form, Head, usePage } from '@inertiajs/react';
 
 const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Profile settings',
-        href: route('settings.profile.edit'),
-    },
+    // {
+    //     title: 'Profile settings',
+    //     href: route('settings.profile.edit'),
+    // },
 ];
 
 export default function Profile() {

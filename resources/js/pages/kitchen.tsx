@@ -8,10 +8,10 @@ import { Head, router } from '@inertiajs/react';
 import { Sparkles, Plus } from 'lucide-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Kitchen',
-        href: '/kitchen',
-    },
+    // {
+    //     title: 'Kitchen',
+    //     href: '/kitchen',
+    // },
 ];
 
 interface KitchenPageProps {

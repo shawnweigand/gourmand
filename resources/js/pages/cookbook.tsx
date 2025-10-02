@@ -6,18 +6,20 @@ import { Head } from '@inertiajs/react';
 import { useState, useMemo } from 'react';
 
 const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Your Cookbook',
-        href: '/cookbook',
-    },
+    // {
+    //     title: 'Cookbook',
+    //     href: '/cookbook',
+    // },
 ];
 
 interface CookbookProps {
     allRecipes: App.Data.RecipeData[];
+    recipesV2: App.Data.RecipeV2.RecipeV2Data[];
     userSavedRecipeSlugs: string[];
+    userSavedRecipeUuids: string[];
 }
 
-export default function Cookbook({ allRecipes, userSavedRecipeSlugs }: CookbookProps) {
+export default function Cookbook({ allRecipes, recipesV2, userSavedRecipeSlugs, userSavedRecipeUuids }: CookbookProps) {
     const [searchQuery, setSearchQuery] = useState('');
 
     // Filter recipes based on search query
@@ -45,9 +47,15 @@ export default function Cookbook({ allRecipes, userSavedRecipeSlugs }: CookbookP
                         className="w-full max-w-lg"
                     />
                 </div>
-                {filteredRecipes.length > 0 ? (
+                {(filteredRecipes.length > 0 || recipesV2.length > 0) ? (
                     <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border p-8">
-                        <FlipRevealDemo recipes={filteredRecipes} userSavedRecipeSlugs={userSavedRecipeSlugs} />
+                        <FlipRevealDemo 
+                            recipes={filteredRecipes} 
+                            recipesV2={recipesV2}
+                            userSavedRecipeSlugs={userSavedRecipeSlugs}
+                            userSavedRecipeUuids={userSavedRecipeUuids}
+                            searchQuery={searchQuery}
+                        />
                     </div>
                 ) : (
                     <div className="flex flex-1 items-center justify-center rounded-xl border border-sidebar-border/70 dark:border-sidebar-border p-8">

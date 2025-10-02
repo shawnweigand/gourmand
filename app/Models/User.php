@@ -6,6 +6,7 @@ namespace App\Models;
 use App\Data\UserData;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Cashier\Billable;
@@ -25,7 +26,6 @@ class User extends Authenticatable
         'email',
         'workos_id',
         'avatar',
-        'credits',
         'preferences',
         'builder',
     ];
@@ -50,9 +50,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'credits' => 'integer',
             'preferences' => 'array',
-            'builder' => 'array',
         ];
     }
 
@@ -65,5 +63,10 @@ class User extends Authenticatable
             ->using(UserRecipe::class)
             ->withPivot('saved', 'unlocked', 'expiration')
             ->withTimestamps();
+    }
+
+    public function recipesV2(): HasMany
+    {
+        return $this->hasMany(RecipeV2::class);
     }
 }

@@ -2,10 +2,12 @@
 
 use App\Data\PreferencesData;
 use App\Data\RecipeData;
+use App\Data\RecipeV2\RecipeV2Data;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\EmailSubmissionController;
 use App\Http\Controllers\KitchenBuilderController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\RecipeV2Controller;
 use App\Http\Controllers\SaveUserPreferencesController;
 use App\Models\Recipe;
 use App\Models\User;
@@ -33,20 +35,19 @@ Route::middleware([
     ValidateSessionWithWorkOS::class,
 ])->group(function () {
     Route::get('kitchen', function () {
-        $user = Auth::user();
+        // $user = Auth::user();
 
         // if (!is_null($user->builder)) {
         //     return redirect()->route('kitchen.builder');
         // }
-        return Inertia::render('kitchen', [
+        return Inertia::render('kitchen/input', [
             // 'preferences' => PreferencesData::fromArray($user->preferences),
-            'userCredits' => $user->credits,
+            // 'userCredits' => $user->credits,
         ]);
     })->name('kitchen');
 
-    Route::get('kitchen/draft', function () {
-        return Inertia::render('kitchen/draft');
-    })->name('kitchen.draft');
+    Route::get('cookbook/draft/{recipe}', [RecipeV2Controller::class, 'create'])->name('cookbook.draft');
+    Route::post('kitchen/draft', [RecipeV2Controller::class, 'store'])->name('recipe-v2.store');
 
     // Route::get('kitchen/builder', function () {
     //     $user = Auth::user();
@@ -68,19 +69,23 @@ Route::middleware([
     //     ]);
     // })->name('menu');
 
-    Route::get('credits', function () {
-        return Inertia::render('credits');
-    })->name('credits');
+    Route::get('plans', function () {
+        return Inertia::render('plans');
+    })->name('plans');
 
     Route::get('cookbook', function () {
         /** @var User $user */
         $user = Auth::user();
         $allRecipes = $user->recipes()->get();
+        $recipesV2 = $user->recipesV2()->get();
         $userSavedRecipeSlugs = $user->recipes()->wherePivot('saved', true)->pluck('slug')->toArray();
+        $userSavedRecipeUuids = $user->recipesV2()->where('is_saved', true)->pluck('uuid')->toArray();
 
         return Inertia::render('cookbook', [
             'allRecipes' => fn () => RecipeData::collect($allRecipes),
+            'recipesV2' => fn () => RecipeV2Data::collect($recipesV2),
             'userSavedRecipeSlugs' => $userSavedRecipeSlugs,
+            'userSavedRecipeUuids' => $userSavedRecipeUuids,
         ]);
     })->name('cookbook');
 });
@@ -89,6 +94,10 @@ Route::middleware([
 Route::resource('recipes', RecipeController::class);
 Route::get('/recipes/{recipe}/instructions/{instruction}', [RecipeController::class, 'instruction'])->name('recipes.instruction');
 Route::post('/recipes/{recipe}/toggle-save', [RecipeController::class, 'toggleSave'])->name('recipes.toggle-save')->middleware('auth');
+
+// RecipeV2 routes
+Route::resource('recipe-v2', RecipeV2Controller::class)->middleware('auth');
+Route::post('/recipe-v2/{recipe}/toggle-save', [RecipeV2Controller::class, 'toggleSave'])->name('recipe-v2.toggle-save')->middleware('auth');
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products
 Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');

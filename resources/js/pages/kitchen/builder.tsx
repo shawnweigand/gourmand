@@ -5,10 +5,10 @@ import { Head, router } from '@inertiajs/react';
 import { ArrowLeft, Sparkles } from 'lucide-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Kitchen',
-        href: '/kitchen',
-    },
+    // {
+    //     title: 'Kitchen',
+    //     href: '/kitchen',
+    // },
 ];
 
 interface KitchenBuilderPageProps {

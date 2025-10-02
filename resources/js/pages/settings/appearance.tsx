@@ -9,10 +9,10 @@ import SettingsLayout from '@/layouts/settings/layout';
 import { route } from 'ziggy-js';
 
 const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Appearance settings',
-        href: route('settings.appearance'),
-    },
+    // {
+    //     title: 'Appearance settings',
+    //     href: route('settings.appearance'),
+    // },
 ];
 
 export default function Appearance() {

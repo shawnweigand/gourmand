@@ -8,10 +8,10 @@ import { Head, usePage } from '@inertiajs/react';
 import { Gem, CreditCard } from 'lucide-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Credits',
-        href: '/credits',
-    },
+    // {
+    //     title: 'Plans',
+    //     href: '/plans',
+    // },
 ];
 
 const creditPlans = [

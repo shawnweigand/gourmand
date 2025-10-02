@@ -1,4 +1,7 @@
 declare namespace App.Data {
+export type BuilderData = {
+builder: Array<any> | null;
+};
 export type EquipmentData = {
 name: string;
 image: string;
@@ -61,8 +64,51 @@ id: number;
 name: string;
 email: string;
 avatar: string | null;
-credits: number;
 email_verified_at: string | null;
-preferences: any | null;
+preferences: App.Data.PreferencesData | null;
+};
+}
+declare namespace App.Data.RecipeV2 {
+export type RecipeV2Data = {
+uuid: string;
+user_id: number;
+title: string;
+subtitle: string | null;
+description: string | null;
+servings: number;
+cook_time: number;
+diet: string | null;
+allergies: string | null;
+cuisine: string | null;
+spice: number;
+meal_type: string | null;
+calories: number | null;
+protein: number | null;
+carbs: number | null;
+fat: number | null;
+image_url: string | null;
+ingredients: Array<App.Data.RecipeV2.RecipeV2IngredientData>;
+equipment: Array<App.Data.RecipeV2.RecipeV2EquipmentData>;
+instructions: Array<App.Data.RecipeV2.RecipeV2InstructionData>;
+is_draft: boolean;
+is_saved: boolean;
+created_at: string;
+updated_at: string;
+};
+export type RecipeV2EquipmentData = {
+name: string;
+};
+export type RecipeV2IngredientData = {
+name: string;
+quantity: string;
+unit: string;
+};
+export type RecipeV2InstructionData = {
+description: string;
+image_url: string | null;
+substeps: Array<App.Data.RecipeV2.RecipeV2SubStepData>;
+};
+export type RecipeV2SubStepData = {
+description: string;
 };
 }

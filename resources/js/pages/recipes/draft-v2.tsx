@@ -1,0 +1,383 @@
+import { Head, Link, router } from '@inertiajs/react';
+import AppLayout from '@/layouts/app-layout';
+import { FlipButton } from '@/components/ui/flip-button';
+import { WarpDialog, WarpDialogContent, WarpDialogTrigger } from '@/components/ui/warp-dialog';
+import { Button } from '@/components/ui/button';
+import NutritionPieChart from '@/components/nutrition-pie-chart';
+import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play } from 'lucide-react';
+import { type BreadcrumbItem } from '@/types';
+
+interface RecipeDraftV2Props {
+    recipe: App.Data.RecipeV2.RecipeV2Data;
+}
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Cookbook',
+        href: '/cookbook',
+    },
+    {
+        title: 'Recipe',
+        href: '#',
+    },
+];
+
+export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
+    return (
+        <AppLayout breadcrumbs={breadcrumbs}>
+            <Head title={`${recipe.title} - Recipe`} />
+
+            <div className="flex h-full flex-1 flex-col gap-6 overflow-x-auto rounded-xl p-4">
+                {/* Back Button */}
+                <div className="flex items-center gap-4">
+                    <Link
+                        href="/menu"
+                        className="flex items-center gap-2 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
+                    >
+                        <ArrowLeft size={20} />
+                        <span className="text-sm font-medium">Back to Menu</span>
+                    </Link>
+                </div>
+
+                {/* Recipe Header */}
+                <div className="grid gap-6 lg:grid-cols-2">
+                    {/* Recipe Image */}
+                    <div className="relative">
+                        <div className="aspect-[4/3] overflow-hidden rounded-2xl">
+                            <img
+                                src={recipe.image_url || '/images/recipes/default-recipe.jpg'}
+                                alt={recipe.title}
+                                className="h-full w-full object-cover"
+                            />
+                        </div>
+                        {recipe.is_saved && (
+                            <div className="absolute top-4 right-4">
+                                <div className="bg-red-500 rounded-full p-2 shadow-lg">
+                                    <span className="text-white text-sm font-bold">SAVED</span>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Recipe Info */}
+                    <div className="flex flex-col gap-6">
+                        <div>
+                            {/* {recipe.source_type && recipe.source_url && (
+                                <div className="flex items-center gap-3 mb-3">
+                                    <SourceBadge
+                                        displayText={recipe.source_type}
+                                        url={recipe.source_url}
+                                    />
+                                </div>
+                            )} */}
+                            <h1 className="text-3xl font-bold text-zinc-950 dark:text-zinc-50 mb-2">
+                                {recipe.title}
+                            </h1>
+                            <p className="text-xl text-zinc-700 dark:text-zinc-400 mb-4">
+                                {recipe.subtitle}
+                            </p>
+                            <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                                {recipe.description}
+                            </p>
+
+
+                            {/* Recipe Categories */}
+                            <div className="mt-4">
+                                <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 p-4 bg-zinc-50 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700 justify-items-center">
+                                    {/* Diet */}
+                                    {recipe.diet && (
+                                        <div className="text-center p-1 flex flex-col items-center gap-0.5">
+                                            <div className="text-2xl">
+                                                {recipe.diet === 'vegetarian' ? '🌱' :
+                                                 recipe.diet === 'vegan' ? '🌍' :
+                                                 recipe.diet === 'pescatarian' ? '🐟' :
+                                                 recipe.diet === 'keto' ? '🥓' :
+                                                 recipe.diet === 'gluten-free' ? '🌾' :
+                                                 recipe.diet === 'dairy-free' ? '🥛' :
+                                                 '🍽️'}
+                                            </div>
+                                            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Diet</div>
+                                            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 capitalize">{recipe.diet}</div>
+                                        </div>
+                                    )}
+
+                                    {/* Cuisine */}
+                                    {recipe.cuisine && (
+                                        <div className="text-center p-1 flex flex-col items-center gap-0.5">
+                                            <div className="text-2xl">
+                                                {recipe.cuisine === 'italian' ? '🇮🇹' :
+                                                 recipe.cuisine === 'chinese' ? '🇨🇳' :
+                                                 recipe.cuisine === 'mexican' ? '🇲🇽' :
+                                                 recipe.cuisine === 'indian' ? '🇮🇳' :
+                                                 recipe.cuisine === 'japanese' ? '🇯🇵' :
+                                                 recipe.cuisine === 'french' ? '🇫🇷' :
+                                                 recipe.cuisine === 'thai' ? '🇹🇭' :
+                                                 recipe.cuisine === 'greek' ? '🇬🇷' :
+                                                 recipe.cuisine === 'american' ? '🇺🇸' :
+                                                 recipe.cuisine === 'spanish' ? '🇪🇸' :
+                                                 recipe.cuisine === 'korean' ? '🇰🇷' :
+                                                 '🌍'}
+                                            </div>
+                                            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Cuisine</div>
+                                            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 capitalize">{recipe.cuisine}</div>
+                                        </div>
+                                    )}
+
+                                    {/* Meal Type */}
+                                    {recipe.meal_type && (
+                                        <div className="text-center p-1 flex flex-col items-center gap-0.5">
+                                            <div className="text-2xl">
+                                                {recipe.meal_type === 'breakfast' ? '🌅' :
+                                                 recipe.meal_type === 'lunch' ? '🌞' :
+                                                 recipe.meal_type === 'dinner' ? '🌙' :
+                                                 recipe.meal_type === 'snack' ? '🍪' :
+                                                 recipe.meal_type === 'dessert' ? '🍰' :
+                                                 '🍽️'}
+                                            </div>
+                                            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Meal</div>
+                                            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 capitalize">{recipe.meal_type}</div>
+                                        </div>
+                                    )}
+
+                                    {/* Allergies */}
+                                    {recipe.allergies && (
+                                        <div className="text-center p-1 flex flex-col items-center gap-0.5">
+                                            <div className="text-2xl">⚠️</div>
+                                            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Allergies</div>
+                                            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{recipe.allergies}</div>
+                                        </div>
+                                    )}
+
+                                    {/* Spice Level */}
+                                    <div className="text-center p-1 flex flex-col items-center gap-0.5">
+                                        <div className="text-2xl">
+                                            {recipe.spice === 0 ? '😌' :
+                                             recipe.spice === 1 ? '😊' :
+                                             recipe.spice === 2 ? '🌶️' :
+                                             recipe.spice === 3 ? '🥵' : '🔥'}
+                                        </div>
+                                        <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Spice</div>
+                                        <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                                            {recipe.spice === 0 ? 'None' :
+                                             recipe.spice === 1 ? 'Mild' :
+                                             recipe.spice === 2 ? 'Medium' :
+                                             recipe.spice === 3 ? 'Spicy' : 'Hot'}
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Recipe Stats */}
+                        <div className="grid grid-cols-3 gap-4 p-4 bg-zinc-50 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700">
+                            <div className="text-center">
+                                <div className="flex items-center justify-center gap-2 mb-1">
+                                    <Clock size={18} className="text-zinc-500" />
+                                </div>
+                                <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+                                    {recipe.cook_time}
+                                </div>
+                                <div className="text-sm text-zinc-500">minutes</div>
+                            </div>
+                            <div className="text-center">
+                                <div className="flex items-center justify-center gap-2 mb-1">
+                                    <Flame size={18} className="text-orange-500" />
+                                </div>
+                                <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+                                    {recipe.calories || 'N/A'}
+                                </div>
+                                <div className="text-sm text-zinc-500">calories</div>
+                            </div>
+                            <div className="text-center">
+                                <div className="flex items-center justify-center gap-2 mb-1">
+                                    <Utensils size={18} className="text-zinc-500" />
+                                </div>
+                                <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+                                    {recipe.servings}
+                                </div>
+                                <div className="text-sm text-zinc-500">serving{recipe.servings !== 1 ? 's' : ''}</div>
+                            </div>
+                        </div>
+
+                        {/* Start Cooking Buttons */}
+                        <div className="flex flex-col items-center gap-4">
+                            <FlipButton
+                                frontText="Let's Cook!"
+                                backText="Grab your apron"
+                                className="h-14 px-12 text-lg font-semibold"
+                                onClick={() => {
+                                    document.getElementById('cooking-instructions')?.scrollIntoView({
+                                        behavior: 'smooth',
+                                        block: 'start'
+                                    });
+                                }}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                {/* Nutrition, Ingredients and Equipment */}
+                <div className="grid gap-6 lg:grid-cols-3">
+                    {/* Ingredients */}
+                    <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6">
+                        <div className="flex items-center justify-between mb-4">
+                            <div className="flex items-center gap-3">
+                                <div className="p-2 bg-green-100 dark:bg-green-900 rounded-lg">
+                                    <List size={20} className="text-green-600 dark:text-green-400" />
+                                </div>
+                                <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+                                    Ingredients
+                                </h2>
+                                <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
+                                    {recipe.ingredients.length} items
+                                </span>
+                            </div>
+                            <button
+                                className="w-48 h-12 rounded-lg overflow-hidden transition-all duration-200 hover:shadow-md border-0 hover:border hover:border-zinc-300 dark:hover:border-zinc-600 hover:scale-100 transform-none"
+                                onClick={() => {
+                                    // TODO: Implement Instacart checkout functionality
+                                    console.log('Instacart checkout clicked');
+                                }}
+                            >
+                                <img
+                                    src="/instacart-dark.webp"
+                                    alt="Checkout to Instacart"
+                                    className="w-full h-full object-cover"
+                                />
+                            </button>
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
+                            {recipe.ingredients.map((ingredient: App.Data.RecipeV2.RecipeV2IngredientData, index: number) => (
+                                <div key={index} className="flex items-center gap-3">
+                                    <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0">
+                                        <span className="text-2xl">🥕</span>
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                        <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                                            {ingredient.name}
+                                        </div>
+                                        <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                                            {ingredient.quantity} {ingredient.unit}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Nutrition Chart */}
+                    {recipe.calories && recipe.protein && recipe.carbs && recipe.fat && (
+                        <NutritionPieChart
+                            nutrition={{
+                                calories: recipe.calories,
+                                protein: recipe.protein,
+                                carbs: recipe.carbs,
+                                fat: recipe.fat
+                            }}
+                            className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700"
+                        />
+                    )}
+
+                    {/* Equipment */}
+                    <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6">
+                        <div className="flex items-center gap-3 mb-4">
+                            <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <ChefHat size={20} className="text-blue-600 dark:text-blue-400" />
+                            </div>
+                            <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+                                Equipment
+                            </h2>
+                            <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
+                                {recipe.equipment.length} items
+                            </span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
+                            {recipe.equipment.map((item: App.Data.RecipeV2.RecipeV2EquipmentData, index: number) => (
+                                <div key={index} className="flex items-center gap-3">
+                                    <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0">
+                                        <span className="text-2xl">🔪</span>
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                        <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                                            {item.name}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                {/* Instructions */}
+                <div id="cooking-instructions" className="space-y-6">
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 bg-purple-100 dark:bg-purple-900 rounded-lg">
+                            <Timer size={20} className="text-purple-600 dark:text-purple-400" />
+                        </div>
+                        <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+                            Cooking Instructions
+                        </h2>
+                        <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
+                            {recipe.instructions.length} steps
+                        </span>
+                    </div>
+
+                    <div className={`grid gap-6 ${
+                        recipe.instructions.length === 1 ? 'grid-cols-1' :
+                        recipe.instructions.length === 2 ? 'grid-cols-1 md:grid-cols-2' :
+                        recipe.instructions.length === 3 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' :
+                        recipe.instructions.length === 4 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' :
+                        recipe.instructions.length === 5 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' :
+                        'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+                    }`}>
+                        {recipe.instructions.map((instruction: App.Data.RecipeV2.RecipeV2InstructionData, index: number) => (
+                            <div key={index} className="group relative bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6 hover:shadow-lg transition-all duration-300">
+                                {/* Step Image */}
+                                {instruction.image_url && (
+                                    <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
+                                        <img
+                                            src={instruction.image_url}
+                                            alt={`Step ${index + 1}`}
+                                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                        />
+                                    </div>
+                                )}
+
+                                {/* Step Description */}
+                                <div className="flex items-center gap-3 mb-3">
+                                    <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <span className="text-sm font-bold text-purple-600 dark:text-purple-400">
+                                            {index + 1}
+                                        </span>
+                                    </div>
+                                    <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                        {instruction.description}
+                                    </p>
+                                </div>
+
+                                {/* Sub-steps */}
+                                {instruction.substeps.length > 0 && (
+                                    <div className="space-y-2 ml-11">
+                                        {instruction.substeps.map((subStep: App.Data.RecipeV2.RecipeV2SubStepData, subIndex: number) => (
+                                            <div key={subIndex} className="flex gap-3">
+                                                <div className="flex-shrink-0 w-6 h-6 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center">
+                                                    <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                                                        {subIndex + 1}
+                                                    </span>
+                                                </div>
+                                                <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm">
+                                                    {subStep.description}
+                                                </p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </AppLayout>
+    );
+}

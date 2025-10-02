@@ -25,8 +25,8 @@ const mainNavItems: NavItem[] = [
         icon: Bookmark,
     },
     {
-        title: 'Credits',
-        href: '/credits',
+        title: 'Plans',
+        href: '/plans',
         icon: Gem,
     },
 ];
