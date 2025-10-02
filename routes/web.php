@@ -99,9 +99,12 @@ Route::get('/recipes/{recipe}/instructions/{instruction}', [RecipeController::cl
 Route::post('/recipes/{recipe}/toggle-save', [RecipeController::class, 'toggleSave'])->name('recipes.toggle-save')->middleware('auth');
 
 // RecipeV2 routes
-Route::resource('recipe-v2', RecipeV2Controller::class)->middleware('auth');
-Route::post('/recipe-v2/{recipe}/toggle-save', [RecipeV2Controller::class, 'toggleSave'])->name('recipe-v2.toggle-save')->middleware('auth');
-Route::post('/recipe-v2/{recipe}/toggle-draft', [RecipeV2Controller::class, 'toggleDraft'])->name('recipe-v2.toggle-draft')->middleware('auth');
+Route::prefix('recipe-v2')->middleware('auth')->group(function () {
+    Route::resource('/', RecipeV2Controller::class)->parameters(['' => 'recipe']);
+    Route::post('/{recipe}/toggle-save', [RecipeV2Controller::class, 'toggleSave'])->name('recipe-v2.toggle-save');
+    Route::post('/{recipe}/toggle-draft', [RecipeV2Controller::class, 'toggleDraft'])->name('recipe-v2.toggle-draft');
+    Route::post('/{recipe}/generate-image', [RecipeV2Controller::class, 'generateImage'])->name('recipe-v2.generate-image');
+});
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products
 Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');

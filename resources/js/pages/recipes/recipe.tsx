@@ -107,6 +107,7 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                                                         console.log('Generate AI image clicked');
                                                     }}
                                                     context="recipe"
+                                                    recipeUuid={recipe.uuid}
                                                 />
                                                 <Button
                                                     variant="outline"
@@ -425,6 +426,7 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                                                             }}
                                                             context="step"
                                                             stepIndex={index}
+                                                            recipeUuid={recipe.uuid}
                                                         />
                                                         <Button
                                                             variant="outline"

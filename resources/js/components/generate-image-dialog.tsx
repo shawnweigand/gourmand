@@ -1,15 +1,17 @@
 import { WarpDialog, WarpDialogContent, WarpDialogTrigger } from '@/components/ui/warp-dialog';
 import { Button } from '@/components/ui/button';
 import { Sparkles } from 'lucide-react';
+import { router } from '@inertiajs/react';
 
 interface GenerateImageDialogProps {
     trigger: React.ReactNode;
     onGenerate: () => void;
     context?: 'recipe' | 'step';
     stepIndex?: number;
+    recipeUuid: string;
 }
 
-export default function GenerateImageDialog({ trigger, onGenerate, context = 'recipe', stepIndex }: GenerateImageDialogProps) {
+export default function GenerateImageDialog({ trigger, onGenerate, context = 'recipe', stepIndex, recipeUuid }: GenerateImageDialogProps) {
     const getContextText = () => {
         switch (context) {
             case 'step':
@@ -26,7 +28,20 @@ export default function GenerateImageDialog({ trigger, onGenerate, context = 're
         } else if (context === 'step') {
             console.log(`Generate button clicked for: Step ${stepIndex !== undefined ? stepIndex + 1 : 'Unknown'} Image`);
         }
-        onGenerate();
+
+        // Make API call to generate image
+        router.post(`/recipe-v2/${recipeUuid}/generate-image`, {
+            context: context,
+            step_index: stepIndex,
+        }, {
+            onSuccess: () => {
+                console.log('Image generation request sent successfully');
+                onGenerate();
+            },
+            onError: (errors) => {
+                console.error('Error generating image:', errors);
+            }
+        });
     };
 
     return (

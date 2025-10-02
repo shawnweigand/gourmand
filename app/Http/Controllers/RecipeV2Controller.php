@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
+use Illuminate\Http\Request;
 
 class RecipeV2Controller extends Controller
 {
@@ -184,5 +185,25 @@ class RecipeV2Controller extends Controller
 
         // return redirect()->route('kitchen')
         //     ->with('success', 'Recipe deleted successfully!');
+    }
+
+    public function generateImage(Request $request, RecipeV2 $recipe)
+    {
+        // Log the request data for debugging
+        dd($request->all());
+
+
+        // TODO: Implement AI image generation logic
+        // This will handle generating images for:
+        // - Recipe cover image (when step_index is null)
+        // - Specific instruction steps (when step_index is provided)
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Image generation request received',
+            'recipe_uuid' => $recipe->uuid,
+            'step_index' => $request->input('step_index'),
+            'context' => $request->input('context', 'recipe'),
+        ]);
     }
 }
