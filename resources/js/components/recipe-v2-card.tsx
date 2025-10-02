@@ -331,7 +331,7 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
                 </div>
               </div>
               <div className="mt-6 flex justify-center">
-                <Link href={route('cookbook.draft', { recipe: recipe.uuid })}>
+                <Link href={route('cookbook.recipe', { recipe: recipe.uuid })}>
                   <FlipButton
                     frontText="Let's cook!"
                     backText="Grab your apron"

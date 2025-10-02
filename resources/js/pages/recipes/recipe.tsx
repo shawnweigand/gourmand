@@ -3,7 +3,7 @@ import AppLayout from '@/layouts/app-layout';
 import { WarpDialog, WarpDialogContent, WarpDialogTrigger } from '@/components/ui/warp-dialog';
 import { Button } from '@/components/ui/button';
 import NutritionPieChart from '@/components/nutrition-pie-chart';
-import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie } from 'lucide-react';
+import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText } from 'lucide-react';
 import { type BreadcrumbItem } from '@/types';
 
 interface RecipeDraftV2Props {
@@ -27,6 +27,51 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
             <Head title={`${recipe.title} - Recipe`} />
 
             <div className="flex flex-1 flex-col gap-6 overflow-auto rounded-xl p-4">
+
+                {/* Draft Status and Actions */}
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                        {recipe.is_draft ? (
+                            <div className="flex items-center gap-2 px-3 py-1.5 bg-amber-100 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-full">
+                                <FileText size={16} className="text-amber-600 dark:text-amber-400" />
+                                <span className="text-sm font-medium text-amber-700 dark:text-amber-300">Draft</span>
+                            </div>
+                        ) : (
+                            <div className="flex items-center gap-2 px-3 py-1.5 bg-green-100 dark:bg-green-900/30 border border-green-200 dark:border-green-800 rounded-full">
+                                <Sparkles size={16} className="text-green-600 dark:text-green-400" />
+                                <span className="text-sm font-medium text-green-700 dark:text-green-300">Published</span>
+                            </div>
+                        )}
+                    </div>
+                    
+                    <div className="flex items-center gap-2">
+                        {recipe.is_draft ? (
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="flex items-center gap-2"
+                                onClick={() => {
+                                    router.post(`/recipe-v2/${recipe.uuid}/toggle-draft`);
+                                }}
+                            >
+                                <Save size={16} />
+                                Publish
+                            </Button>
+                        ) : (
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="flex items-center gap-2"
+                                onClick={() => {
+                                    router.post(`/recipe-v2/${recipe.uuid}/toggle-draft`);
+                                }}
+                            >
+                                <Edit size={16} />
+                                Edit as Draft
+                            </Button>
+                        )}
+                    </div>
+                </div>
 
                 {/* Recipe Header */}
                 <div className="grid gap-6 lg:grid-cols-2">
@@ -254,6 +299,9 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                             <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
                                 Nutrition
                             </h2>
+                            <span className="text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">
+                                {(recipe.protein === null ? 0 : 1) + (recipe.carbs === null ? 0 : 1) + (recipe.fat === null ? 0 : 1)} macros
+                            </span>
                         </div>
                         {recipe.calories && recipe.protein && recipe.carbs && recipe.fat ? (
                             <NutritionPieChart

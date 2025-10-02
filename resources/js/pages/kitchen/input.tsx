@@ -3,6 +3,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { SearchableSelect } from '@/components/ui/searchable-select';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Form, useForm } from '@inertiajs/react';
@@ -39,10 +40,36 @@ interface Instruction {
     substeps: SubStep[];
 }
 
+interface RecipeAttributes {
+    diet: Record<string, { label: string; emoji: string }>;
+    allergy: Record<string, { label: string; emoji: string }>;
+    cuisine: Record<string, { label: string; emoji: string }>;
+    type: Record<string, { label: string; emoji: string }>;
+    spice_level: Record<string, { label: string; emoji: string }>;
+}
+
+interface ConfigItem {
+    label: string;
+    image_url: string;
+}
+
 const MAX_INSTRUCTIONS = 6;
 const MAX_SUBSTEPS = 3;
 
-export default function KitchenDraft() {
+const INGREDIENT_UNITS = [
+    'units', 'cups', 'tablespoons', 'teaspoons',
+    'pounds', 'ounces', 'grams', 'kilograms',
+    'pieces', 'slices', 'cloves', 'cans',
+    'bottles', 'packages', 'pinch', 'dash', 'splash'
+];
+
+interface KitchenInputProps {
+    recipeAttributes: RecipeAttributes;
+    ingredients: Record<string, ConfigItem>;
+    equipment: Record<string, ConfigItem>;
+}
+
+export default function KitchenDraft({ recipeAttributes, ingredients, equipment }: KitchenInputProps) {
     const { data, setData, post, processing, errors, reset, wasSuccessful } = useForm<{
         title: string;
         subtitle: string;
@@ -162,7 +189,7 @@ export default function KitchenDraft() {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        post('/kitchen/draft', {
+        post(route('recipe-v2.store'), {
             onSuccess: () => {
                 reset();
             },
@@ -289,98 +316,85 @@ export default function KitchenDraft() {
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             <div className="space-y-2">
                                 <Label htmlFor="diet" className="text-sm">Diet</Label>
-                                <Select value={data.diet} onValueChange={(value) => setData('diet', value)}>
+                                <Select value={data.diet} onValueChange={(value) => setData('diet', value === 'none' ? '' : value)}>
                                     <SelectTrigger id="diet">
                                         <SelectValue placeholder="Select diet" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="none">None</SelectItem>
-                                        <SelectItem value="vegetarian">Vegetarian</SelectItem>
-                                        <SelectItem value="vegan">Vegan</SelectItem>
-                                        <SelectItem value="pescatarian">Pescatarian</SelectItem>
-                                        <SelectItem value="keto">Keto</SelectItem>
-                                        <SelectItem value="paleo">Paleo</SelectItem>
-                                        <SelectItem value="gluten-free">Gluten-free</SelectItem>
-                                        <SelectItem value="dairy-free">Dairy-free</SelectItem>
+                                        {Object.entries(recipeAttributes.diet).map(([key, config]) => (
+                                            <SelectItem key={key} value={key}>
+                                                {config.emoji} {config.label}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             </div>
 
                             <div className="space-y-2">
                                 <Label htmlFor="allergies" className="text-sm">Allergies</Label>
-                                <Select value={data.allergies} onValueChange={(value) => setData('allergies', value)}>
+                                <Select value={data.allergies} onValueChange={(value) => setData('allergies', value === 'none' ? '' : value)}>
                                     <SelectTrigger id="allergies">
                                         <SelectValue placeholder="Select allergies" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="none">None</SelectItem>
-                                        <SelectItem value="nut-free">Nut-free</SelectItem>
-                                        <SelectItem value="dairy-free">Dairy-free</SelectItem>
-                                        <SelectItem value="egg-free">Egg-free</SelectItem>
-                                        <SelectItem value="fish-free">Fish-free</SelectItem>
-                                        <SelectItem value="shellfish-free">Shellfish-free</SelectItem>
-                                        <SelectItem value="soy-free">Soy-free</SelectItem>
-                                        <SelectItem value="gluten-free">Gluten-free</SelectItem>
+                                        {Object.entries(recipeAttributes.allergy).map(([key, config]) => (
+                                            <SelectItem key={key} value={key}>
+                                                {config.emoji} {config.label}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             </div>
 
                             <div className="space-y-2">
                                 <Label htmlFor="cuisine" className="text-sm">Cuisine</Label>
-                                <Select value={data.cuisine} onValueChange={(value) => setData('cuisine', value)}>
+                                <Select value={data.cuisine} onValueChange={(value) => setData('cuisine', value === 'none' ? '' : value)}>
                                     <SelectTrigger id="cuisine">
                                         <SelectValue placeholder="Select cuisine" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="american">American</SelectItem>
-                                        <SelectItem value="italian">Italian</SelectItem>
-                                        <SelectItem value="chinese">Chinese</SelectItem>
-                                        <SelectItem value="mexican">Mexican</SelectItem>
-                                        <SelectItem value="indian">Indian</SelectItem>
-                                        <SelectItem value="japanese">Japanese</SelectItem>
-                                        <SelectItem value="french">French</SelectItem>
-                                        <SelectItem value="thai">Thai</SelectItem>
-                                        <SelectItem value="greek">Greek</SelectItem>
-                                        <SelectItem value="spanish">Spanish</SelectItem>
-                                        <SelectItem value="korean">Korean</SelectItem>
-                                        <SelectItem value="mediterranean">Mediterranean</SelectItem>
+                                        <SelectItem value="none">None</SelectItem>
+                                        {Object.entries(recipeAttributes.cuisine).map(([key, config]) => (
+                                            <SelectItem key={key} value={key}>
+                                                {config.emoji} {config.label}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             </div>
 
                             <div className="space-y-2">
                                 <Label htmlFor="spice" className="text-sm">Spice Level</Label>
-                                <Select value={data.spice} onValueChange={(value) => setData('spice', value)}>
+                                <Select value={data.spice} onValueChange={(value) => setData('spice', value === 'none' ? '' : value)}>
                                     <SelectTrigger id="spice">
                                         <SelectValue placeholder="Select spice level" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="0">None</SelectItem>
-                                        <SelectItem value="1">Mild</SelectItem>
-                                        <SelectItem value="2">Medium</SelectItem>
-                                        <SelectItem value="3">Hot</SelectItem>
-                                        <SelectItem value="4">Very Hot</SelectItem>
-                                        <SelectItem value="5">Extreme</SelectItem>
+                                        <SelectItem value="none">None</SelectItem>
+                                        {Object.entries(recipeAttributes.spice_level).map(([key, config]) => (
+                                            <SelectItem key={key} value={key}>
+                                                {config.emoji} {config.label}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             </div>
 
                             <div className="space-y-2">
                                 <Label htmlFor="meal_type" className="text-sm">Meal Type</Label>
-                                <Select value={data.meal_type} onValueChange={(value) => setData('meal_type', value)}>
+                                <Select value={data.meal_type} onValueChange={(value) => setData('meal_type', value === 'none' ? '' : value)}>
                                     <SelectTrigger id="meal_type">
                                         <SelectValue placeholder="Select meal type" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="breakfast">Breakfast</SelectItem>
-                                        <SelectItem value="brunch">Brunch</SelectItem>
-                                        <SelectItem value="lunch">Lunch</SelectItem>
-                                        <SelectItem value="dinner">Dinner</SelectItem>
-                                        <SelectItem value="snack">Snack</SelectItem>
-                                        <SelectItem value="dessert">Dessert</SelectItem>
-                                        <SelectItem value="appetizer">Appetizer</SelectItem>
-                                        <SelectItem value="side-dish">Side Dish</SelectItem>
-                                        <SelectItem value="beverage">Beverage</SelectItem>
+                                        <SelectItem value="none">None</SelectItem>
+                                        {Object.entries(recipeAttributes.type).map(([key, config]) => (
+                                            <SelectItem key={key} value={key}>
+                                                {config.emoji} {config.label}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             </div>
@@ -504,7 +518,9 @@ export default function KitchenDraft() {
                                             </Label>
                                             <Input
                                                 id={`ingredients[${index}][quantity]`}
-                                                type="text"
+                                                type="number"
+                                                step="0.01"
+                                                min="0"
                                                 placeholder="2"
                                                 value={ingredient.quantity}
                                                 onChange={(e) => updateIngredient(index, 'quantity', e.target.value)}
@@ -516,28 +532,31 @@ export default function KitchenDraft() {
                                             <Label htmlFor={`ingredients[${index}][unit]`} className="text-sm text-zinc-600 dark:text-zinc-400">
                                                 Unit
                                             </Label>
-                                            <Input
-                                                id={`ingredients[${index}][unit]`}
-                                                type="text"
-                                                placeholder="cups"
+                                            <Select
                                                 value={ingredient.unit}
-                                                onChange={(e) => updateIngredient(index, 'unit', e.target.value)}
-                                                name={`ingredients[${index}][unit]`}
-                                                className="placeholder:text-zinc-400"
-                                            />
+                                                onValueChange={(value) => updateIngredient(index, 'unit', value)}
+                                            >
+                                                <SelectTrigger>
+                                                    <SelectValue placeholder="Select unit" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    {INGREDIENT_UNITS.map((unit) => (
+                                                        <SelectItem key={unit} value={unit}>
+                                                            {unit}
+                                                        </SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
                                         </div>
                                         <div className="col-span-7">
                                             <Label htmlFor={`ingredients[${index}][name]`} className="text-sm text-zinc-600 dark:text-zinc-400">
                                                 Ingredient
                                             </Label>
-                                            <Input
-                                                id={`ingredients[${index}][name]`}
-                                                type="text"
-                                                placeholder="all-purpose flour"
+                                            <SearchableSelect
                                                 value={ingredient.name}
-                                                onChange={(e) => updateIngredient(index, 'name', e.target.value)}
-                                                name={`ingredients[${index}][name]`}
-                                                className="placeholder:text-zinc-400"
+                                                onValueChange={(value) => updateIngredient(index, 'name', value)}
+                                                placeholder="Search for ingredient..."
+                                                options={ingredients}
                                             />
                                         </div>
                                     </div>
@@ -600,13 +619,11 @@ export default function KitchenDraft() {
                                 {data.equipment.map((item, index) => (
                                     <div key={index} className="flex gap-3 items-start">
                                         <div className="flex-1">
-                                            <Input
-                                                type="text"
-                                                placeholder="e.g., Large mixing bowl, Whisk, 9-inch cake pan"
+                                            <SearchableSelect
                                                 value={item.name}
-                                                onChange={(e) => updateEquipment(index, e.target.value)}
-                                                name={`equipment[${index}][name]`}
-                                                className="placeholder:text-zinc-400"
+                                                onValueChange={(value) => updateEquipment(index, value)}
+                                                placeholder="Search for equipment..."
+                                                options={equipment}
                                             />
                                         </div>
                                         <Button

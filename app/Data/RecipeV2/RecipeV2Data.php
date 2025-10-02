@@ -18,11 +18,7 @@ class RecipeV2Data extends Data
         public ?string $description,
         public int $servings,
         public int $cook_time,
-        public ?string $diet,
-        public ?string $allergies,
-        public ?string $cuisine,
-        public int $spice,
-        public ?string $meal_type,
+        public ?RecipeV2AttributesData $attributes,
         public ?int $calories,
         public ?float $protein,
         public ?float $carbs,
@@ -56,25 +52,21 @@ class RecipeV2Data extends Data
             description: $recipe->description,
             servings: $recipe->servings,
             cook_time: $recipe->cook_time,
-            diet: $recipe->diet,
-            allergies: $recipe->allergies,
-            cuisine: $recipe->cuisine,
-            spice: $recipe->spice,
-            meal_type: $recipe->meal_type,
+            attributes: $recipe->attributes ? RecipeV2AttributesData::fromConfig($recipe->attributes) : null,
             calories: $recipe->calories,
             protein: $recipe->protein,
             carbs: $recipe->carbs,
             fat: $recipe->fat,
             image_url: $recipe->image_url,
             ingredients: collect($recipe->ingredients)
-                ->map(fn ($ingredient) => new RecipeV2IngredientData(
+                ->map(fn ($ingredient) => RecipeV2IngredientData::fromConfig(
                     name: $ingredient['name'],
                     quantity: $ingredient['quantity'],
                     unit: $ingredient['unit'],
                 ))
                 ->all(),
             equipment: collect($recipe->equipment)
-                ->map(fn ($equipment) => new RecipeV2EquipmentData(
+                ->map(fn ($equipment) => RecipeV2EquipmentData::fromConfig(
                     name: $equipment['name'],
                 ))
                 ->all(),

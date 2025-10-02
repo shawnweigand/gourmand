@@ -43,11 +43,14 @@ Route::middleware([
         return Inertia::render('kitchen/input', [
             // 'preferences' => PreferencesData::fromArray($user->preferences),
             // 'userCredits' => $user->credits,
+            'recipeAttributes' => config('recipe'),
+            'ingredients' => config('ingredients'),
+            'equipment' => config('equipment'),
         ]);
     })->name('kitchen');
 
-    Route::get('cookbook/draft/{recipe}', [RecipeV2Controller::class, 'create'])->name('cookbook.draft');
-    Route::post('kitchen/draft', [RecipeV2Controller::class, 'store'])->name('recipe-v2.store');
+    Route::get('cookbook/{recipe}', [RecipeV2Controller::class, 'create'])->name('cookbook.recipe');
+    Route::post('cookbook/recipe/store', [RecipeV2Controller::class, 'store'])->name('recipe-v2.store');
 
     // Route::get('kitchen/builder', function () {
     //     $user = Auth::user();
@@ -98,6 +101,7 @@ Route::post('/recipes/{recipe}/toggle-save', [RecipeController::class, 'toggleSa
 // RecipeV2 routes
 Route::resource('recipe-v2', RecipeV2Controller::class)->middleware('auth');
 Route::post('/recipe-v2/{recipe}/toggle-save', [RecipeV2Controller::class, 'toggleSave'])->name('recipe-v2.toggle-save')->middleware('auth');
+Route::post('/recipe-v2/{recipe}/toggle-draft', [RecipeV2Controller::class, 'toggleDraft'])->name('recipe-v2.toggle-draft')->middleware('auth');
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products
 Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');

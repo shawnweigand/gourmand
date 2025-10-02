@@ -23,12 +23,8 @@ return new class extends Migration
             $table->integer('servings');
             $table->integer('cook_time'); // in minutes
             
-            // Recipe attributes
-            $table->string('diet')->nullable();
-            $table->string('allergies')->nullable();
-            $table->string('cuisine')->nullable();
-            $table->integer('spice')->default(0); // 0-5 scale
-            $table->string('meal_type')->nullable();
+            // Recipe attributes (combined into JSON field)
+            $table->json('attributes')->nullable(); // {diet, allergies, cuisine, spice, meal_type}
             
             // Nutrition information (per serving)
             $table->integer('calories')->nullable();

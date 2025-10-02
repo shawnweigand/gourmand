@@ -22,7 +22,7 @@ class RecipeV2Controller extends Controller
             abort(403);
         }
 
-        return Inertia::render('recipes/draft-v2', [
+        return Inertia::render('recipes/recipe', [
             'recipe' => RecipeV2Data::fromModel($recipe),
         ]);
     }
@@ -40,12 +40,13 @@ class RecipeV2Controller extends Controller
             'description' => $request->description,
             'servings' => $request->servings,
             'cook_time' => $request->cook_time,
-            'total_time' => $request->total_time,
-            'diet' => $request->diet,
-            'allergies' => $request->allergies,
-            'cuisine' => $request->cuisine,
-            'spice' => $request->spice ?? 0,
-            'meal_type' => $request->meal_type,
+            'attributes' => [
+                'diet' => $request->diet,
+                'allergy' => $request->allergy,
+                'cuisine' => $request->cuisine,
+                'type' => $request->type,
+                'spice_level' => $request->spice_level,
+            ],
             'calories' => $request->calories,
             'protein' => $request->protein,
             'carbs' => $request->carbs,
@@ -58,7 +59,7 @@ class RecipeV2Controller extends Controller
             'is_saved' => false,
         ]);
 
-        return redirect()->back()->with('success', 'Recipe saved successfully!');
+        return redirect()->route('cookbook.recipe', $recipe);
     }
 
     /**
@@ -96,12 +97,13 @@ class RecipeV2Controller extends Controller
         //     'description' => $request->description,
         //     'servings' => $request->servings,
         //     'cook_time' => $request->cook_time,
-        //     'total_time' => $request->total_time,
-        //     'diet' => $request->diet,
-        //     'allergies' => $request->allergies,
-        //     'cuisine' => $request->cuisine,
-        //     'spice' => $request->spice ?? 0,
-        //     'meal_type' => $request->meal_type,
+        //     'attributes' => [
+        //         'diet' => $request->diet,
+        //         'allergy' => $request->allergy,
+        //         'cuisine' => $request->cuisine,
+        //         'type' => $request->type,
+        //         'spice_level' => $request->spice_level,
+        //     ],
         //     'calories' => $request->calories,
         //     'protein' => $request->protein,
         //     'carbs' => $request->carbs,
@@ -140,6 +142,34 @@ class RecipeV2Controller extends Controller
             'success' => $message,
             'recipe_title' => $recipe->title,
             'saved_state' => $recipe->is_saved,
+        ]);
+    }
+
+    /**
+     * Toggle the draft state of a recipe for the authenticated user.
+     */
+    public function toggleDraft(RecipeV2 $recipe): RedirectResponse
+    {
+        $user = Auth::user();
+
+        if (! $user) {
+            return back()->with('error', 'Unauthorized');
+        }
+
+        // Check if the recipe belongs to the user
+        if ($recipe->user_id !== $user->id) {
+            return back()->with('error', 'Unauthorized');
+        }
+
+        // Toggle the draft state
+        $recipe->update(['is_draft' => ! $recipe->is_draft]);
+
+        $message = $recipe->is_draft ? 'Recipe moved to drafts' : 'Recipe published';
+
+        return back()->with([
+            'success' => $message,
+            'recipe_title' => $recipe->title,
+            'draft_state' => $recipe->is_draft,
         ]);
     }
 

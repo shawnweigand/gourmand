@@ -22,11 +22,7 @@ class RecipeV2 extends Model
         'description',
         'servings',
         'cook_time',
-        'diet',
-        'allergies',
-        'cuisine',
-        'spice',
-        'meal_type',
+        'attributes',
         'calories',
         'protein',
         'carbs',
@@ -42,13 +38,13 @@ class RecipeV2 extends Model
     protected function casts(): array
     {
         return [
+            'attributes' => 'array',
             'ingredients' => 'array',
             'equipment' => 'array',
             'instructions' => 'array',
             'protein' => 'decimal:2',
             'carbs' => 'decimal:2',
             'fat' => 'decimal:2',
-            'spice' => 'integer',
             'servings' => 'integer',
             'cook_time' => 'integer',
             'calories' => 'integer',

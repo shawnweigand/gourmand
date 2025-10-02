@@ -22,6 +22,7 @@ class StoreRecipeV2Request extends FormRequest
      */
     public function rules(): array
     {
+        $cookingVerbs = ['add', 'mix', 'stir', 'heat', 'cook', 'chop', 'slice', 'bake', 'fry', 'boil', 'grill', 'season', 'combine', 'pour', 'peel', 'mince']; 
         return [
             'title' => ['required', 'string', 'max:255'],
             'subtitle' => ['nullable', 'string', 'max:255'],
@@ -39,14 +40,14 @@ class StoreRecipeV2Request extends FormRequest
             'fat' => ['nullable', 'numeric', 'min:0'],
             'ingredients' => ['required', 'array', 'min:1'],
             'ingredients.*.name' => ['required', 'string'],
-            'ingredients.*.quantity' => ['required', 'string'],
+            'ingredients.*.quantity' => ['required', 'numeric', 'min:0'],
             'ingredients.*.unit' => ['required', 'string'],
             'equipment' => ['nullable', 'array'],
             'equipment.*.name' => ['required', 'string'],
             'instructions' => ['required', 'array', 'min:1', 'max:6'],
-            'instructions.*.description' => ['required', 'string'],
+            'instructions.*.description' => ['required', 'string', 'min:4', 'regex:/\b(' . implode('|', $cookingVerbs) . ')\b/i'],
             'instructions.*.substeps' => ['nullable', 'array', 'max:3'],
-            'instructions.*.substeps.*.description' => ['required', 'string'],
+            'instructions.*.substeps.*.description' => ['required', 'string', 'min:4', 'regex:/\b(' . implode('|', $cookingVerbs) . ')\b/i'],
         ];
     }
 
@@ -73,8 +74,12 @@ class StoreRecipeV2Request extends FormRequest
             'instructions.min' => 'At least one instruction is required.',
             'instructions.max' => 'Maximum 6 instructions allowed.',
             'instructions.*.description.required' => 'Instruction description is required.',
+            'instructions.*.description.min' => 'Instruction description must be at least 4 characters.',
+            'instructions.*.description.regex' => 'Instruction description must contain a cooking verb.',
             'instructions.*.substeps.max' => 'Maximum 3 sub-steps per instruction.',
             'instructions.*.substeps.*.description.required' => 'Sub-step description is required.',
+            'instructions.*.substeps.*.description.min' => 'Sub-step description must be at least 4 characters.',
+            'instructions.*.substeps.*.description.regex' => 'Sub-step description must contain a cooking verb.',
             'spice.min' => 'Spice level must be between 0 and 5.',
             'spice.max' => 'Spice level must be between 0 and 5.',
             'calories.min' => 'Calories cannot be negative.',
@@ -118,17 +123,17 @@ class StoreRecipeV2Request extends FormRequest
                 $errors->add('equipment', 'Equipment name is required.');
             }
             
-            // Consolidate instruction errors
-            $hasInstructionDescriptionErrors = collect($errors->keys())->filter(fn($key) => str_contains($key, 'instructions.') && str_contains($key, '.description'))->isNotEmpty();
-            if ($hasInstructionDescriptionErrors) {
-                collect($errors->keys())->filter(fn($key) => str_contains($key, 'instructions.') && str_contains($key, '.description'))->each(fn($key) => $errors->forget($key));
+            // Consolidate instruction errors - only consolidate required errors
+            $hasInstructionRequiredErrors = collect($errors->keys())->filter(fn($key) => str_contains($key, 'instructions.') && str_contains($key, '.description.required'))->isNotEmpty();
+            if ($hasInstructionRequiredErrors) {
+                collect($errors->keys())->filter(fn($key) => str_contains($key, 'instructions.') && str_contains($key, '.description.required'))->each(fn($key) => $errors->forget($key));
                 $errors->add('instructions', 'Instruction description is required.');
             }
             
-            // Consolidate substep errors
-            $hasSubstepDescriptionErrors = collect($errors->keys())->filter(fn($key) => str_contains($key, 'substeps.') && str_contains($key, '.description'))->isNotEmpty();
-            if ($hasSubstepDescriptionErrors) {
-                collect($errors->keys())->filter(fn($key) => str_contains($key, 'substeps.') && str_contains($key, '.description'))->each(fn($key) => $errors->forget($key));
+            // Consolidate substep errors - only consolidate required errors
+            $hasSubstepRequiredErrors = collect($errors->keys())->filter(fn($key) => str_contains($key, 'substeps.') && str_contains($key, '.description.required'))->isNotEmpty();
+            if ($hasSubstepRequiredErrors) {
+                collect($errors->keys())->filter(fn($key) => str_contains($key, 'substeps.') && str_contains($key, '.description.required'))->each(fn($key) => $errors->forget($key));
                 $errors->add('instructions', 'Sub-step description is required.');
             }
         });
