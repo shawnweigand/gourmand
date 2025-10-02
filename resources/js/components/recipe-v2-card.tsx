@@ -29,18 +29,18 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
   // Generate diet IDs based on recipe properties - memoized to prevent re-creation
   const dietIds = useMemo(() => {
     const diets = [];
-    if (recipe.diet) {
-      diets.push(recipe.diet.toLowerCase());
+    if (recipe.attributes.diet.label) {
+      diets.push(recipe.attributes.diet.label.toLowerCase());
     }
     return diets;
-  }, [recipe.diet]);
+  }, [recipe.attributes?.diet]);
 
   // Generate flip key for filtering - memoized to prevent re-creation
   const flipKey = useMemo(() => {
     const flipKeyArray = ['recipev2'];
     
-    if (recipe.diet) {
-      flipKeyArray.push(recipe.diet.toLowerCase());
+    if (recipe.attributes.diet.label) {
+      flipKeyArray.push(recipe.attributes.diet.label.toLowerCase());
     }
     
     if (recipe.cook_time < 30) {
@@ -55,9 +55,9 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
       flipKeyArray.push('high-protein');
     }
     
-    if (recipe.spice >= 4) {
+    if (recipe.attributes?.spice >= 4) {
       flipKeyArray.push('very-spicy');
-    } else if (recipe.spice >= 2) {
+    } else if (recipe.attributes?.spice >= 2) {
       flipKeyArray.push('spicy');
     }
 
@@ -66,7 +66,7 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
     }
     
     return flipKeyArray.join(',');
-  }, [recipe.diet, recipe.cook_time, recipe.calories, recipe.protein, recipe.spice, recipe.is_draft]);
+  }, [recipe.attributes?.diet, recipe.cook_time, recipe.calories, recipe.protein, recipe.attributes?.spice, recipe.is_draft]);
 
   const handleToggleSave = (event: React.MouseEvent) => {
     event.preventDefault();

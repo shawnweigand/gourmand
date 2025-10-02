@@ -1,9 +1,9 @@
 import { Head, Link, router } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
-import { WarpDialog, WarpDialogContent, WarpDialogTrigger } from '@/components/ui/warp-dialog';
 import { Button } from '@/components/ui/button';
 import NutritionPieChart from '@/components/nutrition-pie-chart';
-import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText } from 'lucide-react';
+import GenerateImageDialog from '@/components/generate-image-dialog';
+import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText, Upload } from 'lucide-react';
 import { type BreadcrumbItem } from '@/types';
 
 interface RecipeDraftV2Props {
@@ -87,8 +87,41 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                             ) : (
                                 <div className="h-full w-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
                                     <div className="text-center">
-                                        <Utensils size={64} className="text-zinc-400 dark:text-zinc-500 mx-auto mb-3" />
-                                        <p className="text-zinc-500 dark:text-zinc-400 text-base font-medium">No image available</p>
+                                        <Utensils size={64} className="text-zinc-400 dark:text-zinc-500 mx-auto mb-4" />
+                                        <p className="text-zinc-500 dark:text-zinc-400 text-base font-medium mb-4">No image available</p>
+                                        {recipe.is_draft && (
+                                            <div className="flex gap-3 justify-center">
+                                                <GenerateImageDialog
+                                                    trigger={
+                                                        <Button
+                                                            variant="outline"
+                                                            size="sm"
+                                                            className="flex items-center gap-2"
+                                                        >
+                                                            <Sparkles size={16} />
+                                                            Generate
+                                                        </Button>
+                                                    }
+                                                    onGenerate={() => {
+                                                        // TODO: Implement AI image generation
+                                                        console.log('Generate AI image clicked');
+                                                    }}
+                                                    context="recipe"
+                                                />
+                                                <Button
+                                                    variant="outline"
+                                                    size="sm"
+                                                    className="flex items-center gap-2"
+                                                    onClick={() => {
+                                                        // TODO: Implement image upload
+                                                        console.log('Upload image clicked');
+                                                    }}
+                                                >
+                                                    <Upload size={16} />
+                                                    Upload
+                                                </Button>
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
                             )}
@@ -372,8 +405,41 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                                     ) : (
                                         <div className="h-full w-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
                                             <div className="text-center">
-                                                <Utensils size={32} className="text-zinc-400 dark:text-zinc-500 mx-auto mb-2" />
-                                                <p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium">No image</p>
+                                                <Utensils size={32} className="text-zinc-400 dark:text-zinc-500 mx-auto mb-3" />
+                                                <p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium mb-3">No image</p>
+                                                {recipe.is_draft && (
+                                                    <div className="flex gap-2 justify-center">
+                                                        <GenerateImageDialog
+                                                            trigger={
+                                                                <Button
+                                                                    variant="outline"
+                                                                    size="sm"
+                                                                    className="flex items-center gap-1 text-xs px-2 py-1 h-7"
+                                                                >
+                                                                    <Sparkles size={12} />
+                                                                    Generate
+                                                                </Button>
+                                                            }
+                                                            onGenerate={() => {
+                                                                // TODO: Implement AI image generation for step
+                                                            }}
+                                                            context="step"
+                                                            stepIndex={index}
+                                                        />
+                                                        <Button
+                                                            variant="outline"
+                                                            size="sm"
+                                                            className="flex items-center gap-1 text-xs px-2 py-1 h-7"
+                                                            onClick={() => {
+                                                                // TODO: Implement image upload for step
+                                                                console.log('Upload image for step clicked');
+                                                            }}
+                                                        >
+                                                            <Upload size={12} />
+                                                            Upload
+                                                        </Button>
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                     )}
