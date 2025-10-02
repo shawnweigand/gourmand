@@ -77,11 +77,7 @@ subtitle: string | null;
 description: string | null;
 servings: number;
 cook_time: number;
-diet: string | null;
-allergies: string | null;
-cuisine: string | null;
-spice: number;
-meal_type: string | null;
+attributes: any | null;
 calories: number | null;
 protein: number | null;
 carbs: number | null;
@@ -97,11 +93,15 @@ updated_at: string;
 };
 export type RecipeV2EquipmentData = {
 name: string;
+label: string | null;
+image_url: string | null;
 };
 export type RecipeV2IngredientData = {
 name: string;
 quantity: string;
 unit: string;
+label: string | null;
+image_url: string | null;
 };
 export type RecipeV2InstructionData = {
 description: string;

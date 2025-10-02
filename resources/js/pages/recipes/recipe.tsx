@@ -118,91 +118,56 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
 
 
                             {/* Recipe Categories */}
-                            <div className="mt-4">
-                                <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 p-4 bg-zinc-50 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700 justify-items-center">
-                                    {/* Diet */}
-                                    {recipe.diet && (
-                                        <div className="text-center p-1 flex flex-col items-center gap-0.5">
-                                            <div className="text-2xl">
-                                                {recipe.diet === 'vegetarian' ? '🌱' :
-                                                 recipe.diet === 'vegan' ? '🌍' :
-                                                 recipe.diet === 'pescatarian' ? '🐟' :
-                                                 recipe.diet === 'keto' ? '🥓' :
-                                                 recipe.diet === 'gluten-free' ? '🌾' :
-                                                 recipe.diet === 'dairy-free' ? '🥛' :
-                                                 '🍽️'}
+                            {recipe.attributes && (
+                                <div className="mt-4">
+                                    <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 p-4 bg-zinc-50 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700 justify-items-center">
+                                        {/* Diet */}
+                                        {recipe.attributes?.diet && Object.entries(recipe.attributes.diet).map(([key, value]) => (
+                                            <div key={key} className="text-center p-1 flex flex-col items-center gap-0.5">
+                                                <div className="text-2xl">{(value as any).emoji}</div>
+                                                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Diet</div>
+                                                <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{(value as any).label}</div>
                                             </div>
-                                            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Diet</div>
-                                            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 capitalize">{recipe.diet}</div>
-                                        </div>
-                                    )}
+                                        ))}
 
-                                    {/* Cuisine */}
-                                    {recipe.cuisine && (
-                                        <div className="text-center p-1 flex flex-col items-center gap-0.5">
-                                            <div className="text-2xl">
-                                                {recipe.cuisine === 'italian' ? '🇮🇹' :
-                                                 recipe.cuisine === 'chinese' ? '🇨🇳' :
-                                                 recipe.cuisine === 'mexican' ? '🇲🇽' :
-                                                 recipe.cuisine === 'indian' ? '🇮🇳' :
-                                                 recipe.cuisine === 'japanese' ? '🇯🇵' :
-                                                 recipe.cuisine === 'french' ? '🇫🇷' :
-                                                 recipe.cuisine === 'thai' ? '🇹🇭' :
-                                                 recipe.cuisine === 'greek' ? '🇬🇷' :
-                                                 recipe.cuisine === 'american' ? '🇺🇸' :
-                                                 recipe.cuisine === 'spanish' ? '🇪🇸' :
-                                                 recipe.cuisine === 'korean' ? '🇰🇷' :
-                                                 '🌍'}
+                                        {/* Cuisine */}
+                                        {recipe.attributes?.cuisine && Object.entries(recipe.attributes.cuisine).map(([key, value]) => (
+                                            <div key={key} className="text-center p-1 flex flex-col items-center gap-0.5">
+                                                <div className="text-2xl">{(value as any).emoji}</div>
+                                                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Cuisine</div>
+                                                <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{(value as any).label}</div>
                                             </div>
-                                            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Cuisine</div>
-                                            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 capitalize">{recipe.cuisine}</div>
-                                        </div>
-                                    )}
+                                        ))}
 
-                                    {/* Meal Type */}
-                                    {recipe.meal_type && (
-                                        <div className="text-center p-1 flex flex-col items-center gap-0.5">
-                                            <div className="text-2xl">
-                                                {recipe.meal_type === 'breakfast' ? '🌅' :
-                                                 recipe.meal_type === 'lunch' ? '🌞' :
-                                                 recipe.meal_type === 'dinner' ? '🌙' :
-                                                 recipe.meal_type === 'snack' ? '🍪' :
-                                                 recipe.meal_type === 'dessert' ? '🍰' :
-                                                 '🍽️'}
+                                        {/* Meal Type */}
+                                        {recipe.attributes?.type && Object.entries(recipe.attributes.type).map(([key, value]) => (
+                                            <div key={key} className="text-center p-1 flex flex-col items-center gap-0.5">
+                                                <div className="text-2xl">{(value as any).emoji}</div>
+                                                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Type</div>
+                                                <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{(value as any).label}</div>
                                             </div>
-                                            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Meal</div>
-                                            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 capitalize">{recipe.meal_type}</div>
-                                        </div>
-                                    )}
+                                        ))}
 
-                                    {/* Allergies */}
-                                    {recipe.allergies && (
-                                        <div className="text-center p-1 flex flex-col items-center gap-0.5">
-                                            <div className="text-2xl">⚠️</div>
-                                            <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Allergies</div>
-                                            <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{recipe.allergies}</div>
-                                        </div>
-                                    )}
+                                        {/* Allergies */}
+                                        {recipe.attributes?.allergy && Object.entries(recipe.attributes.allergy).map(([key, value]) => (
+                                            <div key={key} className="text-center p-1 flex flex-col items-center gap-0.5">
+                                                <div className="text-2xl">{(value as any).emoji}</div>
+                                                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Allergy</div>
+                                                <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{(value as any).label}</div>
+                                            </div>
+                                        ))}
 
-                                    {/* Spice Level */}
-                                    <div className="text-center p-1 flex flex-col items-center gap-0.5">
-                                        <div className="text-2xl">
-                                            {recipe.spice === 0 ? '😌' :
-                                             recipe.spice === 1 ? '😊' :
-                                             recipe.spice === 2 ? '🌶️' :
-                                             recipe.spice === 3 ? '🥵' : '🔥'}
-                                        </div>
-                                        <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Spice</div>
-                                        <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                                            {recipe.spice === 0 ? 'None' :
-                                             recipe.spice === 1 ? 'Mild' :
-                                             recipe.spice === 2 ? 'Medium' :
-                                             recipe.spice === 3 ? 'Spicy' : 'Hot'}
-                                        </div>
+                                        {/* Spice Level */}
+                                        {recipe.attributes?.spice_level && Object.entries(recipe.attributes.spice_level).map(([key, value]) => (
+                                            <div key={key} className="text-center p-1 flex flex-col items-center gap-0.5">
+                                                <div className="text-2xl">{(value as any).emoji}</div>
+                                                <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">Spice</div>
+                                                <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{(value as any).label}</div>
+                                            </div>
+                                        ))}
                                     </div>
-
                                 </div>
-                            </div>
+                            )}
                         </div>
 
                         {/* Recipe Stats */}
@@ -257,7 +222,7 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                                     {recipe.ingredients.length} items
                                 </span>
                             </div>
-                            <button
+                            {/* <button
                                 className="w-48 h-12 rounded-lg overflow-hidden transition-all duration-200 hover:shadow-md border-0 hover:border hover:border-zinc-300 dark:hover:border-zinc-600 hover:scale-100 transform-none"
                                 onClick={() => {
                                     // TODO: Implement Instacart checkout functionality
@@ -269,13 +234,23 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                                     alt="Checkout to Instacart"
                                     className="w-full h-full object-cover"
                                 />
-                            </button>
+                            </button> */}
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {recipe.ingredients.map((ingredient: App.Data.RecipeV2.RecipeV2IngredientData, index: number) => (
                                 <div key={index} className="flex items-center gap-3">
-                                    <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0">
-                                        <span className="text-2xl">🥕</span>
+                                    <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                                        {ingredient.image_url ? (
+                                            <img
+                                                src={ingredient.image_url}
+                                                alt={ingredient.name}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        ) : (
+                                            <span className="text-lg font-semibold text-zinc-600 dark:text-zinc-400">
+                                                {ingredient.name.charAt(0).toUpperCase()}
+                                            </span>
+                                        )}
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
@@ -338,8 +313,18 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                         <div className="grid grid-cols-2 gap-4">
                             {recipe.equipment.map((item: App.Data.RecipeV2.RecipeV2EquipmentData, index: number) => (
                                 <div key={index} className="flex items-center gap-3">
-                                    <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0">
-                                        <span className="text-2xl">🔪</span>
+                                    <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                                        {item.image_url ? (
+                                            <img
+                                                src={item.image_url}
+                                                alt={item.name}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        ) : (
+                                            <span className="text-lg font-semibold text-zinc-600 dark:text-zinc-400">
+                                                {item.name.charAt(0).toUpperCase()}
+                                            </span>
+                                        )}
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">

@@ -6,18 +6,27 @@ use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
+class AttributeData extends Data
+{
+    public function __construct(
+        public string $label,
+        public string $emoji,
+    ) {}
+}
+
+#[TypeScript]
 class RecipeV2AttributesData extends Data
 {
     public function __construct(
-        /** @var array<string, array{label: string, emoji: string}> */
+        /** @var array<string, AttributeData>|null */
         public ?array $diet,
-        /** @var array<string, array{label: string, emoji: string}> */
+        /** @var array<string, AttributeData>|null */
         public ?array $allergy,
-        /** @var array<string, array{label: string, emoji: string}> */
+        /** @var array<string, AttributeData>|null */
         public ?array $cuisine,
-        /** @var array<string, array{label: string, emoji: string}> */
+        /** @var array<string, AttributeData>|null */
         public ?array $type,
-        /** @var array<string, array{label: string, emoji: string}> */
+        /** @var array<string, AttributeData>|null */
         public ?array $spice_level,
     ) {}
 
@@ -49,13 +58,25 @@ class RecipeV2AttributesData extends Data
         // Handle single string value
         if (is_string($attributeValue)) {
             return isset($configValues[$attributeValue]) 
-                ? [$attributeValue => $configValues[$attributeValue]] 
+                ? [$attributeValue => new AttributeData(
+                    label: $configValues[$attributeValue]['label'],
+                    emoji: $configValues[$attributeValue]['emoji']
+                )] 
                 : null;
         }
 
         // Handle array of strings
         if (is_array($attributeValue)) {
-            return array_intersect_key($configValues, array_flip($attributeValue));
+            $result = [];
+            foreach ($attributeValue as $key) {
+                if (isset($configValues[$key])) {
+                    $result[$key] = new AttributeData(
+                        label: $configValues[$key]['label'],
+                        emoji: $configValues[$key]['emoji']
+                    );
+                }
+            }
+            return $result;
         }
 
         return null;
