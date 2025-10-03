@@ -29,7 +29,7 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
   // Generate diet IDs based on recipe properties - memoized to prevent re-creation
   const dietIds = useMemo(() => {
     const diets = [];
-    if (recipe.attributes.diet.label) {
+    if (recipe.attributes.diet?.label) {
       diets.push(recipe.attributes.diet.label.toLowerCase());
     }
     return diets;
@@ -39,7 +39,7 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
   const flipKey = useMemo(() => {
     const flipKeyArray = ['recipev2'];
     
-    if (recipe.attributes.diet.label) {
+    if (recipe.attributes.diet?.label) {
       flipKeyArray.push(recipe.attributes.diet.label.toLowerCase());
     }
     
