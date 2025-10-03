@@ -31,8 +31,8 @@ services:
       - gourmand_app
     depends_on:
       - vite
-      # - pgsql
-      # - redis
+      - pgsql
+      - redis
 
   vite:
     container_name: gourmand_vite
@@ -66,16 +66,33 @@ services:
     networks:
       - gourmand_app
 
-  # redis:
-  #   container_name: gourmand_redis
-  #   image: redis:latest
-  #   restart: always
-  #   ports:
-  #     - "6379:6379"
-  #   networks:
-  #     - gourmand_app
-  #   volumes:
-  #       - gourmand_redis_data:/data
+  redis:
+    container_name: gourmand_redis
+    image: redis:latest
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - gourmand_app
+    volumes:
+        - gourmand_redis_data:/data
+
+  horizon:
+    container_name: gourmand_horizon
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gourmand
+    working_dir: /var/www/html/
+    command: php artisan horizon
+    volumes:
+      - ".:/var/www/html/"
+    networks:
+      - gourmand_app
+    depends_on:
+      - pgsql
+      - redis
+    restart: unless-stopped
 
 networks:
   gourmand_app:
@@ -83,4 +100,4 @@ networks:
 
 volumes:
   gourmand_pgsql_data:
-  # gourmand_redis_data:
+  gourmand_redis_data:

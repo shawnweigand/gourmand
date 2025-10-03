@@ -45,9 +45,9 @@ class StoreRecipeV2Request extends FormRequest
             'equipment' => ['nullable', 'array'],
             'equipment.*.name' => ['required', 'string'],
             'instructions' => ['required', 'array', 'min:1', 'max:6'],
-            'instructions.*.description' => ['required', 'string', 'min:4', 'regex:/\b(' . implode('|', $cookingVerbs) . ')\b/i'],
+            'instructions.*.description' => ['required', 'string'],//, 'min:4', 'regex:/\b(' . implode('|', $cookingVerbs) . ')\b/i'],
             'instructions.*.substeps' => ['nullable', 'array', 'max:3'],
-            'instructions.*.substeps.*.description' => ['required', 'string', 'min:4', 'regex:/\b(' . implode('|', $cookingVerbs) . ')\b/i'],
+            'instructions.*.substeps.*.description' => ['required', 'string'],//, 'min:4', 'regex:/\b(' . implode('|', $cookingVerbs) . ')\b/i'],
         ];
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\RecipeV2\Image\GenerateCoverImage;
 use App\Actions\Replicate\prunnai\flux1dev;
 use App\Data\RecipeV2\RecipeV2Data;
 use App\Http\Requests\StoreRecipeV2Request;
@@ -26,7 +27,7 @@ class RecipeV2Controller extends Controller
         }
 
         return Inertia::render('recipes/recipe', [
-            'recipe' => RecipeV2Data::fromModel($recipe),
+            'recipe' => fn () => RecipeV2Data::fromModel($recipe),
         ]);
     }
 
@@ -191,6 +192,10 @@ class RecipeV2Controller extends Controller
 
     public function generateImage(Request $request, RecipeV2 $recipe): RedirectResponse
     {
+        $recipe->update([
+            'image_url' => 'loading',
+        ]);
+
         try {
             $context = $request->context;
             
@@ -207,14 +212,12 @@ class RecipeV2Controller extends Controller
                     'ingredients' => $ingredients,
                 ])->render();
 
-                $modelRun = flux1dev::run($prompt);
-                $image = $modelRun['output'];
+                Log::info('Dispatching image generation for recipe: ' . $recipe->title);
 
-                Log::info('Image generated successfully', ['image' => $image]);
+                GenerateCoverImage::dispatch($recipe, $prompt);
 
-                $recipe->update([
-                    'image_url' => $image,
-                ]);
+                return back()->with('success', 'Image is being generated');
+
             }
             
             return back()->with('success', 'Image generated successfully!');

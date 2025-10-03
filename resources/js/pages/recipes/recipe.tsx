@@ -3,7 +3,7 @@ import AppLayout from '@/layouts/app-layout';
 import { Button } from '@/components/ui/button';
 import NutritionPieChart from '@/components/nutrition-pie-chart';
 import GenerateImageDialog from '@/components/generate-image-dialog';
-import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText, Upload } from 'lucide-react';
+import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText, Upload, Loader2 } from 'lucide-react';
 import { type BreadcrumbItem } from '@/types';
 
 interface RecipeDraftV2Props {
@@ -78,7 +78,14 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                     {/* Recipe Image */}
                     <div className="relative">
                         <div className="aspect-[4/3] overflow-hidden rounded-2xl">
-                            {recipe.image_url ? (
+                            {recipe.image_url === 'loading' ? (
+                                <div className="h-full w-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+                                    <div className="text-center">
+                                        <Loader2 size={64} className="text-blue-500 dark:text-blue-400 mx-auto mb-4 animate-spin" />
+                                        <p className="text-zinc-500 dark:text-zinc-400 text-base font-medium mb-4">Generating image...</p>
+                                    </div>
+                                </div>
+                            ) : recipe.image_url ? (
                                 <img
                                     src={recipe.image_url}
                                     alt={recipe.title}
@@ -397,7 +404,14 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                             <div key={index} className="group relative bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6 hover:shadow-lg transition-all duration-300">
                                 {/* Step Image */}
                                 <div className="relative aspect-video overflow-hidden rounded-lg mb-4">
-                                    {instruction.image_url ? (
+                                    {instruction.image_url === 'loading' ? (
+                                        <div className="h-full w-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+                                            <div className="text-center">
+                                                <Loader2 size={32} className="text-blue-500 dark:text-blue-400 mx-auto mb-3 animate-spin" />
+                                                <p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium mb-3">Generating image...</p>
+                                            </div>
+                                        </div>
+                                    ) : instruction.image_url ? (
                                         <img
                                             src={instruction.image_url}
                                             alt={`Step ${index + 1}`}
