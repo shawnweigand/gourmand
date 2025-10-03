@@ -85,9 +85,9 @@ Route::middleware([
         $userSavedRecipeUuids = $user->recipesV2()->where('is_saved', true)->pluck('uuid')->toArray();
 
         return Inertia::render('cookbook', [
-            'allRecipes' => fn () => RecipeData::collect($allRecipes),
+            'allRecipes' => [],//fn () => RecipeData::collect($allRecipes),
             'recipesV2' => fn () => RecipeV2Data::collect($recipesV2),
-            'userSavedRecipeSlugs' => $userSavedRecipeSlugs,
+            'userSavedRecipeSlugs' => [],//$userSavedRecipeSlugs,
             'userSavedRecipeUuids' => $userSavedRecipeUuids,
         ]);
     })->name('cookbook');

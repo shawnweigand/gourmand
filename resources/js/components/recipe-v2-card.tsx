@@ -95,7 +95,7 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
             <MorphingDialogImage
               src={recipe.image_url}
               alt={recipe.title}
-              className="h-80 w-full object-cover"
+              className="h-80 w-full object-cover object-center"
             />
           ) : (
             <div className="h-80 w-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
@@ -186,7 +186,7 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
               <MorphingDialogImage
                 src={recipe.image_url}
                 alt={recipe.title}
-                className="h-full w-full rounded-t-3xl"
+                className="h-full w-full object-cover object-center rounded-t-3xl"
               />
             ) : (
               <div className="h-full w-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center rounded-t-3xl">
