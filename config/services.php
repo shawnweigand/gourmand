@@ -62,4 +62,8 @@ return [
         ]
     ],
 
+    'replicate' => [
+        'api_key' => env('REPLICATE_API_KEY'),
+    ],
+
 ];

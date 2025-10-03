@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Replicate\prunnai\flux1dev;
 use App\Data\RecipeV2\RecipeV2Data;
 use App\Http\Requests\StoreRecipeV2Request;
 use App\Models\RecipeV2;
@@ -11,6 +12,7 @@ use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class RecipeV2Controller extends Controller
 {
@@ -187,23 +189,37 @@ class RecipeV2Controller extends Controller
         //     ->with('success', 'Recipe deleted successfully!');
     }
 
-    public function generateImage(Request $request, RecipeV2 $recipe)
+    public function generateImage(Request $request, RecipeV2 $recipe): RedirectResponse
     {
-        // Log the request data for debugging
-        dd($request->all());
+        try {
+            $context = $request->context;
+            
+            if ($context === 'recipe') {
+                $dishName = $recipe->title;
+                $subtitle = $recipe->subtitle;
+                $description = $recipe->description;
+                $ingredients = array_map(fn($item) => $item['name'], $recipe->ingredients);
 
+                $prompt = view('RecipeV2.Image.CoverImagePrompt', [
+                    'dishName' => $dishName,
+                    'subtitle' => $subtitle,
+                    'description' => $description,
+                    'ingredients' => $ingredients,
+                ])->render();
 
-        // TODO: Implement AI image generation logic
-        // This will handle generating images for:
-        // - Recipe cover image (when step_index is null)
-        // - Specific instruction steps (when step_index is provided)
+                $modelRun = flux1dev::run($prompt);
+                $image = $modelRun['output'];
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Image generation request received',
-            'recipe_uuid' => $recipe->uuid,
-            'step_index' => $request->input('step_index'),
-            'context' => $request->input('context', 'recipe'),
-        ]);
+                Log::info('Image generated successfully', ['image' => $image]);
+
+                $recipe->update([
+                    'image_url' => $image,
+                ]);
+            }
+            
+            return back()->with('success', 'Image generated successfully!');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Failed to generate image. Please try again.');
+        }
     }
 }
