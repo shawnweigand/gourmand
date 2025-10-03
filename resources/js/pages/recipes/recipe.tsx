@@ -165,6 +165,12 @@ return (
 
                             {/* Recipe Categories */}
                             {recipe.attributes && (
+                                recipe.attributes.diet || 
+                                recipe.attributes.cuisine || 
+                                recipe.attributes.type || 
+                                recipe.attributes.allergy || 
+                                recipe.attributes.spice_level
+                            ) && (
                                 <div className="mt-4">
                                     <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 p-4 bg-zinc-50 dark:bg-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-700 justify-items-center">
                                         {/* Diet */}
