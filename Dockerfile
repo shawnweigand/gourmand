@@ -11,6 +11,16 @@ RUN apt-get update && \
     curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
     apt-get install -y nodejs
 
+# ---------------------------
+# Install Microsoft SQL Server PHP drivers
+# ---------------------------
+    # RUN curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add - && \
+    # curl https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list > /etc/apt/sources.list.d/mssql-release.list && \
+    # ACCEPT_EULA=Y apt-get update && \
+    # ACCEPT_EULA=Y apt-get install -y msodbcsql18 unixodbc-dev php-pear php-dev build-essential && \
+    # pecl install sqlsrv pdo_sqlsrv && \
+    # docker-php-ext-enable sqlsrv pdo_sqlsrv
+
 COPY --chown=www-data:www-data . /var/www/html
 
 # Drop back to our unprivileged user
