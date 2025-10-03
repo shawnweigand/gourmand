@@ -198,7 +198,7 @@ class RecipeV2Controller extends Controller
 
         try {
             $context = $request->context;
-            
+
             if ($context === 'recipe') {
                 $dishName = $recipe->title;
                 $subtitle = $recipe->subtitle;
@@ -214,12 +214,13 @@ class RecipeV2Controller extends Controller
 
                 Log::info('Dispatching image generation for recipe: ' . $recipe->title);
 
-                GenerateCoverImage::dispatch($recipe, $prompt);
+                $userUuid = Auth::user()->uuid;
+                GenerateCoverImage::dispatch($recipe, $prompt, $userUuid);
 
                 return back()->with('success', 'Image is being generated');
 
             }
-            
+
             return back()->with('success', 'Image generated successfully!');
         } catch (\Exception $e) {
             return back()->with('error', 'Failed to generate image. Please try again.');

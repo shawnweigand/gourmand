@@ -36,7 +36,7 @@ class flux1dev
             'output_quality' => 80
         ];
         $prediction = $this->replicateService->postPrediction($version, $input);
-        Log::info('flux-1-dev completed successfully', ['prediction' => $prediction]);
+        Log::info('flux-1-dev completed successfully');
 
         return $prediction;
     }
