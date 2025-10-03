@@ -192,18 +192,20 @@ class RecipeV2Controller extends Controller
 
     public function generateImage(Request $request, RecipeV2 $recipe): RedirectResponse
     {
-        $recipe->update([
-            'image_url' => 'loading',
-        ]);
 
         try {
             $context = $request->context;
 
+            $dishName = $recipe->title;
+            $subtitle = $recipe->subtitle;
+            $description = $recipe->description;
+
             if ($context === 'recipe') {
-                $dishName = $recipe->title;
-                $subtitle = $recipe->subtitle;
-                $description = $recipe->description;
                 $ingredients = array_map(fn($item) => $item['name'], $recipe->ingredients);
+
+                $recipe->update([
+                    'image_url' => 'loading',
+                ]);
 
                 $prompt = view('RecipeV2.Image.CoverImagePrompt', [
                     'dishName' => $dishName,
@@ -218,6 +220,26 @@ class RecipeV2Controller extends Controller
                 GenerateCoverImage::dispatch($recipe, $prompt, $userUuid);
 
                 return back()->with('success', 'Image is being generated');
+
+            }
+
+            if ($context === 'step') {
+                // Extract from inputs
+                $step_index = $request->step_index;
+                $instructions = $recipe->instructions;
+
+                // Get current and previous steps
+                $currentStep = $instructions[$step_index];
+                $previousStep = $step_index == 0 ? null : $instructions[$step_index-1];
+
+                // Set image url to loading
+                $currentStep['image_url'] = 'loading';
+                $instructions[$step_index] = $currentStep;
+                dd($instructions);
+                $recipe->update([
+                    'instructions' => $instructions
+                ]);
+
 
             }
 
