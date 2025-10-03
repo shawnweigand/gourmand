@@ -22,5 +22,7 @@ class GenerateCoverImage
         $recipe->update([
             'image_url' => $image,
         ]);
+
+        // Run job to send image to DO bucket and update image_url again
     }
 }

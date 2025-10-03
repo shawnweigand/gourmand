@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePoll } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
 import { Button } from '@/components/ui/button';
 import NutritionPieChart from '@/components/nutrition-pie-chart';
@@ -22,7 +22,12 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
-    return (
+
+    if (recipe.image_url === 'loading') {
+        usePoll(2000)
+    }
+
+return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={`${recipe.title} - Recipe`} />
 
