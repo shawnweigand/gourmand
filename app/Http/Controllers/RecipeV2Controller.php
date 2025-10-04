@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\RecipeV2\Image\GenerateCoverImage;
 use App\Actions\Replicate\prunnai\flux1dev;
+use App\AiAgents\RecipeV2PreviewGeneratorAgent;
 use App\Data\RecipeV2\RecipeV2Data;
 use App\Http\Requests\StoreRecipeV2Request;
 use App\Models\RecipeV2;
@@ -256,17 +257,34 @@ class RecipeV2Controller extends Controller
     {
         $request->validate([
             'prompt' => 'required|string|max:50',
+            'tags' => 'nullable|array',
         ]);
 
-        dd($request->all());
+        // dd($request->all());
 
-        // For now, we'll just log the prompt and redirect back
-        // In the future, this could trigger AI recipe generation
-        Log::info('Recipe prompt submitted', [
+        $tagList = implode(', ', $request->tags ?? []);
+
+        $userPrompt = <<<EOT
+        Description: {$request->prompt}
+        Tags: {$tagList}
+        Generate 3 recipe titles following the given format and rules.
+        EOT;
+
+        Log::info('Submitting recipe prompt for AI generation', [
             'user_id' => Auth::id(),
             'prompt' => $request->prompt,
+            'tags' => $request->tags,
         ]);
 
-        return redirect()->back()->with('success', 'Recipe prompt submitted successfully!');
+        $previewGenerator = RecipeV2PreviewGeneratorAgent::for(Auth::user()->uuid);
+        $response = $previewGenerator->respond($userPrompt);
+
+        Log::info('Recipe prompt created', [
+            'user_id' => Auth::id(),
+            'prompt' => $userPrompt,
+            'response' => $response,
+        ]);
+
+        return redirect()->back()->with('success', $response['titles']);
     }
 }

@@ -2,7 +2,6 @@ import * as React from "react";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Form } from "@inertiajs/react";
 import { cn } from "@/lib/utils";
 
 // --- SVG Icon Components ---
@@ -91,6 +90,15 @@ const MicIcon = (props: React.SVGProps<SVGSVGElement>) => (
         <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
         <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
         <line x1="12" y1="19" x2="12" y2="23"></line>
+    </svg>
+);
+
+const LoadingSpinnerIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" strokeDasharray="31.416" strokeDashoffset="31.416" className="animate-spin" style={{ animationDuration: '1s' }}>
+            <animate attributeName="stroke-dasharray" dur="1s" values="0 31.416;15.708 15.708;0 31.416" repeatCount="indefinite"/>
+            <animate attributeName="stroke-dashoffset" dur="1s" values="0;-15.708;-31.416" repeatCount="indefinite"/>
+        </circle>
     </svg>
 );
 
@@ -206,12 +214,16 @@ const recipePlaceholders = [
     "Make a refreshing smoothie"
 ];
 
-interface PromptBoxProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+interface PromptBoxProps extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'isSubmitting' | 'onFormSubmit'> {
     selectedTags?: { emoji: string; label: string; }[];
+    isSubmitting?: boolean;
+    processing?: boolean;
+    onFormSubmit?: (promptValue: string) => void;
+    setData?: (key: keyof { prompt: string; tags: string[] }, value: any) => void;
 }
 
 export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
-    ({ className, selectedTags = [], ...props }, ref) => {
+    ({ className, selectedTags = [], isSubmitting = false, processing = false, onFormSubmit, setData, ...props }, ref) => {
         const internalTextareaRef = React.useRef<HTMLTextAreaElement>(null);
         const fileInputRef = React.useRef<HTMLInputElement>(null);
         const [value, setValue] = React.useState("");
@@ -245,6 +257,8 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
 
         const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
             setValue(e.target.value);
+            // Only update the prompt field, don't touch tags
+            setData?.('prompt', e.target.value);
             if (props.onChange) props.onChange(e);
         };
 
@@ -273,8 +287,9 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
         };
 
         const handleSubmit = (e: React.FormEvent) => {
+            e.preventDefault();
+
             if (!hasValue) {
-                e.preventDefault();
                 // Provide visual feedback that content is needed
                 const textarea = internalTextareaRef.current;
                 if (textarea) {
@@ -284,8 +299,17 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
                         textarea.style.animation = '';
                     }, 500);
                 }
+                return;
             }
-            // Let Inertia Form handle the actual submission when hasValue is true
+
+            // Call parent callback to handle form submission with prompt value
+            onFormSubmit?.(value);
+
+            // Reset form after a delay to simulate processing
+            setTimeout(() => {
+                setValue("");
+                setImagePreview(null);
+            }, 3000);
         };
 
         const hasValue = value.trim().length > 0 || imagePreview;
@@ -303,9 +327,7 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
                         }
                     `
                 }} />
-                <Form
-                    method="post"
-                    action="/recipe-v2/submit"
+                <div
                     className={cn("flex flex-col rounded-[28px] p-2 shadow-sm transition-colors bg-white border dark:bg-[#303030] dark:border-transparent cursor-text", className)}
                 >
                 <input
@@ -315,16 +337,6 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
                     className="hidden"
                     accept="image/*"
                 />
-
-                {/* Hidden inputs for selected tags - only labels */}
-                {selectedTags.map((tag, index) => (
-                    <input
-                        key={`selected-tag-${index}`}
-                        type="hidden"
-                        name={`selected_tags[${index}]`}
-                        value={tag.label}
-                    />
-                ))}
 
                 {imagePreview && (
                     <Dialog open={isImageDialogOpen} onOpenChange={setIsImageDialogOpen}>
@@ -463,27 +475,32 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
                                 <Tooltip>
                                     <TooltipTrigger asChild>
                                         <button
-                                            type="submit"
+                                            type="button"
                                             onClick={handleSubmit}
+                                            disabled={processing || isSubmitting}
                                             className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                                                hasValue
+                                                hasValue && !processing && !isSubmitting
                                                     ? 'bg-black text-white hover:bg-black/80 dark:bg-white dark:text-black dark:hover:bg-white/80 cursor-pointer'
                                                     : 'bg-black/40 dark:bg-[#515151] text-white/60 dark:text-gray-400 cursor-not-allowed'
                                             }`}
                                         >
-                                            <SendIcon className="h-6 w-6 text-bold" />
-                                            <span className="sr-only">Send message</span>
+                                            {processing || isSubmitting ? (
+                                                <LoadingSpinnerIcon className="h-6 w-6 text-bold" />
+                                            ) : (
+                                                <SendIcon className="h-6 w-6 text-bold" />
+                                            )}
+                                            <span className="sr-only">{processing || isSubmitting ? 'Submitting...' : 'Send message'}</span>
                                         </button>
                                     </TooltipTrigger>
                                     <TooltipContent side="top" showArrow={true}>
-                                        <p>Send</p>
+                                        <p>{isSubmitting ? 'Submitting...' : 'Send'}</p>
                                     </TooltipContent>
                                 </Tooltip>
                             </div>
                         </div>
                     </TooltipProvider>
                 </div>
-                </Form>
+                </div>
             </>
         );
     }

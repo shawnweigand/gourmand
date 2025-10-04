@@ -22,9 +22,10 @@ interface CyclingTagsProps {
         label: string;
     }[];
     onSelectedTagsChange?: (selectedTags: { emoji: string; label: string; }[]) => void;
+    setData?: (key: keyof { prompt: string; tags: string[] }, value: any) => void;
 }
 
-export const CyclingTags: React.FC<CyclingTagsProps> = ({ className, tags, onSelectedTagsChange }) => {
+export const CyclingTags: React.FC<CyclingTagsProps> = React.memo(({ className, tags, onSelectedTagsChange, setData }) => {
     const [currentTags, setCurrentTags] = React.useState<Tag[]>(getRandomTags(tags));
     const [selectedTags, setSelectedTags] = React.useState<Tag[]>([]);
 
@@ -73,6 +74,11 @@ export const CyclingTags: React.FC<CyclingTagsProps> = ({ className, tags, onSel
     React.useEffect(() => {
         onSelectedTagsChange?.(selectedTags);
     }, [selectedTags, onSelectedTagsChange]);
+
+    // Update form data when selected tags change
+    React.useEffect(() => {
+        setData?.('tags', selectedTags.map(tag => tag.label));
+    }, [selectedTags]);
 
     React.useEffect(() => {
         const interval = setInterval(() => {
@@ -160,4 +166,4 @@ export const CyclingTags: React.FC<CyclingTagsProps> = ({ className, tags, onSel
             )}
         </>
     );
-};
+});
