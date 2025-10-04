@@ -248,4 +248,25 @@ class RecipeV2Controller extends Controller
             return back()->with('error', 'Failed to generate image. Please try again.');
         }
     }
+
+    /**
+     * Submit a recipe prompt for AI generation.
+     */
+    public function submit(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'prompt' => 'required|string|max:50',
+        ]);
+
+        dd($request->all());
+
+        // For now, we'll just log the prompt and redirect back
+        // In the future, this could trigger AI recipe generation
+        Log::info('Recipe prompt submitted', [
+            'user_id' => Auth::id(),
+            'prompt' => $request->prompt,
+        ]);
+
+        return redirect()->back()->with('success', 'Recipe prompt submitted successfully!');
+    }
 }

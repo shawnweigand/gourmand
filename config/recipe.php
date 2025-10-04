@@ -216,4 +216,95 @@ return [
         ]
     ],
 
+    'other' => [
+        'quick' => [
+            'label' => 'Quick',
+            'emoji' => '🕒',
+        ],
+        'easy' => [
+            'label' => 'Easy',
+            'emoji' => '👍',
+        ],
+        'healthy' => [
+            'label' => 'Healthy',
+            'emoji' => '🍎',
+        ],
+        'budget' => [
+            'label' => 'Budget',
+            'emoji' => '💰',
+        ],
+        'kid_friendly' => [
+            'label' => 'Kid Friendly',
+            'emoji' => '👶',
+        ],
+        'date_night' => [
+            'label' => 'Date Night',
+            'emoji' => '🍷',
+        ],
+        'family' => [
+            'label' => 'Family Style',
+            'emoji' => '👪',
+        ],
+        'low_calories' => [
+            'label' => 'Low Calories',
+            'emoji' => '🔥',
+        ],
+        'spicy' => [
+            'label' => 'Spicy',
+            'emoji' => '🌶️',
+        ],
+        'sweet' => [
+            'label' => 'Sweet',
+            'emoji' => '🍬',
+        ],
+        'savory' => [
+            'label' => 'Savory',
+            'emoji' => '🍖',
+        ],
+        'sour' => [
+            'label' => 'Sour',
+            'emoji' => '🍋',
+        ],
+        'salty' => [
+            'label' => 'Salty',
+            'emoji' => '🍅',
+        ],
+        'bitter' => [
+            'label' => 'Bitter',
+            'emoji' => '🍋',
+        ],
+        'pasta' => [
+            'label' => 'Pasta',
+            'emoji' => '🍝',
+        ],
+        'soup' => [
+            'label' => 'Soup',
+            'emoji' => '🍜',
+        ],
+        'salad' => [
+            'label' => 'Salad',
+            'emoji' => '🥗',
+        ],
+        'sandwich' => [
+            'label' => 'Sandwich',
+            'emoji' => '🥪',
+        ],
+        'chicken' => [
+            'label' => 'Chicken',
+            'emoji' => '🍗',
+        ],
+        'beef' => [
+            'label' => 'Beef',
+            'emoji' => '🥩',
+        ],
+        'pork' => [
+            'label' => 'Pork',
+            'emoji' => '🍖',
+        ],
+        'fish' => [
+            'label' => 'Fish',
+            'emoji' => '🐟',
+        ],
+    ]
+
 ];

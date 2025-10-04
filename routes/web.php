@@ -40,13 +40,26 @@ Route::middleware([
         // if (!is_null($user->builder)) {
         //     return redirect()->route('kitchen.builder');
         // }
-        return Inertia::render('kitchen/input', [
-            // 'preferences' => PreferencesData::fromArray($user->preferences),
-            // 'userCredits' => $user->credits,
-            'recipeAttributes' => config('recipe'),
-            'ingredients' => config('ingredients'),
-            'equipment' => config('equipment'),
+        $diets = config('recipe.diet');
+        $cuisines = config('recipe.cuisine');
+        $types = config('recipe.type');
+        $other = config('recipe.other');
+
+        // Flatten the nested arrays to get simple arrays of objects with label and emoji
+        $allConfigs = array_merge($diets, $cuisines, $types, $other);
+        $tags = array_values($allConfigs);
+
+        return Inertia::render('kitchen/chat', [
+            'tags' => $tags,
         ]);
+
+        // return Inertia::render('kitchen/input', [
+        //     // 'preferences' => PreferencesData::fromArray($use ->preferences),
+        //     // 'userCredits' => $user->credits,
+        //     'recipeAttributes' => config('recipe'),
+        //     'ingredients' => config('ingredients'),
+        //     'equipment' => config('equipment'),
+        // ]);
     })->name('kitchen');
 
     Route::get('cookbook/{recipe}', [RecipeV2Controller::class, 'create'])->name('cookbook.recipe');
@@ -104,6 +117,7 @@ Route::prefix('recipe-v2')->middleware('auth')->group(function () {
     Route::post('/{recipe}/toggle-save', [RecipeV2Controller::class, 'toggleSave'])->name('recipe-v2.toggle-save');
     Route::post('/{recipe}/toggle-draft', [RecipeV2Controller::class, 'toggleDraft'])->name('recipe-v2.toggle-draft');
     Route::post('/{recipe}/generate-image', [RecipeV2Controller::class, 'generateImage'])->name('recipe-v2.generate-image');
+    Route::post('/submit', [RecipeV2Controller::class, 'submit'])->name('recipe-v2.submit');
 });
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products
