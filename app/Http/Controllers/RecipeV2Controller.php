@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\RecipeV2\Image\GenerateCoverImage;
 use App\Actions\Replicate\prunnai\flux1dev;
+use App\AiAgents\RecipeV2PreviewGeneratorAgent;
 use App\Data\RecipeV2\RecipeV2Data;
 use App\Http\Requests\StoreRecipeV2Request;
 use App\Models\RecipeV2;
@@ -192,18 +193,20 @@ class RecipeV2Controller extends Controller
 
     public function generateImage(Request $request, RecipeV2 $recipe): RedirectResponse
     {
-        $recipe->update([
-            'image_url' => 'loading',
-        ]);
 
         try {
             $context = $request->context;
-            
+
+            $dishName = $recipe->title;
+            $subtitle = $recipe->subtitle;
+            $description = $recipe->description;
+
             if ($context === 'recipe') {
-                $dishName = $recipe->title;
-                $subtitle = $recipe->subtitle;
-                $description = $recipe->description;
                 $ingredients = array_map(fn($item) => $item['name'], $recipe->ingredients);
+
+                $recipe->update([
+                    'image_url' => 'loading',
+                ]);
 
                 $prompt = view('RecipeV2.Image.CoverImagePrompt', [
                     'dishName' => $dishName,
@@ -214,15 +217,74 @@ class RecipeV2Controller extends Controller
 
                 Log::info('Dispatching image generation for recipe: ' . $recipe->title);
 
-                GenerateCoverImage::dispatch($recipe, $prompt);
+                $userUuid = Auth::user()->uuid;
+                GenerateCoverImage::dispatch($recipe, $prompt, $userUuid);
 
                 return back()->with('success', 'Image is being generated');
 
             }
-            
+
+            if ($context === 'step') {
+                // Extract from inputs
+                $step_index = $request->step_index;
+                $instructions = $recipe->instructions;
+
+                // Get current and previous steps
+                $currentStep = $instructions[$step_index];
+                $previousStep = $step_index == 0 ? null : $instructions[$step_index-1];
+
+                // Set image url to loading
+                $currentStep['image_url'] = 'loading';
+                $instructions[$step_index] = $currentStep;
+                dd($instructions);
+                $recipe->update([
+                    'instructions' => $instructions
+                ]);
+
+
+            }
+
             return back()->with('success', 'Image generated successfully!');
         } catch (\Exception $e) {
             return back()->with('error', 'Failed to generate image. Please try again.');
         }
+    }
+
+    /**
+     * Submit a recipe prompt for AI generation.
+     */
+    public function submit(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'prompt' => 'required|string|max:50',
+            'tags' => 'nullable|array',
+        ]);
+
+        // dd($request->all());
+
+        $tagList = implode(', ', $request->tags ?? []);
+
+        $userPrompt = <<<EOT
+        Description: {$request->prompt}
+        Tags: {$tagList}
+        Generate 3 recipe titles following the given format and rules.
+        EOT;
+
+        Log::info('Submitting recipe prompt for AI generation', [
+            'user_id' => Auth::id(),
+            'prompt' => $request->prompt,
+            'tags' => $request->tags,
+        ]);
+
+        $previewGenerator = RecipeV2PreviewGeneratorAgent::for(Auth::user()->uuid);
+        $response = $previewGenerator->respond($userPrompt);
+
+        Log::info('Recipe prompt created', [
+            'user_id' => Auth::id(),
+            'prompt' => $userPrompt,
+            'response' => $response,
+        ]);
+
+        return redirect()->back()->with('success', $response['titles']);
     }
 }

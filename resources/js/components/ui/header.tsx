@@ -69,10 +69,10 @@ export function Header() {
           <div className="hidden md:flex items-center gap-3">
             {auth.user ? (
               <Link
-                href={route('menu')}
+                href={route('kitchen')}
                 className="inline-flex items-center justify-center rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
               >
-                Browse Our Menu
+                Find Your Recipe
               </Link>
             ) : (
               <Link
