@@ -118,6 +118,7 @@ Route::prefix('recipe-v2')->middleware('auth')->group(function () {
     Route::post('/{recipe}/toggle-draft', [RecipeV2Controller::class, 'toggleDraft'])->name('recipe-v2.toggle-draft');
     Route::post('/{recipe}/generate-image', [RecipeV2Controller::class, 'generateImage'])->name('recipe-v2.generate-image');
     Route::post('/submit', [RecipeV2Controller::class, 'submit'])->name('recipe-v2.submit');
+    Route::post('/generate-recipe', [RecipeV2Controller::class, 'generateRecipe'])->name('recipe-v2.generate-recipe');
 });
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products

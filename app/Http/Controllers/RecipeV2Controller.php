@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\RecipeV2\Image\GenerateCoverImage;
 use App\Actions\Replicate\prunnai\flux1dev;
+use App\AiAgents\RecipeV2GeneratorAgent;
 use App\AiAgents\RecipeV2PreviewGeneratorAgent;
 use App\Data\RecipeV2\RecipeV2Data;
 use App\Http\Requests\StoreRecipeV2Request;
@@ -286,5 +287,36 @@ class RecipeV2Controller extends Controller
         ]);
 
         return redirect()->back()->with('success', $response['titles']);
+    }
+
+    public function generateRecipe(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'prompt' => 'required|string|max:50',
+        ]);
+
+        $userPrompt = <<<EOT
+        Create a complete recipe based on this short description:
+        {$request->prompt}
+        The recipe should include all required fields from the structured output schema, with realistic values that match the dish described.
+        EOT;
+
+        dd($userPrompt);
+
+        Log::info('Submitting recipe prompt for AI generation', [
+            'user_id' => Auth::id(),
+            'prompt' => $request->prompt,
+        ]);
+
+        $generator = RecipeV2GeneratorAgent::for(Auth::user()->uuid);
+        $response = $generator->respond($userPrompt);
+
+        Log::info('Recipe generated', [
+            'user_id' => Auth::id(),
+            'prompt' => $request->prompt,
+            'response' => $response,
+        ]);
+
+        return redirect()->back()->with('success', $response['recipe']);
     }
 }

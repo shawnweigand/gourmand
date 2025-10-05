@@ -15,31 +15,31 @@ return new class extends Migration
             $table->id();
             $table->uuid('uuid')->unique();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            
+
             // Basic recipe information
             $table->string('title');
             $table->string('subtitle')->nullable();
             $table->text('description')->nullable();
             $table->integer('servings');
             $table->integer('cook_time'); // in minutes
-            
+
             // Recipe attributes (combined into JSON field)
             $table->json('attributes')->nullable(); // {diet, allergies, cuisine, spice, meal_type}
-            
+
             // Nutrition information (per serving)
             $table->integer('calories')->nullable();
             $table->decimal('protein', 8, 2)->nullable(); // grams
             $table->decimal('carbs', 8, 2)->nullable(); // grams
             $table->decimal('fat', 8, 2)->nullable(); // grams
-            
+
             // Media
             $table->string('image_url')->nullable();
-            
+
             // JSON fields for complex data
             $table->json('ingredients'); // array of {name, quantity, unit}
             $table->json('equipment')->nullable(); // array of {name}
             $table->json('instructions'); // array of {description, image_url, substeps: [{description}]}
-            $table->boolean('is_draft')->default(true);
+            $table->boolean('is_draft')->default(false);
             $table->boolean('is_saved')->default(false);
 
             $table->timestamps();

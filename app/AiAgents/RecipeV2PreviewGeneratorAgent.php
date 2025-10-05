@@ -24,6 +24,7 @@ class RecipeV2PreviewGeneratorAgent extends Agent
         - Each title must start with exactly 2 relevant emojis that match the recipe's theme or key ingredients.
         - The titles should sound natural, descriptive, and appealing, as if they belong on a food blog or recipe app.
         - Titles should only describe the dish itself — do not include adjectives about ease, time, or occasion (e.g. avoid words like easy, quick, simple, lunch, dinner, etc.).
+        - Each title should highlight a different aspect of the dish (such as flavor, key ingredient, or preparation style) to ensure variety.
         - Avoid repeating emojis or reusing exact phrases between titles.
         - Keep each title under 8 words.
         Output format:

@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
-import { useForm, Form, usePage } from "@inertiajs/react";
+import { useForm, Form } from "@inertiajs/react";
 import { PromptBox } from "@/components/ui/prompt-box";
 import { CyclingTags } from "@/components/ui/cycling-tags";
+import { SuggestionButton } from "@/components/ui/suggestion-button";
 import AppLayout from "@/layouts/app-layout";
 import { type BreadcrumbItem } from "@/types";
 import { toast } from "sonner";
@@ -34,6 +35,7 @@ export default function Chat({ tags, flash }: ChatProps) {
     const [selectedTags, setSelectedTags] = React.useState<{ emoji: string; label: string; }[]>([]);
     const [isSubmitting, setIsSubmitting] = React.useState(false);
     const [showLoadingPlaceholders, setShowLoadingPlaceholders] = React.useState(false);
+    const [selectedSuggestion, setSelectedSuggestion] = React.useState<string | null>(null);
 
     const { data, setData, post, processing, reset } = useForm({
         prompt: '',
@@ -42,6 +44,10 @@ export default function Chat({ tags, flash }: ChatProps) {
 
     const handleSelectedTagsChange = React.useCallback((newSelectedTags: { emoji: string; label: string; }[]) => {
         setSelectedTags(newSelectedTags);
+    }, []);
+
+    const handleSuggestionClick = React.useCallback((suggestion: string) => {
+        setSelectedSuggestion(suggestion);
     }, []);
 
     const handleFormSubmit = (promptValue: string) => {
@@ -112,31 +118,13 @@ export default function Chat({ tags, flash }: ChatProps) {
                                 {flash.success && !isSubmitting && (
                                     <div className="space-y-2 mt-10">
                                         {flash.success.map((suggestion, index) => (
-                                            <button
+                                            <SuggestionButton
                                                 key={`${suggestion}-${index}`}
-                                                className="w-full flex items-center justify-between p-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200 text-left group"
-                                                onClick={() => {
-                                                    // Handle suggestion click - could navigate to recipe generation or copy to clipboard
-                                                    console.log('Selected suggestion:', suggestion);
-                                                }}
-                                            >
-                                                <span className="text-gray-900 dark:text-gray-100 font-medium text-sm">
-                                                    {suggestion}
-                                                </span>
-                                                <svg
-                                                    className="w-4 h-4 text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors duration-200"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    viewBox="0 0 24 24"
-                                                >
-                                                    <path
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                        strokeWidth={2}
-                                                        d="M9 5l7 7-7 7"
-                                                    />
-                                                </svg>
-                                            </button>
+                                                suggestion={suggestion}
+                                                index={index}
+                                                selectedSuggestion={selectedSuggestion}
+                                                onSuggestionClick={handleSuggestionClick}
+                                            />
                                         ))}
 
                                         {/* Regenerate link */}
