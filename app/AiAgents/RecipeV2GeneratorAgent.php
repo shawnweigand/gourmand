@@ -39,6 +39,7 @@ class RecipeV2GeneratorAgent extends Agent
         "clove","cloves","can","cans","bottle","bottles","package","packages","pinch","dash","splash"]
         - There must be **a maximum of 6 instructions total**.
         - Each instruction can have **a maximum of 3 substeps**.
+        - The **subtitle** should read as a **continuation or complement of the title**, not a standalone phrase (e.g., "with Fresh Mozzarella & Balsamic Drizzle").
         - is_draft and is_saved must both default to false.
 
         Return JSON matching this exact structure:
@@ -53,7 +54,7 @@ class RecipeV2GeneratorAgent extends Agent
             "diet": ["high_protein"],
             "allergy": ["none"],
             "cuisine": ["italian"],
-            "type": ["main_course"],
+            "type": ["dinner"],
             "spice_level": ["mild"]
         },
         "calories": 520,

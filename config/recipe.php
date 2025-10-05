@@ -163,10 +163,6 @@ return [
             'label' => 'Appetizer',
             'emoji' => '🥗',
         ],
-        'main_course' => [
-            'label' => 'Main Course',
-            'emoji' => '🍽️',
-        ],
         'side_dish' => [
             'label' => 'Side Dish',
             'emoji' => '🥔',

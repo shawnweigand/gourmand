@@ -301,8 +301,6 @@ class RecipeV2Controller extends Controller
         The recipe should include all required fields from the structured output schema, with realistic values that match the dish described.
         EOT;
 
-        dd($userPrompt);
-
         Log::info('Submitting recipe prompt for AI generation', [
             'user_id' => Auth::id(),
             'prompt' => $request->prompt,
@@ -316,6 +314,8 @@ class RecipeV2Controller extends Controller
             'prompt' => $request->prompt,
             'response' => $response,
         ]);
+
+        dd($response);
 
         return redirect()->back()->with('success', $response['recipe']);
     }
