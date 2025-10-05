@@ -87,7 +87,7 @@ export default function Chat({ tags, flash }: ChatProps) {
             <div className="flex min-h-screen w-full flex-col bg-background dark:bg-[#212121]">
                 <div className="w-full max-w-xl mx-auto flex flex-col gap-10 p-4 pt-8">
                     <p className="text-center text-3xl text-foreground">
-                        Whatcha feelin?
+                        Got a craving?
                     </p>
                     <Form onSubmit={handleFormSubmitEvent} method="post">
                         <div className="mt-auto space-y-4">
