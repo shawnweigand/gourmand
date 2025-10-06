@@ -98,6 +98,7 @@ export default function Chat({ tags, flash }: ChatProps) {
                                 processing={processing}
                                 onFormSubmit={handleFormSubmit}
                                 setData={setData}
+                                selectedSuggestion={selectedSuggestion}
                             />
                             <div className="space-y-4">
                                 <CyclingTags

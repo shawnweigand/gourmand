@@ -13,8 +13,28 @@ class GenerateCoverImage
 {
     use AsAction;
 
-    public function handle(RecipeV2 $recipe, string $prompt, string $userUuid)
+    public function handle(RecipeV2 $recipe)
     {
+
+        // Extract the data from the recipe
+        $dishName = $recipe->title;
+        $subtitle = $recipe->subtitle;
+        $description = $recipe->description;
+        $ingredients = array_map(fn($item) => $item['name'], $recipe->ingredients);
+        $userUuid = $recipe->user->uuid;
+
+        // Update the recipe with the loading image
+        $recipe->update([
+            'image_url' => 'loading',
+        ]);
+
+        // Generate the prompt
+        $prompt = view('RecipeV2.Image.CoverImagePrompt', [
+            'dishName' => $dishName,
+            'subtitle' => $subtitle,
+            'description' => $description,
+            'ingredients' => $ingredients,
+        ])->render();
 
         // Run the model to generate the image
         $modelRun = flux1dev::run($prompt);
@@ -24,7 +44,7 @@ class GenerateCoverImage
         $recipe->update([
             'image_url' => $image,
         ]);
-        //////// ITS FAILING HERE ////////
+
         Log::info('Image updated successfully with temp URL', ['image' => $image]);
 
         // Upload the image to Spaces

@@ -309,14 +309,26 @@ class RecipeV2Controller extends Controller
         $generator = RecipeV2GeneratorAgent::for(Auth::user()->uuid);
         $response = $generator->respond($userPrompt);
 
+        // Subtract credit from user
+
+
+        // Create recipe
+        $recipe = RecipeV2::create(array_merge($response, [
+            'user_id' => Auth::id(),
+            'is_draft' => false,
+            'is_saved' => false,
+        ]));
+
         Log::info('Recipe generated', [
             'user_id' => Auth::id(),
             'prompt' => $request->prompt,
             'response' => $response,
         ]);
 
-        dd($response);
+        Log::info('Dispatching image generation for recipe: ' . $recipe->title);
 
-        return redirect()->back()->with('success', $response['recipe']);
+        GenerateCoverImage::dispatch($recipe);
+
+        return redirect()->route('cookbook.recipe', $recipe)->with('success', 'Recipe generated successfully!');
     }
 }

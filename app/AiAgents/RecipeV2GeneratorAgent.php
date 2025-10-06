@@ -74,8 +74,8 @@ class RecipeV2GeneratorAgent extends Agent
             {
             "description": "Prepare the ingredients.",
             "substeps": [
-                "Chop the kale and carrot.",
-                "Trim and cube the pork."
+                { "description": "Chop the kale and carrot." },
+                { "description": "Trim and cube the pork." }
             ]
             }
         ],
@@ -218,7 +218,14 @@ class RecipeV2GeneratorAgent extends Agent
                                 'description' => ['type' => 'string', 'description' => 'Main instruction step'],
                                 'substeps' => [
                                     'type' => 'array',
-                                    'items' => ['type' => 'string'],
+                                    'items' => [
+                                        'type' => 'object',
+                                        'properties' => [
+                                            'description' => ['type' => 'string', 'description' => 'Substep description']
+                                        ],
+                                        'required' => ['description'],
+                                        'additionalProperties' => false
+                                    ],
                                     'description' => 'Optional list of smaller substeps'
                                 ]
                             ],
@@ -237,7 +244,7 @@ class RecipeV2GeneratorAgent extends Agent
                         'default' => false
                     ]
                 ],
-                'required' => ['title', 'description', 'servings', 'cook_time', 'ingredients', 'instructions'],
+                'required' => ['title', 'description', 'servings', 'cook_time', 'ingredients', 'instructions', 'protein', 'carbs', 'fat', 'calories', 'attributes', 'equipment', 'is_draft', 'is_saved'],
                 'additionalProperties' => false,
             ],
             'strict' => true,

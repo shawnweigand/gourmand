@@ -34,7 +34,7 @@ return (
             <div className="flex flex-1 flex-col gap-6 overflow-auto rounded-xl p-4">
 
                 {/* Draft Status and Actions */}
-                <div className="flex items-center justify-between">
+                {/* <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         {recipe.is_draft ? (
                             <div className="flex items-center gap-2 px-3 py-1.5 bg-amber-100 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800 rounded-full">
@@ -48,7 +48,7 @@ return (
                             </div>
                         )}
                     </div>
-                    
+
                     <div className="flex items-center gap-2">
                         {recipe.is_draft ? (
                             <Button
@@ -76,7 +76,7 @@ return (
                             </Button>
                         )}
                     </div>
-                </div>
+                </div> */}
 
                 {/* Recipe Header */}
                 <div className="grid gap-6 lg:grid-cols-2">
@@ -165,10 +165,10 @@ return (
 
                             {/* Recipe Categories */}
                             {recipe.attributes && (
-                                recipe.attributes.diet || 
-                                recipe.attributes.cuisine || 
-                                recipe.attributes.type || 
-                                recipe.attributes.allergy || 
+                                recipe.attributes.diet ||
+                                recipe.attributes.cuisine ||
+                                recipe.attributes.type ||
+                                recipe.attributes.allergy ||
                                 recipe.attributes.spice_level
                             ) && (
                                 <div className="mt-4">

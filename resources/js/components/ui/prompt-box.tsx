@@ -220,10 +220,11 @@ interface PromptBoxProps extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaE
     processing?: boolean;
     onFormSubmit?: (promptValue: string) => void;
     setData?: (key: keyof { prompt: string; tags: string[] }, value: any) => void;
+    selectedSuggestion?: string | null;
 }
 
 export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
-    ({ className, selectedTags = [], isSubmitting = false, processing = false, onFormSubmit, setData, ...props }, ref) => {
+    ({ className, selectedTags = [], isSubmitting = false, processing = false, onFormSubmit, setData, selectedSuggestion, ...props }, ref) => {
         const internalTextareaRef = React.useRef<HTMLTextAreaElement>(null);
         const fileInputRef = React.useRef<HTMLInputElement>(null);
         const [value, setValue] = React.useState("");
@@ -315,6 +316,7 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
         const hasValue = value.trim().length > 0 || imagePreview;
         const activeTool = selectedTool ? toolsList.find(t => t.id === selectedTool) : null;
         const ActiveToolIcon = activeTool?.icon;
+        const isDisabled = processing || isSubmitting || !!selectedSuggestion;
 
         return (
             <>
@@ -477,9 +479,9 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
                                         <button
                                             type="button"
                                             onClick={handleSubmit}
-                                            disabled={processing || isSubmitting}
+                                            disabled={isDisabled}
                                             className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                                                hasValue && !processing && !isSubmitting
+                                                hasValue && !isDisabled
                                                     ? 'bg-black text-white hover:bg-black/80 dark:bg-white dark:text-black dark:hover:bg-white/80 cursor-pointer'
                                                     : 'bg-black/40 dark:bg-[#515151] text-white/60 dark:text-gray-400 cursor-not-allowed'
                                             }`}
@@ -489,11 +491,11 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
                                             ) : (
                                                 <SendIcon className="h-6 w-6 text-bold" />
                                             )}
-                                            <span className="sr-only">{processing || isSubmitting ? 'Submitting...' : 'Send message'}</span>
+                                            <span className="sr-only">{processing || isSubmitting ? 'Submitting...' : selectedSuggestion ? 'Suggestion selected' : 'Send message'}</span>
                                         </button>
                                     </TooltipTrigger>
                                     <TooltipContent side="top" showArrow={true}>
-                                        <p>{isSubmitting ? 'Submitting...' : 'Send'}</p>
+                                        <p>{isSubmitting ? 'Submitting...' : selectedSuggestion ? 'Suggestion selected' : 'Send'}</p>
                                     </TooltipContent>
                                 </Tooltip>
                             </div>
