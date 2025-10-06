@@ -7,7 +7,7 @@ interface SuggestionButtonProps {
     index: number;
     selectedSuggestion: string | null;
     onSuggestionClick: (suggestion: string) => void;
-    selectedTags: string[];
+    selectedTags: { emoji: string; label: string; }[];
 }
 
 export function SuggestionButton({ suggestion, index, selectedSuggestion, onSuggestionClick, selectedTags }: SuggestionButtonProps) {
