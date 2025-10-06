@@ -67,8 +67,9 @@ class RecipeV2Data extends Data
                 ))
                 ->all(),
             equipment: collect($recipe->equipment)
-                ->map(fn ($equipment) => RecipeV2EquipmentData::fromConfig(
+                ->map(fn ($equipment) => new RecipeV2EquipmentData(
                     name: $equipment['name'],
+                    label: $equipment['label'] ?? null,
                 ))
                 ->all(),
             instructions: collect($recipe->instructions)

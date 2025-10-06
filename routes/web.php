@@ -57,7 +57,6 @@ Route::middleware([
         //     // 'preferences' => PreferencesData::fromArray($use ->preferences),
         //     // 'userCredits' => $user->credits,
         //     'recipeAttributes' => config('recipe'),
-        //     'equipment' => config('equipment'),
         // ]);
     })->name('kitchen');
 

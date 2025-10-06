@@ -39,6 +39,7 @@ class RecipeV2GeneratorAgent extends Agent
         "ounce","ounces","gram","grams","kilogram","kilograms","piece","pieces","slice","slices",
         "clove","cloves","can","cans","bottle","bottles","package","packages","pinch","dash","splash"]
         - Each ingredient should include a "label" field with an appropriate emoji representing the ingredient. If no suitable emoji exists for the ingredient, set label to null.
+        - Each equipment item should include a "label" field with an appropriate emoji representing the equipment. If no suitable emoji exists for the equipment, set label to null.
         - There must be **a maximum of 6 instructions total**.
         - Each instruction can have **a maximum of 3 substeps**.
         - The **subtitle** should read as a **continuation or complement of the title**, not a standalone phrase (e.g., "with Fresh Mozzarella & Balsamic Drizzle").
@@ -69,8 +70,8 @@ class RecipeV2GeneratorAgent extends Agent
             { "name": "Kale", "quantity": 2, "unit": "cups", "label": "🥬" }
         ],
         "equipment": [
-            { "name": "Large pot" },
-            { "name": "Wooden spoon" }
+            { "name": "Large pot", "label": "🍲" },
+            { "name": "Wooden spoon", "label": "🥄" }
         ],
         "instructions": [
             {
@@ -210,9 +211,13 @@ class RecipeV2GeneratorAgent extends Agent
                         'items' => [
                             'type' => 'object',
                             'properties' => [
-                                'name' => ['type' => 'string', 'description' => 'Equipment name']
+                                'name' => ['type' => 'string', 'description' => 'Equipment name'],
+                                'label' => [
+                                    'type' => ['string', 'null'],
+                                    'description' => 'Emoji representing the equipment, or null if no suitable emoji exists'
+                                ]
                             ],
-                            'required' => ['name'],
+                            'required' => ['name', 'label'],
                             'additionalProperties' => false
                         ]
                     ],
