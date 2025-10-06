@@ -33,10 +33,12 @@ class RecipeV2GeneratorAgent extends Agent
         - servings must be between 1 and 4.
         - calories, protein, carbs, and fat must be realistic for the meal type.
         - attributes must contain at least one value for cuisine and type; others can be null or empty arrays.
+        - The total number of attribute values across all categories (diet, allergy, cuisine, type, spice_level) must be at least 6.
         - ingredient units must be one of:
         ["cup","cups","tablespoon","tablespoons","teaspoon","teaspoons","pound","pounds",
         "ounce","ounces","gram","grams","kilogram","kilograms","piece","pieces","slice","slices",
         "clove","cloves","can","cans","bottle","bottles","package","packages","pinch","dash","splash"]
+        - Each ingredient should include a "label" field with an appropriate emoji representing the ingredient. If no suitable emoji exists for the ingredient, set label to null.
         - There must be **a maximum of 6 instructions total**.
         - Each instruction can have **a maximum of 3 substeps**.
         - The **subtitle** should read as a **continuation or complement of the title**, not a standalone phrase (e.g., "with Fresh Mozzarella & Balsamic Drizzle").
@@ -51,7 +53,7 @@ class RecipeV2GeneratorAgent extends Agent
         "servings": 4,
         "cook_time": 45,
         "attributes": {
-            "diet": ["high_protein"],
+            "diet": ["high_protein", "gluten_free"],
             "allergy": ["none"],
             "cuisine": ["italian"],
             "type": ["dinner"],
@@ -62,9 +64,9 @@ class RecipeV2GeneratorAgent extends Agent
         "carbs": 28.0,
         "fat": 25.0,
         "ingredients": [
-            { "name": "Pork shoulder", "quantity": 1, "unit": "pound" },
-            { "name": "Cannellini beans", "quantity": 1, "unit": "can" },
-            { "name": "Kale", "quantity": 2, "unit": "cups" }
+            { "name": "Pork shoulder", "quantity": 1, "unit": "pound", "label": "🥩" },
+            { "name": "Cannellini beans", "quantity": 1, "unit": "can", "label": "🫘" },
+            { "name": "Kale", "quantity": 2, "unit": "cups", "label": "🥬" }
         ],
         "equipment": [
             { "name": "Large pot" },
@@ -161,6 +163,7 @@ class RecipeV2GeneratorAgent extends Agent
                                 'description' => 'Spice intensity level'
                             ],
                         ],
+                        'minProperties' => 1,
                         'additionalProperties' => false
                     ],
                     'calories' => [
@@ -191,9 +194,13 @@ class RecipeV2GeneratorAgent extends Agent
                                     'type' => 'string',
                                     'enum' => ['cup','cups','tablespoon','tablespoons','teaspoon','teaspoons','pound','pounds','ounce','ounces','gram','grams','kilogram','kilograms','piece','pieces','slice','slices','clove','cloves','can','cans','bottle','bottles','package','packages','pinch','dash','splash'],
                                     'description' => 'Measurement unit'
+                                ],
+                                'label' => [
+                                    'type' => ['string', 'null'],
+                                    'description' => 'Emoji representing the ingredient, or null if no suitable emoji exists'
                                 ]
                             ],
-                            'required' => ['name', 'quantity', 'unit'],
+                            'required' => ['name', 'quantity', 'unit', 'label'],
                             'additionalProperties' => false
                         ]
                     ],

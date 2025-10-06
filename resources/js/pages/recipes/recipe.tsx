@@ -23,7 +23,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
 
-    if (recipe.image_url === 'loading') {
+    if (!recipe.image_url || recipe.image_url === 'loading') {
         usePoll(2000)
     }
 
@@ -292,17 +292,9 @@ return (
                             {recipe.ingredients.map((ingredient: App.Data.RecipeV2.RecipeV2IngredientData, index: number) => (
                                 <div key={index} className="flex items-center gap-3">
                                     <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 overflow-hidden">
-                                        {ingredient.image_url ? (
-                                            <img
-                                                src={ingredient.image_url}
-                                                alt={ingredient.name}
-                                                className="w-full h-full object-cover"
-                                            />
-                                        ) : (
-                                            <span className="text-lg font-semibold text-zinc-600 dark:text-zinc-400">
-                                                {ingredient.name.charAt(0).toUpperCase()}
-                                            </span>
-                                        )}
+                                        <span className="text-lg font-semibold text-zinc-600 dark:text-zinc-400">
+                                            {ingredient.label ? ingredient.label : ingredient.name.charAt(0).toUpperCase()}
+                                        </span>
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">

@@ -293,12 +293,19 @@ class RecipeV2Controller extends Controller
     {
         $request->validate([
             'prompt' => 'required|string|max:50',
+            'tags' => 'nullable|array',
         ]);
 
+        $tagList = implode(', ', collect($request->tags ?? [])->pluck('label')->toArray());
+
         $userPrompt = <<<EOT
-        Create a complete recipe based on this short description:
+        Create a complete, **original** recipe inspired by the following short description:
         {$request->prompt}
-        The recipe should include all required fields from the structured output schema, with realistic values that match the dish described.
+
+        Tags (to guide the recipe's theme, ingredients, and style):
+        {$request->tagList}
+
+        The recipe should include all required fields from the structured output schema, with realistic values that match the dish described and the tags provided.
         EOT;
 
         Log::info('Submitting recipe prompt for AI generation', [
@@ -307,7 +314,16 @@ class RecipeV2Controller extends Controller
         ]);
 
         $generator = RecipeV2GeneratorAgent::for(Auth::user()->uuid);
-        $response = $generator->respond($userPrompt);
+        try {
+            $response = $generator->respond($userPrompt);
+        } catch (\Exception $e) {
+            Log::error('Failed to generate recipe', [
+                'user_id' => Auth::id(),
+                'prompt' => $request->prompt,
+                'error' => $e->getMessage(),
+            ]);
+            return redirect()->back()->with('error', 'Failed to generate recipe. Please try again.');
+        }
 
         // Subtract credit from user
 

@@ -82,6 +82,12 @@ export default function Chat({ tags, flash }: ChatProps) {
         // when it calls handleFormSubmit with the prompt value
     };
 
+    useEffect(() => {
+        if (flash.error) {
+            toast.error(flash.error);
+        }
+    }, [flash.error]);
+
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <div className="flex min-h-screen w-full flex-col bg-background dark:bg-[#212121]">
@@ -125,13 +131,20 @@ export default function Chat({ tags, flash }: ChatProps) {
                                                 index={index}
                                                 selectedSuggestion={selectedSuggestion}
                                                 onSuggestionClick={handleSuggestionClick}
+                                                selectedTags={selectedTags}
                                             />
                                         ))}
 
                                         {/* Regenerate link */}
                                         <div
-                                            className="flex items-center justify-center gap-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer transition-colors duration-200"
+                                            className={`flex items-center justify-center gap-2 transition-colors duration-200 ${
+                                                selectedSuggestion
+                                                    ? 'text-gray-300 dark:text-gray-600 cursor-not-allowed'
+                                                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer'
+                                            }`}
                                             onClick={() => {
+                                                if (selectedSuggestion) return; // Prevent action if suggestion is selected
+
                                                 // Regenerate suggestions with the same prompt and tags
                                                 setIsSubmitting(true);
                                                 setShowLoadingPlaceholders(true);

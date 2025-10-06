@@ -59,10 +59,11 @@ class RecipeV2Data extends Data
             fat: $recipe->fat,
             image_url: $recipe->image_url,
             ingredients: collect($recipe->ingredients)
-                ->map(fn ($ingredient) => RecipeV2IngredientData::fromConfig(
+                ->map(fn ($ingredient) => new RecipeV2IngredientData(
                     name: $ingredient['name'],
                     quantity: $ingredient['quantity'],
                     unit: $ingredient['unit'],
+                    label: $ingredient['label'] ?? null,
                 ))
                 ->all(),
             equipment: collect($recipe->equipment)

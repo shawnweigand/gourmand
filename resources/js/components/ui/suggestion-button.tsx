@@ -7,11 +7,13 @@ interface SuggestionButtonProps {
     index: number;
     selectedSuggestion: string | null;
     onSuggestionClick: (suggestion: string) => void;
+    selectedTags: string[];
 }
 
-export function SuggestionButton({ suggestion, index, selectedSuggestion, onSuggestionClick }: SuggestionButtonProps) {
+export function SuggestionButton({ suggestion, index, selectedSuggestion, onSuggestionClick, selectedTags }: SuggestionButtonProps) {
     const { post, processing } = useForm({
-        prompt: suggestion
+        prompt: suggestion,
+        tags: selectedTags
     });
 
     const handleClick = () => {
