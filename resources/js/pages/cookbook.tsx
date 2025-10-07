@@ -35,6 +35,19 @@ export default function Cookbook({ allRecipes, recipesV2, userSavedRecipeSlugs, 
         );
     }, [allRecipes, searchQuery]);
 
+    // Filter RecipeV2 based on search query
+    const filteredRecipesV2 = useMemo(() => {
+        if (!searchQuery.trim()) {
+            return recipesV2;
+        }
+
+        const query = searchQuery.toLowerCase().trim();
+        return recipesV2.filter(recipe =>
+            recipe.title.toLowerCase().includes(query) ||
+            (recipe.subtitle && recipe.subtitle.toLowerCase().includes(query))
+        );
+    }, [recipesV2, searchQuery]);
+
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Your Cookbook" />
@@ -47,11 +60,11 @@ export default function Cookbook({ allRecipes, recipesV2, userSavedRecipeSlugs, 
                         className="w-full max-w-lg"
                     />
                 </div>
-                {(filteredRecipes.length > 0 || recipesV2.length > 0) ? (
+                {(filteredRecipes.length > 0 || filteredRecipesV2.length > 0) ? (
                     <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border p-8">
-                        <FlipRevealDemo 
-                            recipes={filteredRecipes} 
-                            recipesV2={recipesV2}
+                        <FlipRevealDemo
+                            recipes={filteredRecipes}
+                            recipesV2={filteredRecipesV2}
                             userSavedRecipeSlugs={userSavedRecipeSlugs}
                             userSavedRecipeUuids={userSavedRecipeUuids}
                             searchQuery={searchQuery}

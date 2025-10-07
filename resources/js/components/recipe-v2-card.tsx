@@ -55,15 +55,9 @@ export const RecipeV2Card = ({ recipe, isSaved = false, onToggleSave }: RecipeV2
       flipKeyArray.push('high-protein');
     }
 
-    if (recipe.attributes?.spice >= 4) {
-      flipKeyArray.push('very-spicy');
-    } else if (recipe.attributes?.spice >= 2) {
-      flipKeyArray.push('spicy');
-    }
-
-    if (recipe.is_draft) {
-      flipKeyArray.push('draft');
-    }
+    // if (recipe.attributes?.spice != "none" && recipe.attributes?.spice != "mild") {
+    //   flipKeyArray.push('spicy');
+    // }
 
     return flipKeyArray.join(',');
   }, [recipe.attributes?.diet, recipe.cook_time, recipe.calories, recipe.protein, recipe.attributes?.spice, recipe.is_draft]);

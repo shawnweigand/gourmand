@@ -35,25 +35,13 @@ import { toast } from "sonner";
 
 
 // Helper function to generate flipKey arrays and diet IDs based on product properties
-const generateFlipKeyAndDiets = (cookingTime: number, calories: number, protein: number, spice: number, dietCount: number) => {
+const generateFlipKeyAndDiets = (cookingTime: number, calories: number, protein: number) => {
     const flipKey: string[] = [];
 
-    // Add diet tags based on dietCount (using the same diet IDs from avatar-group-with-tooltip)
-    const dietTags = ["vegan", "vegetarian", "keto", "dairy-free", "gluten-free"];
-    const selectedDiets = dietTags.slice(0, dietCount);
-    flipKey.push(...selectedDiets);
-
     // Add spice-based tags
-    if (spice >= 4) {
-        flipKey.push("very-spicy");
-    } else if (spice >= 2) {
-        flipKey.push("spicy");
-    }
-
-    // Add time-based tags
-    if (cookingTime < 30) {
-        flipKey.push("under-30-min");
-    }
+    // if (spice != "none" && spice != "mild") {
+    //     flipKey.push("spicy");
+    // }
 
     // Add calorie-based tags
     if (calories < 500) {
@@ -66,8 +54,7 @@ const generateFlipKeyAndDiets = (cookingTime: number, calories: number, protein:
     }
 
     return {
-        flipKey,
-        dietIds: selectedDiets
+        flipKey
     };
 };
 
@@ -259,6 +246,7 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
         router.post(route('recipes.toggle-save', recipeSlug), {}, {
             preserveState: true,
             preserveScroll: true,
+            replace: true,
             only: ['userSavedRecipeSlugs'],
             onError: (errors) => {
                 // Revert the optimistic update on error
@@ -320,6 +308,7 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
         router.post(route('recipe-v2.toggle-save', { recipe: recipeUuid }), {}, {
             preserveState: true,
             preserveScroll: true,
+            replace: true,
             only: ['userSavedRecipeUuids'],
             onError: (errors) => {
                 // Revert the optimistic update on error
@@ -378,42 +367,18 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                 <ToggleGroupItem value="all" className="sm:px-4">
                     All
                 </ToggleGroupItem>
-                <ToggleGroupItem value="popular" className="sm:px-4">
-                    Popular
-                </ToggleGroupItem>
                 <ToggleGroupItem value="under-30-min" className="sm:px-4">
                     &lt; 30 min
                 </ToggleGroupItem>
                 <ToggleGroupItem value="under-500-cal" className="sm:px-4">
                     &lt; 500 cal
                 </ToggleGroupItem>
-                <ToggleGroupItem value="vegan" className="sm:px-4">
-                    Vegan
-                </ToggleGroupItem>
-                <ToggleGroupItem value="vegetarian" className="sm:px-4">
-                    Vegetarian
-                </ToggleGroupItem>
-                <ToggleGroupItem value="keto" className="sm:px-4">
-                    Keto
-                </ToggleGroupItem>
-                <ToggleGroupItem value="dairy-free" className="sm:px-4">
-                    Dairy-Free
-                </ToggleGroupItem>
-                <ToggleGroupItem value="gluten-free" className="sm:px-4">
-                    Gluten-Free
-                </ToggleGroupItem>
                 <ToggleGroupItem value="high-protein" className="sm:px-4">
                     High Protein
                 </ToggleGroupItem>
-                <ToggleGroupItem value="spicy" className="sm:px-4">
+                {/* <ToggleGroupItem value="spicy" className="sm:px-4">
                     Spicy
-                </ToggleGroupItem>
-                <ToggleGroupItem value="very-spicy" className="sm:px-4">
-                    Very Spicy
-                </ToggleGroupItem>
-                <ToggleGroupItem value="draft" className="sm:px-4">
-                    Draft
-                </ToggleGroupItem>
+                </ToggleGroupItem> */}
             </ToggleGroup>
             <FlipRevealWithAnimation className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-8" keys={selectedKeys} showClass="flex" hideClass="hidden" enableAnimation={hasInteracted} savedRecipes={savedRecipes} savedRecipeUuids={savedRecipeUuids}>
                 {/* RecipeV2 Cards - Custom Recipes */}
@@ -439,14 +404,9 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                     }
                     if (recipe.attributes?.spice_level) {
                         const spiceKey = Object.keys(recipe.attributes.spice_level)[0];
-                        if (spiceKey === 'very-spicy') {
-                            flipKey.push('very-spicy');
-                        } else if (spiceKey === 'spicy') {
+                        if (spiceKey === 'spicy') {
                             flipKey.push('spicy');
                         }
-                    }
-                    if (recipe.is_draft) {
-                        flipKey.push('draft');
                     }
                     return (
                         <FlipRevealItem key={`v2-${recipe.uuid}`} flipKey={flipKey.join(',')} data-recipe-id={recipe.uuid}>
@@ -461,12 +421,11 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
 
                 {/* Regular Recipe Cards */}
                 {stateRecipes.map((recipe) => {
-                    const { flipKey, dietIds } = generateFlipKeyAndDiets(
+                    const { flipKey } = generateFlipKeyAndDiets(
                         recipe.ready_in_minutes,
                         recipe.nutrition.calories,
                         recipe.nutrition.protein,
-                        recipe.spice,
-                        recipe.diets.length
+                        // recipe.spice,
                     );
                     const isSaved = savedRecipes.has(recipe.slug);
 
@@ -495,9 +454,9 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                                         alt={recipe.title}
                                         className="h-80 w-full object-cover"
                                     />
-                                    <div className="absolute top-3 left-3">
+                                    {/* <div className="absolute top-3 left-3">
                                         <AvatarGroupWithTooltips selectedDiets={dietIds} />
-                                    </div>
+                                    </div> */}
                                 </div>
                                 <div className="flex flex-grow flex-col p-6 relative">
                                     <div className="flex flex-row items-start justify-between mb-2">
