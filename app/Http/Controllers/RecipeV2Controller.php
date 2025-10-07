@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Actions\RecipeV2\Image\GenerateCoverImage;
+use App\Actions\RecipeV2\Image\GenerateInstructionImages;
 use App\Actions\Replicate\prunnai\flux1dev;
 use App\AiAgents\RecipeV2GeneratorAgent;
 use App\AiAgents\RecipeV2PreviewGeneratorAgent;
@@ -257,7 +258,7 @@ class RecipeV2Controller extends Controller
     public function submit(Request $request): RedirectResponse
     {
         $request->validate([
-            'prompt' => 'required|string|max:50',
+            'prompt' => 'required|string|max:500',
             'tags' => 'nullable|array',
         ]);
 
@@ -344,6 +345,7 @@ class RecipeV2Controller extends Controller
         Log::info('Dispatching image generation for recipe: ' . $recipe->title);
 
         GenerateCoverImage::dispatch($recipe);
+        GenerateInstructionImages::dispatch($recipe);
 
         return redirect()->route('cookbook.recipe', $recipe)->with('success', 'Recipe generated successfully!');
     }

@@ -23,7 +23,12 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
 
-    if (!recipe.image_url || recipe.image_url === 'loading') {
+    // Check instruction images as well
+    if (
+        !recipe.image_url ||
+        recipe.image_url === 'loading' ||
+        recipe.instructions.some(instruction => !instruction.image_url || instruction.image_url === 'loading')
+    ) {
         usePoll(2000)
     }
 
@@ -470,7 +475,7 @@ return (
 
                                 {/* Sub-steps */}
                                 {instruction.substeps.length > 0 && (
-                                    <div className="space-y-2 ml-11">
+                                    <div className="space-y-2 ml-1">
                                         {instruction.substeps.map((subStep: App.Data.RecipeV2.RecipeV2SubStepData, subIndex: number) => (
                                             <div key={subIndex} className="flex gap-3">
                                                 <div className="flex-shrink-0 w-6 h-6 bg-zinc-100 dark:bg-zinc-800 rounded-full flex items-center justify-center">
