@@ -259,6 +259,7 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
         router.post(route('recipes.toggle-save', recipeSlug), {}, {
             preserveState: true,
             preserveScroll: true,
+            only: ['userSavedRecipeSlugs'],
             onError: (errors) => {
                 // Revert the optimistic update on error
                 setSavedRecipes(prev => {
@@ -319,6 +320,7 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
         router.post(route('recipe-v2.toggle-save', { recipe: recipeUuid }), {}, {
             preserveState: true,
             preserveScroll: true,
+            only: ['userSavedRecipeUuids'],
             onError: (errors) => {
                 // Revert the optimistic update on error
                 setSavedRecipeUuids(prev => {
@@ -417,11 +419,14 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                 {/* RecipeV2 Cards - Custom Recipes */}
                 {recipesV2.map((recipe) => {
                     const isSaved = savedRecipeUuids.has(recipe.uuid);
-                    
+
                     // Generate flip key for filtering compatibility
                     const flipKey = ['recipev2'];
-                    if (recipe.diet) {
-                        flipKey.push(recipe.diet.toLowerCase());
+                    if (recipe.attributes?.diet) {
+                        const dietKey = Object.keys(recipe.attributes.diet)[0];
+                        if (dietKey) {
+                            flipKey.push(dietKey.toLowerCase());
+                        }
                     }
                     if (recipe.cook_time < 30) {
                         flipKey.push('under-30-min');
@@ -432,10 +437,13 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                     if (recipe.protein && recipe.protein > 30) {
                         flipKey.push('high-protein');
                     }
-                    if (recipe.spice >= 4) {
-                        flipKey.push('very-spicy');
-                    } else if (recipe.spice >= 2) {
-                        flipKey.push('spicy');
+                    if (recipe.attributes?.spice_level) {
+                        const spiceKey = Object.keys(recipe.attributes.spice_level)[0];
+                        if (spiceKey === 'very-spicy') {
+                            flipKey.push('very-spicy');
+                        } else if (spiceKey === 'spicy') {
+                            flipKey.push('spicy');
+                        }
                     }
                     if (recipe.is_draft) {
                         flipKey.push('draft');
@@ -450,7 +458,7 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                         </FlipRevealItem>
                     );
                 })}
-                
+
                 {/* Regular Recipe Cards */}
                 {stateRecipes.map((recipe) => {
                     const { flipKey, dietIds } = generateFlipKeyAndDiets(
@@ -464,7 +472,7 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
 
                     return (
                     <FlipRevealItem key={recipe.slug} flipKey={flipKey} data-recipe-slug={recipe.slug}>
-                        <MorphingDialog
+                        {/* <MorphingDialog
                             transition={{
                                 type: "spring",
                                 bounce: 0.05,
@@ -476,9 +484,13 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                                     borderRadius: "16px",
                                 }}
                                 className="flex w-full flex-col overflow-hidden border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900"
+                            > */}
+                            <Link
+                                href={route('recipes.show', recipe.slug)}
+                                className="flex w-full flex-col overflow-hidden border border-zinc-950/10 bg-white dark:border-zinc-50/10 dark:bg-zinc-900 rounded-2xl hover:shadow-lg transition-shadow duration-200"
                             >
                                 <div className="relative">
-                                    <MorphingDialogImage
+                                    <img
                                         src={recipe.image}
                                         alt={recipe.title}
                                         className="h-80 w-full object-cover"
@@ -530,12 +542,12 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                                     </div>
                                     <div className="flex flex-col">
                                         <div className="flex-1 min-w-0">
-                                            <MorphingDialogTitle className="text-zinc-950 dark:text-zinc-50 text-base font-semibold truncate">
+                                            <h3 className="text-zinc-950 dark:text-zinc-50 text-base font-semibold truncate">
                                                 {recipe.title}
-                                            </MorphingDialogTitle>
-                                            <MorphingDialogSubtitle className="text-zinc-700 dark:text-zinc-400 text-sm truncate">
+                                            </h3>
+                                            <p className="text-zinc-700 dark:text-zinc-400 text-sm truncate">
                                                 {recipe.subtitle}
-                                            </MorphingDialogSubtitle>
+                                            </p>
                                             <div className="flex items-center gap-3 mt-1">
                                                 <div className="flex items-center gap-1.5">
                                                     <Clock size={16} className="text-zinc-500" />
@@ -553,8 +565,8 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                                         </div>
                                     </div>
                                 </div>
-                            </MorphingDialogTrigger>
-                            <MorphingDialogContainer>
+                            </Link>
+                            {/* <MorphingDialogContainer>
                                 <MorphingDialogContent
                                     style={{
                                         borderRadius: "24px",
@@ -568,7 +580,7 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                                         className="h-full w-full rounded-t-3xl"
                                     />
                                     {/* Nutrition overlay on hover */}
-                                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-t-3xl z-30">
+                                    {/* <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-t-3xl z-30">
                                         <div className="w-72 h-72">
                                             <NutritionPieChart
                                                 nutrition={{
@@ -699,7 +711,7 @@ export const FlipRevealDemo = ({ recipes, recipesV2 = [], userSavedRecipeSlugs, 
                                     </div>
                                 </MorphingDialogContent>
                             </MorphingDialogContainer>
-                        </MorphingDialog>
+                        </MorphingDialog> */}
                     </FlipRevealItem>
                     );
                 })}
