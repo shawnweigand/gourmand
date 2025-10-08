@@ -258,7 +258,7 @@ class RecipeV2Controller extends Controller
     public function submit(Request $request): RedirectResponse
     {
         $request->validate([
-            'prompt' => 'required|string|max:500',
+            'prompt' => 'required|string|max:100',
             'tags' => 'nullable|array',
         ]);
 
@@ -304,7 +304,7 @@ class RecipeV2Controller extends Controller
         {$request->prompt}
 
         Tags (to guide the recipe's theme, ingredients, and style):
-        {$request->tagList}
+        {$tagList}
 
         The recipe should include all required fields from the structured output schema, with realistic values that match the dish described and the tags provided.
         EOT;

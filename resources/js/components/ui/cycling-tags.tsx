@@ -23,9 +23,13 @@ interface CyclingTagsProps {
     }[];
     onSelectedTagsChange?: (selectedTags: { emoji: string; label: string; }[]) => void;
     setData?: (key: keyof { prompt: string; tags: string[] }, value: any) => void;
+    errors?: {
+        tags?: string;
+        prompt?: string;
+    };
 }
 
-export const CyclingTags: React.FC<CyclingTagsProps> = React.memo(({ className, tags, onSelectedTagsChange, setData }) => {
+export const CyclingTags: React.FC<CyclingTagsProps> = React.memo(({ className, tags, onSelectedTagsChange, setData, errors }) => {
     const [currentTags, setCurrentTags] = React.useState<Tag[]>(getRandomTags(tags));
     const [selectedTags, setSelectedTags] = React.useState<Tag[]>([]);
 
@@ -142,6 +146,13 @@ export const CyclingTags: React.FC<CyclingTagsProps> = React.memo(({ className, 
                         </div>
                     ))}
                 </div>
+            )}
+
+            {/* Error message */}
+            {errors?.prompt && (
+                <p className="text-center text-red-500 dark:text-red-400 mb-3 text-sm">
+                    {errors.prompt}
+                </p>
             )}
 
             {/* Help text when no tags are selected */}

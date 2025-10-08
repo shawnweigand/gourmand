@@ -37,7 +37,7 @@ export default function Chat({ tags, flash }: ChatProps) {
     const [showLoadingPlaceholders, setShowLoadingPlaceholders] = React.useState(false);
     const [selectedSuggestion, setSelectedSuggestion] = React.useState<string | null>(null);
 
-    const { data, setData, post, processing, reset } = useForm({
+    const { data, setData, post, processing, reset, errors } = useForm({
         prompt: '',
         tags: [] as string[],
     });
@@ -107,11 +107,12 @@ export default function Chat({ tags, flash }: ChatProps) {
                                 selectedSuggestion={selectedSuggestion}
                             />
                             <div className="space-y-4">
-                                <CyclingTags
-                                    tags={tags}
-                                    onSelectedTagsChange={handleSelectedTagsChange}
-                                    setData={setData}
-                                />
+                            <CyclingTags
+                                tags={tags}
+                                onSelectedTagsChange={handleSelectedTagsChange}
+                                setData={setData}
+                                errors={errors}
+                            />
 
                                 {/* Loading Placeholders */}
                                 {showLoadingPlaceholders && (
