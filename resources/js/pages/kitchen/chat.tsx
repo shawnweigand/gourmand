@@ -90,9 +90,9 @@ export default function Chat({ tags, flash }: ChatProps) {
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <div className="flex min-h-screen w-full flex-col bg-background dark:bg-[#212121]">
+            <div className="flex w-full flex-col bg-background dark:bg-[#212121]">
                 <div className="w-full max-w-xl mx-auto flex flex-col gap-10 p-4 pt-8">
-                    <p className="text-center text-3xl text-foreground">
+                    <p className="text-center text-5xl text-foreground">
                         Got a craving?
                     </p>
                     <Form onSubmit={handleFormSubmitEvent} method="post">
@@ -115,10 +115,10 @@ export default function Chat({ tags, flash }: ChatProps) {
 
                                 {/* Loading Placeholders */}
                                 {showLoadingPlaceholders && (
-                                    <div className="space-y-3 mt-4">
-                                        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse"></div>
-                                        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse w-4/5"></div>
-                                        <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse w-3/5"></div>
+                                    <div className="space-y-4 mt-4">
+                                        <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse"></div>
+                                        <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse w-4/5"></div>
+                                        <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse w-3/5"></div>
                                     </div>
                                 )}
 
@@ -137,7 +137,7 @@ export default function Chat({ tags, flash }: ChatProps) {
 
                                         {/* Regenerate link */}
                                         <div
-                                            className={`flex items-center justify-center gap-2 transition-colors duration-200 ${
+                                            className={`flex items-center justify-center gap-3 py-2 transition-colors duration-200 ${
                                                 selectedSuggestion
                                                     ? 'text-gray-300 dark:text-gray-600 cursor-not-allowed'
                                                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer'
@@ -164,7 +164,7 @@ export default function Chat({ tags, flash }: ChatProps) {
                                             }}
                                         >
                                             <svg
-                                                className="w-4 h-4"
+                                                className="w-5 h-5"
                                                 fill="none"
                                                 stroke="currentColor"
                                                 viewBox="0 0 24 24"
@@ -176,7 +176,7 @@ export default function Chat({ tags, flash }: ChatProps) {
                                                     d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
                                                 />
                                             </svg>
-                                            <span className="text-sm">Regenerate others like this</span>
+                                            <span className="text-base font-medium">Regenerate others like this</span>
                                         </div>
                                     </div>
                                 )}

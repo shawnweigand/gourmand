@@ -263,6 +263,14 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
             if (props.onChange) props.onChange(e);
         };
 
+        const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+            // Submit on Enter, new line on Shift+Enter
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSubmit(e as any);
+            }
+        };
+
         const handlePlusClick = () => {
             fileInputRef.current?.click();
         };
@@ -377,9 +385,10 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
                     rows={1}
                     value={value}
                     onChange={handleInputChange}
+                    onKeyDown={handleKeyDown}
                     name="prompt"
                     placeholder={recipePlaceholders[currentPlaceholderIndex]}
-                    className="custom-scrollbar w-full resize-none border-0 bg-transparent p-3 text-foreground dark:text-white placeholder:text-muted-foreground dark:placeholder:text-gray-300 focus:ring-0 focus-visible:outline-none min-h-12"
+                    className="custom-scrollbar w-full resize-none border-0 bg-transparent p-4 text-lg text-foreground dark:text-white placeholder:text-muted-foreground dark:placeholder:text-gray-300 focus:ring-0 focus-visible:outline-none min-h-16"
                     {...props}
                 />
 

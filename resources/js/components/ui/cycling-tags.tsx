@@ -144,6 +144,13 @@ export const CyclingTags: React.FC<CyclingTagsProps> = React.memo(({ className, 
                 </div>
             )}
 
+            {/* Help text when no tags are selected */}
+            {selectedTags.length === 0 && (
+                <p className="text-center text-gray-500 dark:text-gray-400 mb-3 text-md">
+                    Or start by selecting options 👇
+                </p>
+            )}
+
             {/* Cycling Tags Line */}
             {availableTagsForCycling.length > 0 && (
                 <div className={cn("flex flex-wrap gap-2 justify-center", className)}>

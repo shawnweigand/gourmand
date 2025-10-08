@@ -35,7 +35,7 @@ export function SuggestionButton({ suggestion, index, selectedSuggestion, onSugg
     return (
         <button
             key={`${suggestion}-${index}`}
-            className={`w-full flex items-center justify-between p-2.5 rounded-lg transition-colors duration-200 text-left group disabled:opacity-50 disabled:cursor-not-allowed ${
+            className={`w-full flex items-center justify-between p-4 rounded-xl transition-colors duration-200 text-left group disabled:opacity-50 disabled:cursor-not-allowed ${
                 isSelected
                     ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700'
                     : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
@@ -43,12 +43,12 @@ export function SuggestionButton({ suggestion, index, selectedSuggestion, onSugg
             onClick={handleClick}
             disabled={processing || (selectedSuggestion !== null && !isSelected)}
         >
-            <span className="text-gray-900 dark:text-gray-100 font-medium text-sm">
+            <span className="text-gray-900 dark:text-gray-100 font-medium text-base">
                 {processing ? 'Generating...' : suggestion}
             </span>
             {processing ? (
                 <svg
-                    className="w-4 h-4 text-gray-400 animate-spin"
+                    className="w-5 h-5 text-gray-400 animate-spin"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -62,7 +62,7 @@ export function SuggestionButton({ suggestion, index, selectedSuggestion, onSugg
                 </svg>
             ) : (
                 <svg
-                    className="w-4 h-4 text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors duration-200"
+                    className="w-5 h-5 text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors duration-200"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
