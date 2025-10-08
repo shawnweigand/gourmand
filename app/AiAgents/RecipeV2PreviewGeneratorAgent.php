@@ -51,9 +51,7 @@ class RecipeV2PreviewGeneratorAgent extends Agent
                         'description' => 'List of 3 creative recipe titles, each starting with 2 emojis followed by exactly one space and the recipe name.',
                         'items' => [
                             'type' => 'string',
-                            // Starts with 2 emojis, 1 space, then title text
-                            'pattern' => '^(?:[\p{Emoji}\uFE0F]{1,2}) [^\n]+$',
-                            'description' => 'A single recipe title in the format "🍅🌿 Caprese stuffed bell peppers".',
+                            'description' => 'A single recipe title in the format "🍅🌿 Caprese stuffed bell peppers". Must start with exactly 2 emojis followed by a space and the recipe name.',
                         ],
                         'minItems' => 3,
                         'maxItems' => 3,

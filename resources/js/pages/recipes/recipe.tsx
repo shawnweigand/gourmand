@@ -3,6 +3,7 @@ import AppLayout from '@/layouts/app-layout';
 import { Button } from '@/components/ui/button';
 import NutritionPieChart from '@/components/nutrition-pie-chart';
 import GenerateImageDialog from '@/components/generate-image-dialog';
+import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText, Upload, Loader2 } from 'lucide-react';
 import { type BreadcrumbItem } from '@/types';
 
@@ -302,9 +303,16 @@ return (
                                         </span>
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
-                                            {ingredient.name}
-                                        </div>
+                                        <Tooltip>
+                                            <TooltipTrigger asChild>
+                                                <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                                                    {ingredient.name}
+                                                </div>
+                                            </TooltipTrigger>
+                                            <TooltipContent>
+                                                <p>{ingredient.name}</p>
+                                            </TooltipContent>
+                                        </Tooltip>
                                         <div className="text-xs text-zinc-500 dark:text-zinc-400">
                                             {ingredient.quantity} {ingredient.unit}
                                         </div>
@@ -368,9 +376,16 @@ return (
                                         </span>
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
-                                            {item.name}
-                                        </div>
+                                        <Tooltip>
+                                            <TooltipTrigger asChild>
+                                                <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                                                    {item.name}
+                                                </div>
+                                            </TooltipTrigger>
+                                            <TooltipContent>
+                                                <p>{item.name}</p>
+                                            </TooltipContent>
+                                        </Tooltip>
                                     </div>
                                 </div>
                             ))}

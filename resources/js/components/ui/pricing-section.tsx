@@ -3,8 +3,27 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, Check } from "lucide-react"
+import { ArrowRight, Check, ChefHat, Sparkles, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+
+// Icon mapping for backend-provided icon names
+const iconMap: Record<string, LucideIcon> = {
+  'chef-hat': ChefHat,
+  'sparkles': Sparkles,
+}
+
+function getIcon(iconName: string | React.ReactNode): React.ReactNode {
+  // If already a React node, return as is
+  if (typeof iconName !== 'string') {
+    return iconName
+  }
+
+  // Map string to Lucide icon component
+  const Icon = iconMap[iconName]
+  return Icon ? (
+    <Icon className="w-7 h-7 relative z-10 text-zinc-600 dark:text-zinc-400" />
+  ) : null
+}
 
 interface Feature {
   name: string
@@ -22,7 +41,7 @@ interface PricingTier {
   features: Feature[]
   highlight?: boolean
   badge?: string
-  icon: React.ReactNode
+  icon: string | React.ReactNode
 }
 
 interface PricingSectionProps {
@@ -131,7 +150,7 @@ function PricingSection({ tiers, className }: PricingSectionProps) {
                         : "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400",
                     )}
                   >
-                    {tier.icon}
+                    {getIcon(tier.icon)}
                   </div>
                   <h3 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
                     {tier.name}

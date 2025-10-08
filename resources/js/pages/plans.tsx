@@ -1,12 +1,10 @@
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CreditProgress } from '@/components/ui/credit-progress';
-import { Pricing } from '@/components/ui/pricing';
 import { PricingSection } from '@/components/ui/pricing-section';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem, type SharedData } from '@/types';
 import { Head, usePage } from '@inertiajs/react';
-import { Gem, CreditCard, Sparkles, ChefHat } from 'lucide-react';
+import { Gem } from 'lucide-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     // {
@@ -15,84 +13,30 @@ const breadcrumbs: BreadcrumbItem[] = [
     // },
 ];
 
-const pricingTiers = [
-    {
-        name: "Entrée",
-        price: {
-            monthly: 2,
-            yearly: 19,
-        },
-        description: "Perfect for home cooks exploring new recipes",
-        highlight: true,
-        badge: "Limited Time Offer",
-        icon: (
-            <div className="relative">
-                <ChefHat className="w-7 h-7 relative z-10 text-zinc-600 dark:text-zinc-400" />
-            </div>
-        ),
-        features: [
-            {
-                name: "100 Recipe Credits",
-                description: "Generate up to 100 AI-powered recipes",
-                included: true,
-            },
-            {
-                name: "Basic Recipe Customization",
-                description: "Adjust ingredients and servings",
-                included: true,
-            },
-            {
-                name: "Recipe Library",
-                description: "Save and organize your favorite recipes",
-                included: true,
-            },
-            {
-                name: "Priority Support",
-                description: "24/7 priority email and chat support",
-                included: false,
-            },
-        ],
-    },
-    // {
-    //     name: "Pro",
-    //     price: {
-    //         monthly: 19,
-    //         yearly: 190,
-    //     },
-    //     description: "Ideal for passionate cooks and food enthusiasts",
-    //     highlight: true,
-    //     badge: "Most Popular",
-    //     icon: (
-    //         <div className="relative">
-    //             <Sparkles className="w-7 h-7 relative z-10" />
-    //         </div>
-    //     ),
-    //     features: [
-    //         {
-    //             name: "Unlimited Recipe Credits",
-    //             description: "Generate unlimited AI-powered recipes",
-    //             included: true,
-    //         },
-    //         {
-    //             name: "Advanced Customization",
-    //             description: "Full control over dietary preferences and restrictions",
-    //             included: true,
-    //         },
-    //         {
-    //             name: "Kitchen Assistant",
-    //             description: "AI-powered cooking guidance and tips",
-    //             included: true,
-    //         },
-    //         {
-    //             name: "Priority Support",
-    //             description: "24/7 priority email and chat support",
-    //             included: true,
-    //         },
-    //     ],
-    // }
-];
+interface Feature {
+    name: string;
+    description: string;
+    included: boolean;
+}
 
-export default function Credits() {
+interface PricingTier {
+    name: string;
+    icon: string;
+    price: {
+        monthly: number;
+        yearly: number;
+    };
+    description: string;
+    features: Feature[];
+    highlight?: boolean;
+    badge?: string;
+}
+
+interface PlansPageProps {
+    plans: PricingTier[];
+}
+
+export default function Credits({ plans }: PlansPageProps) {
     const page = usePage<SharedData>();
     const { auth } = page.props;
     const user = auth.user;
@@ -122,7 +66,7 @@ export default function Credits() {
                 </div>
 
                 {/* Pricing Section */}
-                <PricingSection tiers={pricingTiers} className="px-0 py-8" />
+                <PricingSection tiers={plans} className="px-0 py-8" />
             </div>
         </AppLayout>
     );

@@ -84,7 +84,10 @@ Route::middleware([
     // })->name('menu');
 
     Route::get('plans', function () {
-        return Inertia::render('plans');
+        $plans = config('plans.tiers');
+        return Inertia::render('plans', [
+            'plans' => $plans,
+        ]);
     })->name('plans');
 
     Route::get('cookbook', function () {

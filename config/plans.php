@@ -1,5 +1,82 @@
 <?php
 
 return [
-
+    'tiers' => [
+        [
+            'name' => 'Entrée',
+            'icon' => 'chef-hat',
+            'price' => [
+                'monthly' => 2,
+                'yearly' => 19,
+            ],
+            'description' => 'Perfect for home cooks exploring new recipes',
+            'highlight' => true,
+            'badge' => 'Limited Time Offer',
+            'features' => [
+                [
+                    'name' => '50 Recipe Generations',
+                    'description' => 'Generate up to 50 AI-powered recipes per month',
+                    'included' => true,
+                ],
+                [
+                    'name' => 'Step-by-Step Instructions',
+                    'description' => 'Easy to follow images and instructions',
+                    'included' => true,
+                ],
+                [
+                    'name' => 'Recipe Library',
+                    'description' => 'Save and organize your favorite recipes',
+                    'included' => true,
+                ],
+                [
+                    'name' => 'Checkout Ingredients to Instacart',
+                    'description' => 'Coming soon',
+                    'included' => false,
+                ],
+                [
+                    'name' => 'Shareable Recipe Links',
+                    'description' => 'Coming soon',
+                    'included' => false,
+                ],
+                [
+                    'name' => 'Export to PDF',
+                    'description' => 'Coming soon',
+                    'included' => false,
+                ]
+            ],
+        ],
+        // [
+        //     'name' => 'Pro',
+        //     'icon' => 'sparkles',
+        //     'price' => [
+        //         'monthly' => 19,
+        //         'yearly' => 190,
+        //     ],
+        //     'description' => 'Ideal for passionate cooks and food enthusiasts',
+        //     'highlight' => true,
+        //     'badge' => 'Most Popular',
+        //     'features' => [
+        //         [
+        //             'name' => 'Unlimited Recipe Credits',
+        //             'description' => 'Generate unlimited AI-powered recipes',
+        //             'included' => true,
+        //         ],
+        //         [
+        //             'name' => 'Advanced Customization',
+        //             'description' => 'Full control over dietary preferences and restrictions',
+        //             'included' => true,
+        //         ],
+        //         [
+        //             'name' => 'Kitchen Assistant',
+        //             'description' => 'AI-powered cooking guidance and tips',
+        //             'included' => true,
+        //         ],
+        //         [
+        //             'name' => 'Priority Support',
+        //             'description' => '24/7 priority email and chat support',
+        //             'included' => true,
+        //         ],
+        //     ],
+        // ],
+    ],
 ];
