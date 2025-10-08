@@ -47,7 +47,7 @@ export function CreditProgress({
       {showText && (
         <div className="flex justify-between items-center mb-1">
           <span className="text-xs font-medium text-muted-foreground">
-            Credits
+            Generations
           </span>
           <span className="text-xs font-medium text-muted-foreground">
             {currentCredits}/{maxCredits}
