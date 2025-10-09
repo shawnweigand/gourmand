@@ -18,7 +18,7 @@ run: up exec
 
 install:
 	composer install
-	npm install
+	# npm install
 
 migrate:
 	php artisan migrate --force
@@ -32,7 +32,7 @@ seed:
 setup:
 	make install
 	make migrate
-	make schedule
+	# make schedule
 
 ts:
 	php artisan typescript:transform
