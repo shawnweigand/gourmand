@@ -1,37 +1,46 @@
-FROM serversideup/php:8.4-fpm-nginx
+# --- Stage 1: PHP dependencies ---
+FROM serversideup/php:8.4-fpm-nginx-bookworm AS vendor
 
 USER root
+WORKDIR /app
 
-# Install PHP extensions
-RUN docker-php-ext-install bcmath
+# Install required PHP extensions first
+RUN install-php-extensions bcmath pcntl sqlsrv pdo_sqlsrv
 
-# Install Node
-RUN apt-get update && \
-    apt-get install -y curl unixodbc unixodbc-dev && \
-    curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
-    apt-get install -y nodejs
+# Copy only composer files to leverage Docker cache
+COPY composer.json composer.lock ./
 
-# ---------------------------
-# Install Microsoft SQL Server PHP drivers
-# ---------------------------
-    # RUN curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add - && \
-    # curl https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/prod.list > /etc/apt/sources.list.d/mssql-release.list && \
-    # ACCEPT_EULA=Y apt-get update && \
-    # ACCEPT_EULA=Y apt-get install -y msodbcsql18 unixodbc-dev php-pear php-dev build-essential && \
-    # pecl install sqlsrv pdo_sqlsrv && \
-    # docker-php-ext-enable sqlsrv pdo_sqlsrv
+# Install dependencies for production only
+RUN composer install --no-dev --no-scripts --no-progress --prefer-dist --optimize-autoloader
 
-COPY --chown=www-data:www-data . /var/www/html
+# --- Stage 2: Frontend build ---
+FROM node:22-bookworm AS frontend
 
-# Drop back to our unprivileged user
+WORKDIR /app
+COPY package.json package-lock.json ./
+
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
+# --- Stage 3: Final runtime image ---
+FROM serversideup/php:8.4-fpm-nginx-bookworm
+
+USER root
+WORKDIR /var/www/html
+
+# Install required PHP extensions again for runtime
+RUN install-php-extensions bcmath pcntl sqlsrv pdo_sqlsrv \
+    && apt-get update && apt-get install -y --no-install-recommends unixodbc unixodbc-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy built app from previous stages
+COPY --from=vendor /app/vendor ./vendor
+COPY --from=frontend /app/public/build ./public/build
+COPY --chown=www-data:www-data . .
+
 USER www-data
 
-# Install packages
-RUN composer install --quiet --no-dev --no-scripts --no-interaction --no-progress --prefer-dist --optimize-autoloader --ignore-platform-reqs
-
-# Install node dependencies
-RUN npm set progress=false && \
-    npm config set depth 0 && \
-    npm install && \
-    npm run build && \
-    rm -rf node_modules
+# Optimize autoloader (redundant safety step)
+RUN composer dump-autoload --optimize
