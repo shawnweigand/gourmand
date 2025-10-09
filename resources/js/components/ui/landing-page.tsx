@@ -1,6 +1,6 @@
 "use client"
 
-import { Link, useForm } from "@inertiajs/react"
+import { Link, useForm, usePage } from "@inertiajs/react"
 import { motion } from "framer-motion"
 import {
   ArrowRight,
@@ -38,6 +38,7 @@ import { InfiniteSlider } from "@/components/ui/infinite-slider"
 import FAQs from "@/components/ui/faqs-component"
 import DisplayCards from "@/components/ui/display-cards"
 import { ContainerScroll } from "@/components/ui/container-scroll-animation"
+import { SharedData } from "@/types"
 
 // Animation variants
 const fadeIn = {
@@ -180,6 +181,8 @@ export function DesignAgency() {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const switchRef = useRef<HTMLButtonElement>(null);
 
+  const { auth } = usePage<SharedData>().props
+
   const { data, setData, post, processing, errors, reset } = useForm({
     name: '',
     email: '',
@@ -276,7 +279,7 @@ export function DesignAgency() {
                   Recieve personalized recipes, easy-to-folow instructions, and fresh ingredients in <i><u>minutes</u></i>.
                 </p>
                 <div className="flex justify-center mt-8">
-                  <Link href="/login">
+                  <Link href={auth.user ? route('kitchen') : route('login')}>
                     <Button size="lg" className="rounded-3xl px-8 py-6 text-lg">
                       Try for Free
                       <ArrowRight className="ml-2 h-6 w-6" />
