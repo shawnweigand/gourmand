@@ -15,6 +15,8 @@ class CheckoutController extends Controller
         $stripeProductId = $request->stripeProductId;
         $stripePriceId   = $request->stripePriceId;
 
+        dd($stripeProductId, $stripePriceId);
+
         return $request->user()
             ->newSubscription($stripeProductId, $stripePriceId) // Remove if not a subscription product
             // ->trialDays(5)

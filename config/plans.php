@@ -4,18 +4,25 @@ return [
     'tiers' => [
         [
             'name' => 'Entrée',
+            'stripe_product_id' => 'prod_TCfpZZIcBJSTUf',
             'icon' => 'chef-hat',
             'price' => [
-                'monthly' => 2,
-                'yearly' => 19,
+                'monthly' => [
+                    'price' => 1,
+                    'stripe_price_id' => 'price_1SGGTPIP60RQgiQ3YXSxiqN2',
+                ],
+                'yearly' => [
+                    'price' => 9,
+                    'stripe_price_id' => 'price_1SGGTgIP60RQgiQ3ibaOsDap',
+                ],
             ],
             'description' => 'Perfect for home cooks exploring new recipes',
             'highlight' => true,
             'badge' => 'Limited Time Offer',
             'features' => [
                 [
-                    'name' => '50 Recipe Generations',
-                    'description' => 'Generate up to 50 AI-powered recipes per month',
+                    'name' => '20 Recipe Generations',
+                    'description' => 'Generate up to 20 AI-powered recipes per month',
                     'included' => true,
                 ],
                 [

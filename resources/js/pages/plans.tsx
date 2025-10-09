@@ -19,12 +19,17 @@ interface Feature {
     included: boolean;
 }
 
+interface Price {
+    price: number;
+    stripe_price_id: string;
+}
 interface PricingTier {
     name: string;
+    stripe_product_id: string;
     icon: string;
     price: {
-        monthly: number;
-        yearly: number;
+        monthly: Price;
+        yearly: Price;
     };
     description: string;
     features: Feature[];
