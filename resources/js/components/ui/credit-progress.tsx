@@ -23,14 +23,14 @@ export function CreditProgress({
     if (percentage >= 70) return "bg-green-500";
     if (percentage >= 40) return "bg-yellow-500";
     if (percentage >= 20) return "bg-orange-500";
-    return "bg-red-500";
+    return "bg-blue-500";
   };
 
   const getBackgroundColor = (percentage: number) => {
     if (percentage >= 70) return "bg-green-500/20";
     if (percentage >= 40) return "bg-yellow-500/20";
     if (percentage >= 20) return "bg-orange-500/20";
-    return "bg-red-500/20";
+    return "bg-blue-500/20";
   };
 
   const progressColor = getProgressColor(percentage);

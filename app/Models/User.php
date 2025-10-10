@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Data\UserData;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Cashier\Billable;
+use Stripe\Subscription;
 
 class User extends Authenticatable
 {
@@ -80,5 +82,51 @@ class User extends Authenticatable
     public function uniqueIds(): array
     {
         return ['uuid'];
+    }
+
+    public function currentPlan(): ?Subscription
+    {
+        $activeSubscription = $this->subscriptions()->active()->first();
+        if (!$activeSubscription) {
+            return null;
+        }
+        return $activeSubscription->asStripeSubscription();
+    }
+
+    public function currentPlanCredits(): int
+    {
+        $stripeSubscription = $this->currentPlan();
+        if (!$stripeSubscription) {
+            return 0;
+        }
+        return $stripeSubscription->items->data[0]->plan->metadata['credits'];
+    }
+
+    public function currentCycle(): array
+    {
+        $stripeSubscription = $this->currentPlan();
+
+        if (!$stripeSubscription) {
+            return [
+                'cycle_start' => null,
+                'cycle_end'   => null,
+            ];
+        }
+
+        $cycleStart = Carbon::createFromTimestamp($stripeSubscription->current_period_start);
+        $cycleEnd   = Carbon::createFromTimestamp($stripeSubscription->current_period_end);
+
+        return [
+            'cycle_start' => $cycleStart->toDateString(),
+            'cycle_end'   => $cycleEnd->toDateString(),
+        ];
+    }
+
+    public function generationsThisCycle(): int
+    {
+        return $this->recipesV2()
+            ->where('created_at', '>=', $this->currentCycle()['cycle_start'])
+            ->where('created_at', '<=', $this->currentCycle()['cycle_end'])
+            ->count();
     }
 }

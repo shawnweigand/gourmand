@@ -6,6 +6,7 @@ import GenerateImageDialog from '@/components/generate-image-dialog';
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText, Upload, Loader2 } from 'lucide-react';
 import { type BreadcrumbItem } from '@/types';
+import { useEffect } from 'react';
 
 interface RecipeDraftV2Props {
     recipe: App.Data.RecipeV2.RecipeV2Data;
@@ -24,14 +25,28 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
 
+    const { start, stop } = usePoll(2000, {}, {
+        autoStart: false,
+    })
+
     // Check instruction images as well
     if (
         !recipe.image_url ||
         recipe.image_url === 'loading' ||
         recipe.instructions.some(instruction => !instruction.image_url || instruction.image_url === 'loading')
     ) {
-        usePoll(2000)
+        start()
     }
+
+    useEffect(() => {
+        if (
+            recipe.image_url &&
+            recipe.image_url !== 'loading'
+            && recipe.instructions.every(instruction => instruction.image_url && instruction.image_url !== 'loading')
+        ) {
+            stop()
+        }
+    }, [recipe])
 
 return (
         <AppLayout breadcrumbs={breadcrumbs}>

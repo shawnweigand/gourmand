@@ -21,7 +21,7 @@ return [
             'badge' => 'Limited Time Offer',
             'features' => [
                 [
-                    'name' => '20 Recipe Generations',
+                    'name' => '20 Recipe Generations/Month',
                     'description' => 'Generate up to 20 AI-powered recipes per month',
                     'included' => true,
                 ],

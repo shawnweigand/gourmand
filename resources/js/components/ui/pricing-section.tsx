@@ -52,10 +52,11 @@ interface PricingTier {
 
 interface PricingSectionProps {
   tiers: PricingTier[]
+  currentPrice: string
   className?: string
 }
 
-function PricingSection({ tiers, className }: PricingSectionProps) {
+function PricingSection({ tiers, currentPrice, className }: PricingSectionProps) {
   const [isYearly, setIsYearly] = useState(false)
 
   const buttonStyles = {
@@ -89,16 +90,13 @@ function PricingSection({ tiers, className }: PricingSectionProps) {
     <section
       className={cn(
         "relative bg-background text-foreground",
-        "py-12 px-4 md:py-24 lg:py-32",
+        "px-4",
         "overflow-hidden",
         className,
       )}
     >
       <div className="w-full max-w-5xl mx-auto">
         <div className="flex flex-col items-center gap-4 mb-12">
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">
-            Simple, transparent pricing
-          </h2>
           <div className="inline-flex items-center p-1.5 bg-white dark:bg-zinc-800/50 rounded-full border border-zinc-200 dark:border-zinc-700 shadow-sm">
             {["Monthly", "Yearly"].map((period) => (
               <button

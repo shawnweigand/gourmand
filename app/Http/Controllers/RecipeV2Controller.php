@@ -219,8 +219,9 @@ class RecipeV2Controller extends Controller
 
                 Log::info('Dispatching image generation for recipe: ' . $recipe->title);
 
-                $userUuid = Auth::user()->uuid;
-                GenerateCoverImage::dispatch($recipe, $prompt, $userUuid);
+                /** @var User $user */
+                $user = Auth::user();
+                GenerateCoverImage::dispatch($recipe, $prompt, $user->uuid);
 
                 return back()->with('success', 'Image is being generated');
 
@@ -272,13 +273,16 @@ class RecipeV2Controller extends Controller
         Generate 3 recipe titles following the given format and rules.
         EOT;
 
+        /** @var User $user */
+        $user = Auth::user();
+
         Log::info('Submitting recipe prompt for AI generation', [
-            'user_id' => Auth::id(),
+            'user_id' => $user->id,
             'prompt' => $request->prompt,
             'tags' => $request->tags,
         ]);
 
-        $previewGenerator = RecipeV2PreviewGeneratorAgent::for(Auth::user()->uuid);
+        $previewGenerator = RecipeV2PreviewGeneratorAgent::for($user->uuid);
         $response = $previewGenerator->respond($userPrompt);
 
         Log::info('Recipe prompt created', [
@@ -297,6 +301,13 @@ class RecipeV2Controller extends Controller
             'tags' => 'nullable|array',
         ]);
 
+        /** @var User $user */
+        $user = Auth::user();
+
+        if ($user->generationsThisCycle() >= $user->currentPlanCredits()) {
+            return redirect()->back()->with('error', 'You have reached the maximum number of generations for your current plan.');
+        }
+
         $tagList = implode(', ', collect($request->tags ?? [])->pluck('label')->toArray());
 
         $userPrompt = <<<EOT
@@ -310,11 +321,11 @@ class RecipeV2Controller extends Controller
         EOT;
 
         Log::info('Submitting recipe prompt for AI generation', [
-            'user_id' => Auth::id(),
+            'user_id' => $user->id,
             'prompt' => $request->prompt,
         ]);
 
-        $generator = RecipeV2GeneratorAgent::for(Auth::user()->uuid);
+        $generator = RecipeV2GeneratorAgent::for($user->uuid);
         try {
             $response = $generator->respond($userPrompt);
         } catch (\Exception $e) {

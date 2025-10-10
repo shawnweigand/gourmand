@@ -84,9 +84,21 @@ Route::middleware([
     // })->name('menu');
 
     Route::get('plans', function () {
+        /** @var User $user */
+        $user = Auth::user();
+
+        $generationsThisCycle = $user->generationsThisCycle();
+        $currentPlanCredits = $user->currentPlanCredits();
+        $currentCycle = $user->currentCycle();
+        $currentPrice = $user->currentPlan()->items->data[0]->plan->id;
+
         $plans = config('plans.tiers');
         return Inertia::render('plans', [
             'plans' => $plans,
+            'generationsThisCycle' => $generationsThisCycle,
+            'currentPlanCredits' => $currentPlanCredits,
+            'currentCycle' => $currentCycle,
+            'currentPrice' => $currentPrice,
         ]);
     })->name('plans');
 
