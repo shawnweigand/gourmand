@@ -90,7 +90,7 @@ Route::middleware([
         $generationsThisCycle = $user->generationsThisCycle();
         $currentPlanCredits = $user->currentPlanCredits();
         $currentCycle = $user->currentCycle();
-        $currentPrice = $user->currentPlan()->items->data[0]->plan->id;
+        $currentPrice = $user->currentPrice();
 
         $plans = config('plans.tiers');
         return Inertia::render('plans', [

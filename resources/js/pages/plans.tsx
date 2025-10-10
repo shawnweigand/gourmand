@@ -42,8 +42,8 @@ interface PlansPageProps {
     generationsThisCycle: number;
     currentPlanCredits: number;
     currentCycle: {
-        cycle_start: string;
-        cycle_end: string;
+        cycle_start: string | null;
+        cycle_end: string | null;
     };
     currentPrice: string;
 }
@@ -54,13 +54,13 @@ export default function Credits({ plans, generationsThisCycle, currentPlanCredit
     const user = auth.user;
 
     // Parse date as local date to avoid timezone issues
-    const [year, month, day] = currentCycle.cycle_end.split('-').map(Number);
-    const cycleEndDate = new Date(year, month - 1, day);
+    const [year, month, day] = currentCycle.cycle_end?.split('-').map(Number) ?? [];
+    const cycleEndDate = (year && month && day) ? new Date(year, month - 1, day) : null;
 
     // Calculate days remaining in the current cycle
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const daysRemaining = Math.ceil((cycleEndDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    const daysRemaining = cycleEndDate ? Math.ceil((cycleEndDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)) : null;
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -100,17 +100,23 @@ export default function Credits({ plans, generationsThisCycle, currentPlanCredit
                             <h3 className="text-sm font-medium text-zinc-900 dark:text-zinc-100">Current Cycle</h3>
                             <Calendar className="h-5 w-5 text-zinc-600 dark:text-zinc-400" />
                         </div>
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Cycle ends on</p>
-                        <div className="text-4xl font-bold text-zinc-900 dark:text-zinc-100 mb-1">
-                            {cycleEndDate.toLocaleDateString('en-US', {
-                                year: 'numeric',
-                                month: 'short',
-                                day: 'numeric'
-                            })}
+                        {(cycleEndDate && daysRemaining) ? (
+                        <div>
+                            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Cycle ends on</p>
+                            <div className="text-4xl font-bold text-zinc-900 dark:text-zinc-100 mb-1">
+                                {cycleEndDate.toLocaleDateString('en-US', {
+                                    year: 'numeric',
+                                    month: 'short',
+                                    day: 'numeric'
+                                })}
+                            </div>
+                            <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                                {daysRemaining} {daysRemaining === 1 ? 'day' : 'days'} remaining
+                            </p>
                         </div>
-                        <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                            {daysRemaining} {daysRemaining === 1 ? 'day' : 'days'} remaining
-                        </p>
+                        ) : (
+                            <div className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Select a plan to see your current cycle</div>
+                        )}
                     </div>
                 </div>
 

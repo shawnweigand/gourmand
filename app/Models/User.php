@@ -124,9 +124,21 @@ class User extends Authenticatable
 
     public function generationsThisCycle(): int
     {
+        if (!$this->currentCycle()['cycle_start'] || !$this->currentCycle()['cycle_end']) {
+            return 0;
+        }
         return $this->recipesV2()
             ->where('created_at', '>=', $this->currentCycle()['cycle_start'])
             ->where('created_at', '<=', $this->currentCycle()['cycle_end'])
             ->count();
+    }
+
+    public function currentPrice(): ?string
+    {
+        $stripeSubscription = $this->currentPlan();
+        if (!$stripeSubscription) {
+            return null;
+        }
+        return $stripeSubscription->items->data[0]->plan->id;
     }
 }
