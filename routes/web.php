@@ -92,7 +92,7 @@ Route::middleware([
         $currentCycle = $user->currentCycle();
         $currentPrice = $user->currentPrice();
 
-        $plans = config('plans.tiers');
+        $plans = config('plans.'.env('APP_ENV').'.tiers');
         return Inertia::render('plans', [
             'plans' => $plans,
             'generationsThisCycle' => $generationsThisCycle,
