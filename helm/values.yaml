@@ -25,12 +25,27 @@ issuer:
 pdb:
   minAvailable: 1
 
+horizon:
+  enabled: true
+  replicas: 1
+
+redis:
+  enabled: true
+
 config:
-  APP_NAME: "Gourmand"
-  VITE_APP_NAME: "Gourmand"
+  APP_NAME: Gourmand
+  VITE_APP_NAME: Gourmand
   APP_URL: https://gourmand.food
   APP_ENV: production
   DB_CONNECTION: sqlsrv
   DB_PORT: 1433
-  SESSION_DRIVER: cookie
+  DB_TRUST_SERVER_CERTIFICATE: true
+  SESSION_DRIVER: redis
+  QUEUE_CONNECTION: redis
+  CACHE_STORE: redis
+  REDIS_CLIENT: phpredis
+  REDIS_HOST: gourmand-redis
+  REDIS_PASSWORD: null
+  REDIS_PORT: 6379
   WORKOS_REDIRECT_URL: https://gourmand.food/authenticate
+  SPACES_USE_PATH_STYLE_ENDPOINT: false

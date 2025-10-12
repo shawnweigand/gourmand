@@ -1,6 +1,6 @@
 "use client"
 
-import { Link, useForm } from "@inertiajs/react"
+import { Link, useForm, usePage } from "@inertiajs/react"
 import { motion } from "framer-motion"
 import {
   ArrowRight,
@@ -38,6 +38,7 @@ import { InfiniteSlider } from "@/components/ui/infinite-slider"
 import FAQs from "@/components/ui/faqs-component"
 import DisplayCards from "@/components/ui/display-cards"
 import { ContainerScroll } from "@/components/ui/container-scroll-animation"
+import { SharedData } from "@/types"
 
 // Animation variants
 const fadeIn = {
@@ -180,6 +181,8 @@ export function DesignAgency() {
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const switchRef = useRef<HTMLButtonElement>(null);
 
+  const { auth } = usePage<SharedData>().props
+
   const { data, setData, post, processing, errors, reset } = useForm({
     name: '',
     email: '',
@@ -265,83 +268,25 @@ export function DesignAgency() {
         <section className="w-full overflow-hidden -mt-36 pt-32">
           <ContainerScroll
             titleComponent={
-              <>
+              <div className="mb-12">
                 <h1 className="text-6xl font-semibold text-foreground dark:text-white">
                   No more {" "}
                   <i className="text-primary">
-                    what should I make... {""}
+                    what should I make? {""}
                   </i>
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl mx-auto mt-6">
                   Recieve personalized recipes, easy-to-folow instructions, and fresh ingredients in <i><u>minutes</u></i>.
                 </p>
-                {showSuccess ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{ duration: 0.5, type: "spring", stiffness: 300 }}
-                    className="max-w-md mx-auto mt-8 text-center space-y-4"
-                  >
-                    <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-2xl p-6">
-                      <motion.div
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ delay: 0.2, type: "spring", stiffness: 400 }}
-                        className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4"
-                      >
-                        <Check className="h-8 w-8 text-white" />
-                      </motion.div>
-                      <h3 className="text-xl font-bold text-green-800 dark:text-green-200 mb-2">
-                        Welcome to the waitlist! 🎉
-                      </h3>
-                      <p className="text-green-700 dark:text-green-300">
-                        You'll be the first to know when Gourmand launches. Get ready for personalized recipes!
-                      </p>
-                    </div>
-                  </motion.div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="max-w-md mx-auto mt-8 space-y-4">
-                    <div className="flex flex-col gap-3 sm:flex-row">
-                      <div className="flex-1">
-                        <Input
-                          type="text"
-                          placeholder="First name"
-                          value={data.name}
-                          onChange={(e) => setData('name', e.target.value)}
-                          className="rounded-xl bg-gray-100 dark:bg-gray-800"
-                        />
-                        {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
-                      </div>
-                      <div className="flex-1">
-                        <Input
-                          type="email"
-                          placeholder="Email"
-                          value={data.email}
-                          onChange={(e) => setData('email', e.target.value)}
-                          className="rounded-xl bg-gray-100 dark:bg-gray-800"
-                        />
-                        {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
-                      </div>
-                    </div>
-                    {(errors as any).error && <p className="text-red-500 text-sm text-center">{(errors as any).error}</p>}
-                    <Button
-                      type="submit"
-                      size="lg"
-                      className="bg-purple-500 hover:bg-black rounded-xl w-full group"
-                      disabled={processing}
-                    >
-                      {processing ? 'Joining...' : 'Join the Waitlist'}
-                      <motion.span
-                        initial={{ x: 0 }}
-                        whileHover={{ x: 5 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                      >
-                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </motion.span>
+                <div className="flex justify-center mt-8">
+                  <Link href={auth.user ? route('kitchen') : route('login')}>
+                    <Button size="lg" className="rounded-3xl px-8 py-6 text-lg">
+                      Try for Free
+                      <ArrowRight className="ml-2 h-6 w-6" />
                     </Button>
-                  </form>
-                )}
-              </>
+                  </Link>
+                </div>
+              </div>
             }
           >
             <img
@@ -504,7 +449,7 @@ export function DesignAgency() {
         </section>
 
         {/* Work Section */}
-        <section id="work" className="w-full py-12 md:py-24 lg:py-32">
+        {/* <section id="work" className="w-full py-12 md:py-24 lg:py-32">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -601,7 +546,7 @@ export function DesignAgency() {
               ))}
             </motion.div>
           </motion.div>
-        </section>
+        </section> */}
 
         {/* Pricing Section */}
         {/* <section id="pricing" className="w-full py-12 md:py-24 lg:py-32">
@@ -898,7 +843,7 @@ export function DesignAgency() {
             </div>
           </div>
           <div className="space-y-3">
-            <h3 className="text-lg font-medium">Primary</h3>
+            {/* <h3 className="text-lg font-medium">Primary</h3> */}
             {/* <nav className="flex flex-col space-y-2 text-sm">
               <button
                 onClick={() => handleSmoothScroll('about')}
@@ -927,7 +872,7 @@ export function DesignAgency() {
             </nav> */}
           </div>
           <div className="space-y-3">
-            <h3 className="text-lg font-medium">Legal</h3>
+            {/* <h3 className="text-lg font-medium">Legal</h3> */}
             {/* <nav className="flex flex-col space-y-2 text-sm">
               <Link href="#" className="text-muted-foreground hover:text-foreground">
                 Privacy Policy
@@ -941,7 +886,7 @@ export function DesignAgency() {
             </nav> */}
           </div>
           <div className="space-y-3">
-            <h3 className="text-lg font-medium">Other Sites</h3>
+            {/* <h3 className="text-lg font-medium">Other Sites</h3> */}
             {/* <nav className="flex flex-col space-y-2 text-sm">
               <Link href="#" className="text-muted-foreground hover:text-foreground">
                 Personal Blog

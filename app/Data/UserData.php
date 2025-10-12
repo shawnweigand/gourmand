@@ -15,8 +15,8 @@ class UserData extends Data
         public string $name,
         public string $email,
         public ?string $avatar,
-        public int $credits,
         public ?Carbon $email_verified_at,
+        public ?PreferencesData $preferences,
     ) {}
 
     /**
@@ -29,8 +29,8 @@ class UserData extends Data
             name: $user->name,
             email: $user->email,
             avatar: $user->avatar,
-            credits: $user->credits,
             email_verified_at: $user->email_verified_at,
+            preferences: PreferencesData::fromArray($user->preferences),
         );
     }
 }

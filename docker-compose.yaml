@@ -26,61 +26,90 @@ services:
     volumes:
       - ".:/var/www/html/"
     #   - "./opt/certs/:/etc/ssl/private/"
-
     networks:
       - gourmand_app
     depends_on:
-      - vite
       # - pgsql
-      # - redis
+      - mssql
+      - redis
 
   vite:
     container_name: gourmand_vite
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: gourmand
+    image: node:22-bookworm
     environment:
       NODE_ENV: local
-    working_dir: /var/www/html/
+    working_dir: /var/www/html
     command: npm run dev
     volumes:
-      - ".:/var/www/html/:cached"
+      - .:/var/www/html:cached
     ports:
       - "5173:5173"
     networks:
       - gourmand_app
+    depends_on:
+      - app
 
-  pgsql:
-    container_name: gourmand_pgsql
-    image: postgres:17
+  # pgsql:
+  #   container_name: gourmand_pgsql
+  #   image: postgres:17
+  #   restart: always
+  #   environment:
+  #     POSTGRES_USER: root
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: gourmand
+  #   volumes:
+  #     - gourmand_pgsql_data:/var/lib/pgsql/data
+  #   ports:
+  #     - "5432:5432"
+  #   networks:
+  #     - gourmand_app
+  mssql:
+    container_name: gourmand_mssql
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
     restart: always
     environment:
-      POSTGRES_USER: root
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: gourmand
-    volumes:
-      - gourmand_pgsql_data:/var/lib/pgsql/data
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "YourStrong!Passw0rd"
+      MSSQL_PID: "Developer"
     ports:
-      - "5432:5432"
+      - "1433:1433"
+    volumes:
+      - gourmand_mssql_data:/var/opt/mssql
     networks:
       - gourmand_app
 
-  # redis:
-  #   container_name: gourmand_redis
-  #   image: redis:latest
-  #   restart: always
-  #   ports:
-  #     - "6379:6379"
-  #   networks:
-  #     - gourmand_app
-  #   volumes:
-  #       - gourmand_redis_data:/data
+  redis:
+    container_name: gourmand_redis
+    image: redis:latest
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - gourmand_app
+    volumes:
+        - gourmand_redis_data:/data
+
+  horizon:
+    container_name: gourmand_horizon
+    image: gourmand
+    working_dir: /var/www/html/
+    command: php artisan horizon
+    volumes:
+      - ".:/var/www/html/"
+    networks:
+      - gourmand_app
+    depends_on:
+      # - pgsql
+      - mssql
+      - redis
+      - app
+    restart: unless-stopped
 
 networks:
   gourmand_app:
     driver: bridge
 
 volumes:
-  gourmand_pgsql_data:
-  # gourmand_redis_data:
+  gourmand_mssql_data:
+  gourmand_redis_data:

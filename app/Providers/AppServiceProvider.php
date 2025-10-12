@@ -31,6 +31,8 @@ class AppServiceProvider extends ServiceProvider
         // Cashier::calculateTaxes();
 
         // Register Actions commands
-        Actions::registerCommands();
+        if ($this->app->runningInConsole()) {
+            Actions::registerCommands();
+        }
     }
 }

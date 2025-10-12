@@ -1,21 +1,115 @@
 "use client";
 
-import { Link } from "@inertiajs/react";
+import { Link, useForm, router } from "@inertiajs/react";
 import { motion } from "framer-motion";
-import { useState, useRef } from "react";
+import { useState, useEffect } from "react";
 
-export default function Globe3D() {
-  const [selectedCircle, setSelectedCircle] = useState<number | null>(null);
-  const [selectedAllergy, setSelectedAllergy] = useState<number | null>(null);
+interface HeroProps {
+  preferences?: App.Data.PreferencesData;
+}
+
+export default function Globe3D({ preferences }: HeroProps) {
+  const [selectedDiet, setSelectedDiet] = useState<number[]>([]);
+  const [selectedAllergy, setSelectedAllergy] = useState<number[]>([]);
   const [selectedCuisine, setSelectedCuisine] = useState<number | null>(null);
   const [selectedSpice, setSelectedSpice] = useState<number | null>(null);
   const [selectedCalorie, setSelectedCalorie] = useState<number | null>(null);
   const [selectedTime, setSelectedTime] = useState<number | null>(null);
-  const secondQuestionRef = useRef<HTMLDivElement>(null);
-  const thirdQuestionRef = useRef<HTMLDivElement>(null);
-  const fourthQuestionRef = useRef<HTMLDivElement>(null);
-  const fifthQuestionRef = useRef<HTMLDivElement>(null);
-  const sixthQuestionRef = useRef<HTMLDivElement>(null);
+  const [selectedServing, setSelectedServing] = useState<number | null>(null);
+  const [selectedMealType, setSelectedMealType] = useState<number | null>(null);
+
+  const { data, setData, post, processing, errors } = useForm({
+    diet: [] as string[],
+    allergies: [] as string[],
+    cuisine: '',
+    spice: '',
+    calorie: '',
+    time: '',
+    serving: '',
+    mealType: '',
+  });
+
+  // Helper function to check if preferences are empty
+  const isPreferencesEmpty = (prefs: App.Data.PreferencesData | undefined): boolean => {
+    if (!prefs) return true;
+    return !prefs.diet?.length &&
+           !prefs.allergies?.length &&
+           !prefs.cuisine &&
+           !prefs.spice &&
+           !prefs.calorie &&
+           !prefs.time &&
+           !prefs.serving &&
+           !prefs.mealType;
+  };
+
+  // Initialize form with existing preferences
+  useEffect(() => {
+    if (preferences && !isPreferencesEmpty(preferences)) {
+      // Filter out "None" values when setting form data
+      const dietValues = preferences.diet?.filter(diet => diet !== 'None') || [];
+      const allergyValues = preferences.allergies?.filter(allergy => allergy !== 'None') || [];
+
+      setData({
+        diet: dietValues,
+        allergies: allergyValues,
+        cuisine: preferences.cuisine || '',
+        spice: preferences.spice || '',
+        calorie: preferences.calorie || '',
+        time: preferences.time || '',
+        serving: preferences.serving || '',
+        mealType: preferences.mealType || '',
+      });
+
+      // Set selected states based on preferences (excluding "None" values)
+      if (preferences.diet) {
+        const dietIndices = preferences.diet
+          .filter(diet => diet !== 'None')
+          .map((dietName: string) =>
+            dietTypes.findIndex(diet => diet.name === dietName)
+          ).filter((index: number) => index !== -1);
+        setSelectedDiet(dietIndices);
+      }
+
+      if (preferences.allergies) {
+        const allergyIndices = preferences.allergies
+          .filter(allergy => allergy !== 'None')
+          .map((allergyName: string) =>
+            allergies.findIndex(allergy => allergy.name === allergyName)
+          ).filter((index: number) => index !== -1);
+        setSelectedAllergy(allergyIndices);
+      }
+
+      if (preferences.cuisine) {
+        const cuisineIndex = cuisines.findIndex(cuisine => cuisine.name === preferences.cuisine);
+        if (cuisineIndex !== -1) setSelectedCuisine(cuisineIndex);
+      }
+
+      if (preferences.spice) {
+        const spiceIndex = spiceLevels.findIndex(spice => spice.name === preferences.spice);
+        if (spiceIndex !== -1) setSelectedSpice(spiceIndex);
+      }
+
+      if (preferences.calorie) {
+        const calorieIndex = calorieGoals.findIndex(calorie => calorie.name === preferences.calorie);
+        if (calorieIndex !== -1) setSelectedCalorie(calorieIndex);
+      }
+
+      if (preferences.time) {
+        const timeIndex = cookingTimes.findIndex(time => time.name === preferences.time);
+        if (timeIndex !== -1) setSelectedTime(timeIndex);
+      }
+
+      if (preferences.serving) {
+        const servingIndex = servings.findIndex(serving => serving.name === preferences.serving);
+        if (servingIndex !== -1) setSelectedServing(servingIndex);
+      }
+
+      if (preferences.mealType) {
+        const mealTypeIndex = mealType.findIndex(meal => meal.name === preferences.mealType);
+        if (mealTypeIndex !== -1) setSelectedMealType(mealTypeIndex);
+      }
+    }
+  }, [preferences]);
 
   const dietTypes = [
     { emoji: "🌱", name: "Vegetarian" },
@@ -23,19 +117,17 @@ export default function Globe3D() {
     { emoji: "🐟", name: "Pescatarian" },
     { emoji: "🥓", name: "Keto" },
     { emoji: "🌾", name: "Gluten-free" },
-    { emoji: "🥛", name: "Dairy-free" },
-    { emoji: "🍽️", name: "None" }
+    { emoji: "🥛", name: "Dairy-free" }
   ];
 
   const allergies = [
-    { emoji: "🥜", name: "Peanuts & Tree nuts" },
+    { emoji: "🥜", name: "Peanuts / Tree nuts" },
     { emoji: "🥛", name: "Milk / Dairy" },
     { emoji: "🥚", name: "Eggs" },
     { emoji: "🐟", name: "Fish" },
     { emoji: "🍤", name: "Shellfish" },
     { emoji: "🌾", name: "Wheat" },
-    { emoji: "🌱", name: "Soy" },
-    { emoji: "🍽️", name: "None" }
+    { emoji: "🌱", name: "Soy" }
   ];
 
   const cuisines = [
@@ -74,766 +166,250 @@ export default function Globe3D() {
     { emoji: "🐌", name: "60 min" },
   ];
 
-  const circleVariants = {
-    hidden: { scale: 0, opacity: 0 },
-    visible: (i: number) => ({
-      scale: 1,
-      opacity: 1,
-      transition: {
-        delay: i * 0.1,
-        duration: 0.5
+  const servings = [
+    { emoji: "1️⃣", name: "1" },
+    { emoji: "2️⃣", name: "2" },
+    { emoji: "3️⃣", name: "3" },
+    { emoji: "4️⃣", name: "4" },
+  ]
+
+  const mealType = [
+    { emoji: "🍳", name: "Breakfast" },
+    { emoji: "🥪", name: "Lunch" },
+    { emoji: "🥘", name: "Dinner" },
+    { emoji: "🍎", name: "Snack" },
+    { emoji: "🍽️", name: "Any" }
+  ]
+
+  // Multi-select handlers
+  const handleDietSelect = (index: number) => {
+    const newSelected = selectedDiet.includes(index)
+      ? selectedDiet.filter(i => i !== index)
+      : [...selectedDiet, index];
+    setSelectedDiet(newSelected);
+
+    const dietNames = newSelected.map(i => dietTypes[i].name);
+    setData('diet', dietNames);
+  };
+
+  const handleAllergySelect = (index: number) => {
+    const newSelected = selectedAllergy.includes(index)
+      ? selectedAllergy.filter(i => i !== index)
+      : [...selectedAllergy, index];
+    setSelectedAllergy(newSelected);
+
+    const allergyNames = newSelected.map(i => allergies[i].name);
+    setData('allergies', allergyNames);
+  };
+
+  // Single-select handlers
+  const handleSingleSelect = (setter: (value: number | null) => void, dataKey: string, options: { emoji: string; name: string }[]) => (index: number) => {
+    setter(index);
+    setData(dataKey as any, options[index].name);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // Prepare form data with "None" for empty arrays
+    const formData = {
+      diet: data.diet.length > 0 ? data.diet : ['None'],
+      allergies: data.allergies.length > 0 ? data.allergies : ['None'],
+      cuisine: data.cuisine,
+      spice: data.spice,
+      calorie: data.calorie,
+      time: data.time,
+      serving: data.serving,
+      mealType: data.mealType,
+    };
+
+    // Console log the form data for debugging
+    console.log('Form Data:', formData);
+
+    // Submit using router.post with the prepared data
+    router.post('/preferences/save', formData, {
+      onSuccess: () => {
+        console.log('Preferences saved successfully!');
+      },
+      onError: (errors: any) => {
+        console.error('Error saving preferences:', errors);
       }
-    }),
-    selected: {
-      scale: 1.2,
-      transition: {
-        duration: 0.2
+    });
+  };
+
+  const PreferenceSection = ({
+    title,
+    options,
+    selected,
+    onSelect,
+    multiSelect = false,
+    error
+  }: {
+    title: string;
+    options: { emoji: string; name: string }[];
+    selected: number | null | number[];
+    onSelect: (index: number) => void;
+    multiSelect?: boolean;
+    error?: string | string[];
+  }) => {
+    const isSelected = (index: number) => {
+      if (multiSelect && Array.isArray(selected)) {
+        return selected.includes(index);
       }
-    }
-  };
+      return selected === index;
+    };
 
-  const scrollToSecondQuestion = () => {
-    setTimeout(() => {
-      secondQuestionRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }, 300); // Small delay to allow animation to start
-  };
-
-  const scrollToThirdQuestion = () => {
-    setTimeout(() => {
-      thirdQuestionRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }, 300); // Small delay to allow animation to start
-  };
-
-  const scrollToFourthQuestion = () => {
-    setTimeout(() => {
-      fourthQuestionRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }, 300); // Small delay to allow animation to start
-  };
-
-  const scrollToFifthQuestion = () => {
-    setTimeout(() => {
-      fifthQuestionRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }, 300); // Small delay to allow animation to start
-  };
-
-  const scrollToSixthQuestion = () => {
-    setTimeout(() => {
-      sixthQuestionRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }, 300); // Small delay to allow animation to start
-  };
-
-  const scrollToQuestion = (questionNumber: number) => {
-    setTimeout(() => {
-      if (questionNumber === 0) {
-        // Scroll to top of page (first question)
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
-        });
-      } else if (questionNumber === 1) {
-        if (secondQuestionRef.current) {
-          secondQuestionRef.current.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      } else if (questionNumber === 2) {
-        if (thirdQuestionRef.current) {
-          thirdQuestionRef.current.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      } else if (questionNumber === 3) {
-        if (fourthQuestionRef.current) {
-          fourthQuestionRef.current.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      } else if (questionNumber === 4) {
-        if (fifthQuestionRef.current) {
-          fifthQuestionRef.current.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      } else if (questionNumber === 5) {
-        if (sixthQuestionRef.current) {
-          sixthQuestionRef.current.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
+    const getErrorMessage = () => {
+      if (!error) return null;
+      if (Array.isArray(error)) {
+        return error.join(', ');
       }
-    }, 200); // Increased delay to ensure DOM is ready
+      return error;
+    };
+
+    return (
+      <div className="mb-8">
+        <div className="flex items-center gap-2 mb-4">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            {title}
+            {multiSelect && (
+              <span className="text-sm font-normal text-gray-500 dark:text-gray-400 ml-2">
+                (Select multiple)
+              </span>
+            )}
+          </h3>
+          {error && (
+            <span className="text-sm text-red-600 dark:text-red-400 font-medium">
+              {getErrorMessage()}
+            </span>
+          )}
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          {options.map((option, index) => (
+            <motion.button
+              key={index}
+              type="button"
+              onClick={() => onSelect(index)}
+              className={`
+                flex flex-col items-center p-4 rounded-lg border-2 transition-all duration-200
+                ${isSelected(index)
+                  ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
+                  : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                }
+              `}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <span className={`text-2xl mb-2 transition-opacity duration-200 ${
+                isSelected(index) ? 'opacity-100' : 'opacity-40'
+              }`}>
+                {option.emoji}
+              </span>
+              <span className={`text-sm font-medium text-center transition-colors duration-200 ${
+                isSelected(index)
+                  ? 'text-blue-700 dark:text-blue-300'
+                  : 'text-gray-600 dark:text-gray-400'
+              }`}>
+                {option.name}
+              </span>
+            </motion.button>
+          ))}
+        </div>
+      </div>
+    );
   };
 
   return (
-    <div className="w-full">
-      {/* First Question - Diet */}
-      <section className="relative w-full overflow-hidden pb-10 pt-8 font-light text-foreground antialiased md:pb-16 md:pt-12 min-h-screen flex flex-col">
+    <div className="max-w-4xl mx-auto p-6">
+      <div className="text-center mb-8">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+          Tell us your preferences 👇
+        </h1>
+        <p className="text-gray-600 dark:text-gray-400">
+          Help us personalize your recipe recommendations
+        </p>
+      </div>
 
-        <div className="container relative z-10 mx-auto max-w-2xl px-4 text-center md:max-w-4xl md:px-6 lg:max-w-7xl flex-1 flex flex-col">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="pt-16"
-        >
-          <h1 className="mx-auto mb-12 max-w-4xl text-4xl font-light md:text-5xl lg:text-7xl">
-            Let's Get Cookin' 🍽️
-          </h1>
-          <h1 className="mx-auto mb-12 max-w-4xl text-4xl font-light md:text-5xl lg:text-7xl">
-            👇
-          </h1>
-        </motion.div>
 
-        <div className="flex-1 flex flex-col justify-start pt-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-          className="mb-16"
-        >
-          <h2 className="text-2xl font-light text-muted-foreground md:text-3xl">
-            Choose your diet.
-          </h2>
-        </motion.div>
+      <form onSubmit={handleSubmit} className="space-y-8">
+        <PreferenceSection
+          title="Diet Type"
+          options={dietTypes}
+          selected={selectedDiet}
+          onSelect={handleDietSelect}
+          multiSelect={true}
+          error={errors.diet}
+        />
 
-        <motion.div
-          className="flex flex-wrap justify-center gap-12 mb-8"
-          initial="hidden"
-          animate="visible"
-        >
-          {dietTypes.map((diet, index) => (
-            <motion.div
-              key={index}
-              className="relative group"
-              variants={circleVariants}
-              custom={index}
-            >
-              <motion.button
-                className={`text-6xl transition-all duration-200 hover:scale-110 cursor-pointer relative ${
-                  selectedCircle === index
-                    ? 'scale-125'
-                    : 'scale-100'
-                }`}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                  onClick={() => {
-                    const newSelection = selectedCircle === index ? null : index;
-                    setSelectedCircle(newSelection);
-                    if (newSelection !== null) {
-                      scrollToSecondQuestion();
-                    }
-                  }}
-                animate={selectedCircle === index ? "selected" : "visible"}
-              >
-                {diet.emoji}
+        <PreferenceSection
+          title="Allergies"
+          options={allergies}
+          selected={selectedAllergy}
+          onSelect={handleAllergySelect}
+          multiSelect={true}
+          error={errors.allergies}
+        />
 
-                {/* Selection indicator ring */}
-                {selectedCircle === index && (
-                  <motion.div
-                    className="absolute inset-0 rounded-full border-4 border-primary"
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1.5, opacity: 1 }}
-                    exit={{ scale: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                  />
-                )}
-              </motion.button>
+        <PreferenceSection
+          title="Preferred Cuisine"
+          options={cuisines}
+          selected={selectedCuisine}
+          onSelect={handleSingleSelect(setSelectedCuisine, 'cuisine', cuisines)}
+          error={errors.cuisine}
+        />
 
-              {/* Hover tooltip */}
-              <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-foreground text-background text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
-                <div className="font-medium">{diet.name}</div>
-                <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-foreground"></div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+        <PreferenceSection
+          title="Meal Type"
+          options={mealType}
+          selected={selectedMealType}
+          onSelect={handleSingleSelect(setSelectedMealType, 'mealType', mealType)}
+          error={errors.mealType}
+        />
 
-        {selectedCircle !== null && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="text-lg text-muted-foreground"
+        <PreferenceSection
+          title="Calorie Goal"
+          options={calorieGoals}
+          selected={selectedCalorie}
+          onSelect={handleSingleSelect(setSelectedCalorie, 'calorie', calorieGoals)}
+          error={errors.calorie}
+        />
+
+        <PreferenceSection
+          title="Cooking Time"
+          options={cookingTimes}
+          selected={selectedTime}
+          onSelect={handleSingleSelect(setSelectedTime, 'time', cookingTimes)}
+          error={errors.time}
+        />
+
+        <PreferenceSection
+          title="Servings"
+          options={servings}
+          selected={selectedServing}
+          onSelect={handleSingleSelect(setSelectedServing, 'serving', servings)}
+          error={errors.serving}
+        />
+
+        <PreferenceSection
+          title="Spice Level"
+          options={spiceLevels}
+          selected={selectedSpice}
+          onSelect={handleSingleSelect(setSelectedSpice, 'spice', spiceLevels)}
+          error={errors.spice}
+        />
+
+        <div className="flex justify-center pt-6">
+          <motion.button
+            type="submit"
+            disabled={processing}
+            className="px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            whileHover={{ scale: processing ? 1 : 1.05 }}
+            whileTap={{ scale: processing ? 1 : 0.95 }}
           >
-            You selected: {dietTypes[selectedCircle].name} {dietTypes[selectedCircle].emoji}
-          </motion.div>
-        )}
+            {processing ? 'Saving...' : 'Get My Recipes'}
+          </motion.button>
         </div>
-        </div>
-
-        {/* Navigation Arrow - Down */}
-        {selectedCircle !== null && (
-          <motion.button
-            onClick={scrollToSecondQuestion}
-            className="absolute bottom-20 left-1/2 transform -translate-x-1/2 text-4xl text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer z-10"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            type="button"
-          >
-            ↓
-          </motion.button>
-        )}
-      </section>
-
-      {/* Second Question - Allergies */}
-      {selectedCircle !== null && (
-        <section
-          ref={secondQuestionRef}
-          className="relative w-full overflow-hidden pb-10 pt-8 font-light text-foreground antialiased md:pb-16 md:pt-12 min-h-screen flex flex-col justify-center"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
-            className="container relative z-10 mx-auto max-w-2xl px-4 text-center md:max-w-4xl md:px-6 lg:max-w-7xl"
-          >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.7 }}
-            className="mb-16"
-          >
-            <h2 className="text-2xl font-light text-muted-foreground md:text-3xl">
-              Any allergies?
-            </h2>
-          </motion.div>
-
-          <motion.div
-            className="flex flex-wrap justify-center gap-12 mb-8"
-            initial="hidden"
-            animate="visible"
-          >
-            {allergies.map((allergy, index) => (
-              <motion.div
-                key={index}
-                className="relative group"
-                variants={circleVariants}
-                custom={index}
-              >
-                <motion.button
-                  className={`text-6xl transition-all duration-200 hover:scale-110 cursor-pointer relative ${
-                    selectedAllergy === index
-                      ? 'scale-125'
-                      : 'scale-100'
-                  }`}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => {
-                    const newSelection = selectedAllergy === index ? null : index;
-                    setSelectedAllergy(newSelection);
-                    if (newSelection !== null) {
-                      scrollToThirdQuestion();
-                    }
-                  }}
-                  animate={selectedAllergy === index ? "selected" : "visible"}
-                >
-                  {allergy.emoji}
-
-                  {/* Selection indicator ring */}
-                  {selectedAllergy === index && (
-                    <motion.div
-                      className="absolute inset-0 rounded-full border-4 border-primary"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1.5, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                    />
-                  )}
-                </motion.button>
-
-                {/* Hover tooltip */}
-                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-foreground text-background text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
-                  <div className="font-medium">{allergy.name}</div>
-                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-foreground"></div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {selectedAllergy !== null && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="text-lg text-muted-foreground"
-            >
-              You selected: {allergies[selectedAllergy].name} {allergies[selectedAllergy].emoji}
-            </motion.div>
-          )}
-          </motion.div>
-
-          {/* Navigation Arrows */}
-          <motion.button
-            onClick={() => scrollToQuestion(0)}
-            className="absolute top-8 left-1/2 transform -translate-x-1/2 text-4xl text-muted-foreground hover:text-foreground transition-colors duration-200"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            ↑
-          </motion.button>
-
-          {selectedAllergy !== null && (
-            <motion.button
-              onClick={() => scrollToQuestion(2)}
-              className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-4xl text-muted-foreground hover:text-foreground transition-colors duration-200"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              ↓
-            </motion.button>
-          )}
-        </section>
-      )}
-
-      {/* Third Question - Cuisine */}
-      {selectedAllergy !== null && (
-        <section
-          ref={thirdQuestionRef}
-          className="relative w-full overflow-hidden pb-10 pt-8 font-light text-foreground antialiased md:pb-16 md:pt-12 min-h-screen flex flex-col justify-center"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
-            className="container relative z-10 mx-auto max-w-2xl px-4 text-center md:max-w-4xl md:px-6 lg:max-w-7xl"
-          >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.7 }}
-            className="mb-16"
-          >
-            <h2 className="text-2xl font-light text-muted-foreground md:text-3xl">
-              Choose your cuisine.
-            </h2>
-          </motion.div>
-
-          <motion.div
-            className="flex flex-wrap justify-center gap-12 mb-8"
-            initial="hidden"
-            animate="visible"
-          >
-            {cuisines.map((cuisine, index) => (
-              <motion.div
-                key={index}
-                className="relative group"
-                variants={circleVariants}
-                custom={index}
-              >
-                <motion.button
-                  className={`text-6xl transition-all duration-200 hover:scale-110 cursor-pointer relative ${
-                    selectedCuisine === index
-                      ? 'scale-125'
-                      : 'scale-100'
-                  }`}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => {
-                    const newSelection = selectedCuisine === index ? null : index;
-                    setSelectedCuisine(newSelection);
-                    if (newSelection !== null) {
-                      scrollToFourthQuestion();
-                    }
-                  }}
-                  animate={selectedCuisine === index ? "selected" : "visible"}
-                >
-                  {cuisine.emoji}
-
-                  {/* Selection indicator ring */}
-                  {selectedCuisine === index && (
-                    <motion.div
-                      className="absolute inset-0 rounded-full border-4 border-primary"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1.5, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                    />
-                  )}
-                </motion.button>
-
-                {/* Hover tooltip */}
-                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-foreground text-background text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
-                  <div className="font-medium">{cuisine.name}</div>
-                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-foreground"></div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {selectedCuisine !== null && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="text-lg text-muted-foreground"
-            >
-              You selected: {cuisines[selectedCuisine].name} {cuisines[selectedCuisine].emoji}
-            </motion.div>
-          )}
-          </motion.div>
-
-          {/* Navigation Arrows */}
-          <motion.button
-            onClick={() => scrollToQuestion(1)}
-            className="absolute top-8 left-1/2 transform -translate-x-1/2 text-4xl text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer z-10"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            type="button"
-          >
-            ↑
-          </motion.button>
-
-          {selectedCuisine !== null && (
-            <motion.button
-              onClick={() => scrollToQuestion(3)}
-              className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-4xl text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer z-10"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              type="button"
-            >
-              ↓
-            </motion.button>
-          )}
-        </section>
-      )}
-
-      {/* Fourth Question - Spice Tolerance */}
-      {selectedCuisine !== null && (
-        <section
-          ref={fourthQuestionRef}
-          className="relative w-full overflow-hidden pb-10 pt-8 font-light text-foreground antialiased md:pb-16 md:pt-12 min-h-screen flex flex-col justify-center"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
-            className="container relative z-10 mx-auto max-w-2xl px-4 text-center md:max-w-4xl md:px-6 lg:max-w-7xl"
-          >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.7 }}
-            className="mb-16"
-          >
-            <h2 className="text-2xl font-light text-muted-foreground md:text-3xl">
-              How spicy do you like it?
-            </h2>
-          </motion.div>
-
-          <motion.div
-            className="flex flex-wrap justify-center gap-12 mb-8"
-            initial="hidden"
-            animate="visible"
-          >
-            {spiceLevels.map((spice, index) => (
-              <motion.div
-                key={index}
-                className="relative group"
-                variants={circleVariants}
-                custom={index}
-              >
-                <motion.button
-                  className={`text-6xl transition-all duration-200 hover:scale-110 cursor-pointer relative ${
-                    selectedSpice === index
-                      ? 'scale-125'
-                      : 'scale-100'
-                  }`}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => {
-                    const newSelection = selectedSpice === index ? null : index;
-                    setSelectedSpice(newSelection);
-                    if (newSelection !== null) {
-                      scrollToFifthQuestion();
-                    }
-                  }}
-                  animate={selectedSpice === index ? "selected" : "visible"}
-                >
-                  {spice.emoji}
-
-                  {/* Selection indicator ring */}
-                  {selectedSpice === index && (
-                    <motion.div
-                      className="absolute inset-0 rounded-full border-4 border-primary"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1.5, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                    />
-                  )}
-                </motion.button>
-
-                {/* Hover tooltip */}
-                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-foreground text-background text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
-                  <div className="font-medium">{spice.name}</div>
-                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-foreground"></div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {selectedSpice !== null && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="text-lg text-muted-foreground"
-            >
-              You selected: {spiceLevels[selectedSpice].name} {spiceLevels[selectedSpice].emoji}
-            </motion.div>
-          )}
-          </motion.div>
-
-          {/* Navigation Arrows */}
-          <motion.button
-            onClick={() => scrollToQuestion(2)}
-            className="absolute top-8 left-1/2 transform -translate-x-1/2 text-4xl text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer z-10"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            type="button"
-          >
-            ↑
-          </motion.button>
-
-          {selectedSpice !== null && (
-            <motion.button
-              onClick={() => scrollToQuestion(4)}
-              className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-4xl text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer z-10"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              type="button"
-            >
-              ↓
-            </motion.button>
-          )}
-        </section>
-      )}
-
-      {/* Fifth Question - Calorie Goal */}
-      {selectedSpice !== null && (
-        <section
-          ref={fifthQuestionRef}
-          className="relative w-full overflow-hidden pb-10 pt-8 font-light text-foreground antialiased md:pb-16 md:pt-12 min-h-screen flex flex-col justify-center"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
-            className="container relative z-10 mx-auto max-w-2xl px-4 text-center md:max-w-4xl md:px-6 lg:max-w-7xl"
-          >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.7 }}
-            className="mb-16"
-          >
-            <h2 className="text-2xl font-light text-muted-foreground md:text-3xl">
-              What's your calorie goal?
-            </h2>
-          </motion.div>
-
-          <motion.div
-            className="flex flex-wrap justify-center gap-12 mb-8"
-            initial="hidden"
-            animate="visible"
-          >
-            {calorieGoals.map((goal, index) => (
-              <motion.div
-                key={index}
-                className="relative group"
-                variants={circleVariants}
-                custom={index}
-              >
-                <motion.button
-                  className={`text-6xl transition-all duration-200 hover:scale-110 cursor-pointer relative ${
-                    selectedCalorie === index
-                      ? 'scale-125'
-                      : 'scale-100'
-                  }`}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => {
-                    const newSelection = selectedCalorie === index ? null : index;
-                    setSelectedCalorie(newSelection);
-                    if (newSelection !== null) {
-                      scrollToSixthQuestion();
-                    }
-                  }}
-                  animate={selectedCalorie === index ? "selected" : "visible"}
-                >
-                  {goal.emoji}
-
-                  {/* Selection indicator ring */}
-                  {selectedCalorie === index && (
-                    <motion.div
-                      className="absolute inset-0 rounded-full border-4 border-primary"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1.5, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                    />
-                  )}
-                </motion.button>
-
-                {/* Hover tooltip */}
-                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-foreground text-background text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
-                  <div className="font-medium">{goal.name}</div>
-                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-foreground"></div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {selectedCalorie !== null && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="text-lg text-muted-foreground"
-            >
-              You selected: {calorieGoals[selectedCalorie].name} {calorieGoals[selectedCalorie].emoji}
-            </motion.div>
-          )}
-          </motion.div>
-
-          {/* Navigation Arrows */}
-          <motion.button
-            onClick={() => scrollToQuestion(3)}
-            className="absolute top-8 left-1/2 transform -translate-x-1/2 text-4xl text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer z-10"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            type="button"
-          >
-            ↑
-          </motion.button>
-
-          {selectedCalorie !== null && (
-            <motion.button
-              onClick={() => scrollToQuestion(5)}
-              className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-4xl text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer z-10"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              type="button"
-            >
-              ↓
-            </motion.button>
-          )}
-        </section>
-      )}
-
-      {/* Sixth Question - Cooking Time */}
-      {selectedCalorie !== null && (
-        <section
-          ref={sixthQuestionRef}
-          className="relative w-full overflow-hidden pb-10 pt-8 font-light text-foreground antialiased md:pb-16 md:pt-12 min-h-screen flex flex-col justify-center"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
-            className="container relative z-10 mx-auto max-w-2xl px-4 text-center md:max-w-4xl md:px-6 lg:max-w-7xl"
-          >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.7 }}
-            className="mb-16"
-          >
-            <h2 className="text-2xl font-light text-muted-foreground md:text-3xl">
-              How much time do you have?
-            </h2>
-          </motion.div>
-
-          <motion.div
-            className="flex flex-wrap justify-center gap-12 mb-8"
-            initial="hidden"
-            animate="visible"
-          >
-            {cookingTimes.map((time, index) => (
-              <motion.div
-                key={index}
-                className="relative group"
-                variants={circleVariants}
-                custom={index}
-              >
-                <motion.button
-                  className={`text-6xl transition-all duration-200 hover:scale-110 cursor-pointer relative ${
-                    selectedTime === index
-                      ? 'scale-125'
-                      : 'scale-100'
-                  }`}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => setSelectedTime(selectedTime === index ? null : index)}
-                  animate={selectedTime === index ? "selected" : "visible"}
-                >
-                  {time.emoji}
-
-                  {/* Selection indicator ring */}
-                  {selectedTime === index && (
-                    <motion.div
-                      className="absolute inset-0 rounded-full border-4 border-primary"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1.5, opacity: 1 }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
-                    />
-                  )}
-                </motion.button>
-
-                {/* Hover tooltip */}
-                <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-foreground text-background text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
-                  <div className="font-medium">{time.name}</div>
-                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-foreground"></div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {selectedTime !== null && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="text-lg text-muted-foreground"
-            >
-              You selected: {cookingTimes[selectedTime].name} {cookingTimes[selectedTime].emoji}
-            </motion.div>
-          )}
-          </motion.div>
-
-          {/* Navigation Arrow - Up */}
-          <motion.button
-            onClick={() => scrollToQuestion(4)}
-            className="absolute top-8 left-1/2 transform -translate-x-1/2 text-4xl text-muted-foreground hover:text-foreground transition-colors duration-200 cursor-pointer z-10"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            type="button"
-          >
-            ↑
-          </motion.button>
-        </section>
-      )}
+      </form>
     </div>
   );
 }

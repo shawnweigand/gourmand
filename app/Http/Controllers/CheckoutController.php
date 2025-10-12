@@ -15,14 +15,30 @@ class CheckoutController extends Controller
         $stripeProductId = $request->stripeProductId;
         $stripePriceId   = $request->stripePriceId;
 
-        return $request->user()
-            ->newSubscription($stripeProductId, $stripePriceId) // Remove if not a subscription product
+        $checkoutSession = $request->user()
+            ->newSubscription($stripeProductId, $stripePriceId)
             // ->trialDays(5)
             // ->allowPromotionCodes()
             ->checkout([
                 'success_url' => route('checkout-success'),
                 'cancel_url' => route('checkout-cancel'),
             ]);
+
+        // Use Inertia's external redirect to avoid CORS issues with Stripe
+        return Inertia::location($checkoutSession->url);
+    }
+
+    /**
+     * Swap Subscription
+     */
+    public function swap(Request $request)
+    {
+        $stripeProductId = $request->stripeProductId;
+        $stripePriceId   = $request->stripePriceId;
+
+        $request->user()->subscription($stripeProductId)->swap($stripePriceId);
+
+        return redirect()->route('kitchen')->with('message', 'Subscription swapped successfully');
     }
 
     /**
