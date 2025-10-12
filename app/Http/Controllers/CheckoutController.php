@@ -18,7 +18,7 @@ class CheckoutController extends Controller
         $checkoutSession = $request->user()
             ->newSubscription($stripeProductId, $stripePriceId)
             // ->trialDays(5)
-            // ->allowPromotionCodes()
+            ->allowPromotionCodes()
             ->checkout([
                 'success_url' => route('checkout-success'),
                 'cancel_url' => route('checkout-cancel'),
@@ -54,6 +54,6 @@ class CheckoutController extends Controller
      */
     public function cancel()
     {
-        return Inertia::render('home');
+        return redirect()->route('plans');
     }
 }
