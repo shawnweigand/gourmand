@@ -84,9 +84,21 @@ Route::middleware([
     // })->name('menu');
 
     Route::get('plans', function () {
-        $plans = config('plans.tiers');
+        /** @var User $user */
+        $user = Auth::user();
+
+        $generationsThisCycle = $user->generationsThisCycle();
+        $currentPlanCredits = $user->currentPlanCredits();
+        $currentCycle = $user->currentCycle();
+        $currentPrice = $user->currentPrice();
+
+        $plans = config('plans.'.env('APP_ENV').'.tiers');
         return Inertia::render('plans', [
             'plans' => $plans,
+            'generationsThisCycle' => $generationsThisCycle,
+            'currentPlanCredits' => $currentPlanCredits,
+            'currentCycle' => $currentCycle,
+            'currentPrice' => $currentPrice,
         ]);
     })->name('plans');
 
@@ -124,6 +136,7 @@ Route::prefix('recipe-v2')->middleware('auth')->group(function () {
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products
 Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');
+Route::get('/checkout/swap', [CheckoutController::class, 'swap'])->name('checkout.swap');
 Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout-success');
 Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout-cancel');
 

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, Check, ChefHat, Sparkles, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { router } from "@inertiajs/react"
 
 // Icon mapping for backend-provided icon names
 const iconMap: Record<string, LucideIcon> = {
@@ -31,25 +32,31 @@ interface Feature {
   included: boolean
 }
 
+interface Price {
+    price: number;
+    stripe_price_id: string;
+}
 interface PricingTier {
-  name: string
-  price: {
-    monthly: number
-    yearly: number
-  }
-  description: string
-  features: Feature[]
-  highlight?: boolean
-  badge?: string
-  icon: string | React.ReactNode
+    name: string;
+    stripe_product_id: string;
+    icon: string;
+    price: {
+        monthly: Price;
+        yearly: Price;
+    };
+    description: string;
+    features: Feature[];
+    highlight?: boolean;
+    badge?: string;
 }
 
 interface PricingSectionProps {
   tiers: PricingTier[]
+  currentPrice: string
   className?: string
 }
 
-function PricingSection({ tiers, className }: PricingSectionProps) {
+function PricingSection({ tiers, currentPrice, className }: PricingSectionProps) {
   const [isYearly, setIsYearly] = useState(false)
 
   const buttonStyles = {
@@ -83,16 +90,13 @@ function PricingSection({ tiers, className }: PricingSectionProps) {
     <section
       className={cn(
         "relative bg-background text-foreground",
-        "py-12 px-4 md:py-24 lg:py-32",
+        "px-4",
         "overflow-hidden",
         className,
       )}
     >
       <div className="w-full max-w-5xl mx-auto">
         <div className="flex flex-col items-center gap-4 mb-12">
-          <h2 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50">
-            Simple, transparent pricing
-          </h2>
           <div className="inline-flex items-center p-1.5 bg-white dark:bg-zinc-800/50 rounded-full border border-zinc-200 dark:border-zinc-700 shadow-sm">
             {["Monthly", "Yearly"].map((period) => (
               <button
@@ -160,7 +164,7 @@ function PricingSection({ tiers, className }: PricingSectionProps) {
                 <div className="mb-6">
                   <div className="flex items-baseline gap-2">
                     <span className="text-4xl font-bold text-zinc-900 dark:text-zinc-100">
-                      ${isYearly ? tier.price.yearly : tier.price.monthly}
+                      ${isYearly ? tier.price.yearly.price : tier.price.monthly.price}
                     </span>
                     <span className="text-sm text-zinc-500 dark:text-zinc-400">
                       /{isYearly ? "year" : "month"}
@@ -199,6 +203,15 @@ function PricingSection({ tiers, className }: PricingSectionProps) {
 
               <div className="p-8 pt-0 mt-auto">
                 <Button
+                  onClick={() => {
+                    router.get(route(currentPrice ? 'checkout.swap' : 'checkout'), {
+                      stripeProductId: tier.stripe_product_id,
+                      stripePriceId: isYearly
+                        ? tier.price.yearly.stripe_price_id
+                        : tier.price.monthly.stripe_price_id
+                    })
+                  }}
+                  disabled={(isYearly && currentPrice === tier.price.yearly.stripe_price_id) || (!isYearly && currentPrice === tier.price.monthly.stripe_price_id)}
                   className={cn(
                     "w-full relative transition-all duration-300",
                     tier.highlight
@@ -209,12 +222,12 @@ function PricingSection({ tiers, className }: PricingSectionProps) {
                   <span className="relative z-10 flex items-center justify-center gap-2">
                     {tier.highlight ? (
                       <>
-                        Get started
+                        {(isYearly && currentPrice !== tier.price.yearly.stripe_price_id) || (!isYearly && currentPrice !== tier.price.monthly.stripe_price_id) ? 'Change Plan' : 'Get started'}
                         <ArrowRight className="w-4 h-4" />
                       </>
                     ) : (
                       <>
-                        Buy now
+                        {(isYearly && currentPrice !== tier.price.yearly.stripe_price_id) || (!isYearly && currentPrice !== tier.price.monthly.stripe_price_id) ? 'Change Plan' : 'Buy now'}
                         <ArrowRight className="w-4 h-4" />
                       </>
                     )}
