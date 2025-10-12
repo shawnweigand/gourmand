@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 
 class ReplicateService
 {
-    private string $apiKey;
+    private ?string $apiKey;
     private string $baseUrl = 'https://api.replicate.com/v1';
     private array $headers;
 
@@ -19,7 +19,7 @@ class ReplicateService
         if (empty($this->apiKey)) {
             throw new Exception('MailerLite API key is not configured');
         }
-        
+
         $this->headers = [
             'Authorization' => 'Bearer ' . $this->apiKey,
             'Content-Type' => 'application/json',
