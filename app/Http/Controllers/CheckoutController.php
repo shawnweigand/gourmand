@@ -54,6 +54,6 @@ class CheckoutController extends Controller
      */
     public function cancel()
     {
-        return Inertia::render('home');
+        return redirect()->route('plans');
     }
 }
