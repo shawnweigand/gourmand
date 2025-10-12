@@ -304,9 +304,10 @@ class RecipeV2Controller extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        if ($user->generationsThisCycle() >= $user->currentPlanCredits()) {
-            return redirect()->back()->with('error', 'You have reached the maximum number of generations for your current plan.');
-        }
+        // TEMP remote pricing
+        // if ($user->generationsThisCycle() >= $user->currentPlanCredits()) {
+        //     return redirect()->back()->with('error', 'You have reached the maximum number of generations for your current plan.');
+        // }
 
         $tagList = implode(', ', collect($request->tags ?? [])->pluck('label')->toArray());
 

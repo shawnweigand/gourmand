@@ -57,6 +57,7 @@ interface PricingSectionProps {
 }
 
 function PricingSection({ tiers, currentPrice, className }: PricingSectionProps) {
+  const hasYearlyPlans = tiers.some(tier => tier.price.yearly?.stripe_price_id)
   const [isYearly, setIsYearly] = useState(false)
 
     console.log(currentPrice)
@@ -98,24 +99,26 @@ function PricingSection({ tiers, currentPrice, className }: PricingSectionProps)
       )}
     >
       <div className="w-full max-w-5xl mx-auto">
-        <div className="flex flex-col items-center gap-4 mb-12">
-          <div className="inline-flex items-center p-1.5 bg-white dark:bg-zinc-800/50 rounded-full border border-zinc-200 dark:border-zinc-700 shadow-sm">
-            {["Monthly", "Yearly"].map((period) => (
-              <button
-                key={period}
-                onClick={() => setIsYearly(period === "Yearly")}
-                className={cn(
-                  "px-8 py-2.5 text-sm font-medium rounded-full transition-all duration-300",
-                  (period === "Yearly") === isYearly
-                    ? "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 shadow-lg"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100",
-                )}
-              >
-                {period}
-              </button>
-            ))}
+        {hasYearlyPlans && (
+          <div className="flex flex-col items-center gap-4 mb-12">
+            <div className="inline-flex items-center p-1.5 bg-white dark:bg-zinc-800/50 rounded-full border border-zinc-200 dark:border-zinc-700 shadow-sm">
+              {["Monthly", "Yearly"].map((period) => (
+                <button
+                  key={period}
+                  onClick={() => setIsYearly(period === "Yearly")}
+                  className={cn(
+                    "px-8 py-2.5 text-sm font-medium rounded-full transition-all duration-300",
+                    (period === "Yearly") === isYearly
+                      ? "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 shadow-lg"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100",
+                  )}
+                >
+                  {period}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className={cn(
           "grid gap-8",
