@@ -59,6 +59,8 @@ interface PricingSectionProps {
 function PricingSection({ tiers, currentPrice, className }: PricingSectionProps) {
   const [isYearly, setIsYearly] = useState(false)
 
+    console.log(currentPrice)
+
   const buttonStyles = {
     default: cn(
       "h-12 bg-white dark:bg-zinc-900",
@@ -222,12 +224,12 @@ function PricingSection({ tiers, currentPrice, className }: PricingSectionProps)
                   <span className="relative z-10 flex items-center justify-center gap-2">
                     {tier.highlight ? (
                       <>
-                        {(isYearly && currentPrice !== tier.price.yearly.stripe_price_id) || (!isYearly && currentPrice !== tier.price.monthly.stripe_price_id) ? 'Change Plan' : 'Get started'}
+                        Get started
                         <ArrowRight className="w-4 h-4" />
                       </>
                     ) : (
                       <>
-                        {(isYearly && currentPrice !== tier.price.yearly.stripe_price_id) || (!isYearly && currentPrice !== tier.price.monthly.stripe_price_id) ? 'Change Plan' : 'Buy now'}
+                        Buy now
                         <ArrowRight className="w-4 h-4" />
                       </>
                     )}
