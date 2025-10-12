@@ -8,15 +8,18 @@ use Exception;
 
 class MailerLiteService
 {
-    private string $apiKey;
+    private ?string $apiKey;
     private string $baseUrl = 'https://connect.mailerlite.com/api';
 
     public function __construct()
     {
         $this->apiKey = config('services.mailerlite.api_key');
+    }
 
+    private function ensureConfigured(): void
+    {
         if (empty($this->apiKey)) {
-            throw new Exception('MailerLite API key is not configured');
+            throw new Exception('MailerLite API key is not configured. Please set MAILERLITE_API_KEY in your environment.');
         }
     }
 
@@ -36,6 +39,8 @@ class MailerLiteService
         array $groups = [],
         bool $status = true
     ): array {
+        $this->ensureConfigured();
+
         try {
             $payload = [
                 'email' => $email,
@@ -91,6 +96,8 @@ class MailerLiteService
      */
     public function getSubscriber(string $email): ?array
     {
+        $this->ensureConfigured();
+
         try {
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer ' . $this->apiKey,
@@ -128,6 +135,8 @@ class MailerLiteService
      */
     public function updateSubscriber(string $subscriberId, array $data): array
     {
+        $this->ensureConfigured();
+
         try {
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer ' . $this->apiKey,
@@ -164,6 +173,8 @@ class MailerLiteService
      */
     public function deleteSubscriber(string $subscriberId): bool
     {
+        $this->ensureConfigured();
+
         try {
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer ' . $this->apiKey,

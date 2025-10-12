@@ -10,24 +10,31 @@ class ReplicateService
 {
     private ?string $apiKey;
     private string $baseUrl = 'https://api.replicate.com/v1';
-    private array $headers;
 
     public function __construct()
     {
         $this->apiKey = config('services.replicate.api_key');
+    }
 
+    private function ensureConfigured(): void
+    {
         if (empty($this->apiKey)) {
-            throw new Exception('MailerLite API key is not configured');
+            throw new Exception('Replicate API key is not configured. Please set REPLICATE_API_KEY in your environment.');
         }
+    }
 
-        $this->headers = [
+    private function getHeaders(): array
+    {
+        return [
             'Authorization' => 'Bearer ' . $this->apiKey,
             'Content-Type' => 'application/json',
             'Prefer' => 'wait',
         ];
     }
 
-    public function postPrediction(string $version, array $input): array {
+    public function postPrediction(string $version, array $input): array
+    {
+        $this->ensureConfigured();
 
         $uri = $this->baseUrl . '/predictions';
         $payload = [
@@ -36,7 +43,7 @@ class ReplicateService
         ];
 
         try {
-            $response = Http::withHeaders($this->headers)->post($uri, $payload);
+            $response = Http::withHeaders($this->getHeaders())->post($uri, $payload);
 
             if ($response->successful()) {
                 Log::info('Replicate prediction created successfully', [
