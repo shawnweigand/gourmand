@@ -34,13 +34,14 @@ WORKDIR /var/www/html
 RUN install-php-extensions bcmath pcntl sqlsrv pdo_sqlsrv \
     && apt-get update && apt-get install -y --no-install-recommends unixodbc unixodbc-dev \
     && rm -rf /var/lib/apt/lists/*
-
 # Copy built app from previous stages
+
 COPY --from=vendor /app/vendor ./vendor
 COPY --from=frontend /app/public/build ./public/build
-COPY --chown=www-data:www-data . .
+COPY . .
+
+# Fix permissions for www-data
+RUN chown -R www-data:www-data /var/www/html
 
 USER www-data
-
-# Optimize autoloader (redundant safety step)
 RUN composer dump-autoload --optimize
