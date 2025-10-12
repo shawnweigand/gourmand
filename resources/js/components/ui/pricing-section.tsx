@@ -204,13 +204,14 @@ function PricingSection({ tiers, currentPrice, className }: PricingSectionProps)
               <div className="p-8 pt-0 mt-auto">
                 <Button
                   onClick={() => {
-                    router.get(route('checkout'), {
+                    router.get(route(currentPrice ? 'checkout.swap' : 'checkout'), {
                       stripeProductId: tier.stripe_product_id,
                       stripePriceId: isYearly
                         ? tier.price.yearly.stripe_price_id
                         : tier.price.monthly.stripe_price_id
                     })
                   }}
+                  disabled={(isYearly && currentPrice === tier.price.yearly.stripe_price_id) || (!isYearly && currentPrice === tier.price.monthly.stripe_price_id)}
                   className={cn(
                     "w-full relative transition-all duration-300",
                     tier.highlight
@@ -221,12 +222,12 @@ function PricingSection({ tiers, currentPrice, className }: PricingSectionProps)
                   <span className="relative z-10 flex items-center justify-center gap-2">
                     {tier.highlight ? (
                       <>
-                        Get started
+                        {(isYearly && currentPrice !== tier.price.yearly.stripe_price_id) || (!isYearly && currentPrice !== tier.price.monthly.stripe_price_id) ? 'Change Plan' : 'Get started'}
                         <ArrowRight className="w-4 h-4" />
                       </>
                     ) : (
                       <>
-                        Buy now
+                        {(isYearly && currentPrice !== tier.price.yearly.stripe_price_id) || (!isYearly && currentPrice !== tier.price.monthly.stripe_price_id) ? 'Change Plan' : 'Buy now'}
                         <ArrowRight className="w-4 h-4" />
                       </>
                     )}

@@ -29,6 +29,19 @@ class CheckoutController extends Controller
     }
 
     /**
+     * Swap Subscription
+     */
+    public function swap(Request $request)
+    {
+        $stripeProductId = $request->stripeProductId;
+        $stripePriceId   = $request->stripePriceId;
+
+        $request->user()->subscription($stripeProductId)->swap($stripePriceId);
+
+        return redirect()->route('kitchen')->with('message', 'Subscription swapped successfully');
+    }
+
+    /**
      * Success
      */
     public function success()

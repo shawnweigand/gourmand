@@ -86,7 +86,10 @@ export default function Chat({ tags, flash }: ChatProps) {
         if (flash.error) {
             toast.error(flash.error);
         }
-    }, [flash.error]);
+        if (flash.message) {
+            toast.success(flash.message);
+        }
+    }, [flash.error, flash.message]);
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>

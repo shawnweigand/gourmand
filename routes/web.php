@@ -136,6 +136,7 @@ Route::prefix('recipe-v2')->middleware('auth')->group(function () {
 
 // Cashier [https://laravel.com/docs/12.x/billing#quickstart-selling-products] -> for quantity products
 Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');
+Route::get('/checkout/swap', [CheckoutController::class, 'swap'])->name('checkout.swap');
 Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout-success');
 Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout-cancel');
 
