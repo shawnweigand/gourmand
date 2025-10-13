@@ -25,7 +25,7 @@ class RecipeV2Controller extends Controller
      */
     public function create(RecipeV2 $recipe): Response
     {
-        if ($recipe->user_id !== Auth::id()) {
+        if ($recipe->user_id != Auth::id()) {
             abort(403);
         }
 
@@ -136,7 +136,7 @@ class RecipeV2Controller extends Controller
         }
 
         // Check if the recipe belongs to the user
-        if ($recipe->user_id !== $user->id) {
+        if ($recipe->user_id != $user->id) {
             return back()->with('error', 'Unauthorized');
         }
 
@@ -164,7 +164,7 @@ class RecipeV2Controller extends Controller
         }
 
         // Check if the recipe belongs to the user
-        if ($recipe->user_id !== $user->id) {
+        if ($recipe->user_id != $user->id) {
             return back()->with('error', 'Unauthorized');
         }
 
