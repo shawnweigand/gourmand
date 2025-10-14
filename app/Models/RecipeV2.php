@@ -34,6 +34,7 @@ class RecipeV2 extends Model
         'instructions',
         'is_draft',
         'is_saved',
+        'shareable',
     ];
 
     protected function casts(): array
@@ -51,6 +52,7 @@ class RecipeV2 extends Model
             'calories' => 'integer',
             'is_draft' => 'boolean',
             'is_saved' => 'boolean',
+            'shareable' => 'boolean',
             'created_at' => 'datetime',
             'updated_at' => 'datetime',
         ];

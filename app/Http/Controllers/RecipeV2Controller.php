@@ -25,7 +25,7 @@ class RecipeV2Controller extends Controller
      */
     public function create(RecipeV2 $recipe): Response
     {
-        if ($recipe->user_id != Auth::id()) {
+        if (!$recipe->shareable && $recipe->user_id != Auth::id()) {
             abort(403);
         }
 
@@ -308,6 +308,10 @@ class RecipeV2Controller extends Controller
         // if ($user->generationsThisCycle() >= $user->currentPlanCredits()) {
         //     return redirect()->back()->with('error', 'You have reached the maximum number of generations for your current plan.');
         // }
+        // Return error if the user has 30 generations this month
+        if ($user->recipesV2()->where('created_at', '>=', now()->startOfMonth())->count() >= 30) {
+            return redirect()->back()->with('error', 'You have reached the maximum number of 30 generations this month.');
+        }
 
         $tagList = implode(', ', collect($request->tags ?? [])->pluck('label')->toArray());
 
