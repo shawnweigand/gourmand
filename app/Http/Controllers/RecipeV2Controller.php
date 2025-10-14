@@ -291,13 +291,19 @@ class RecipeV2Controller extends Controller
             'response' => $response,
         ]);
 
-        return redirect()->back()->with('success', $response['titles']);
+        return redirect()->back()->with('success', [
+            'titles' => $response['titles'],
+            'prompt' => $request->prompt,
+            'tags' => $request->tags,
+        ]);
     }
 
     public function generateRecipe(Request $request): RedirectResponse
     {
+
         $request->validate([
-            'prompt' => 'required|string|max:50',
+            'title' => 'required|string|max:50',
+            'prompt' => 'required|string|max:100',
             'tags' => 'nullable|array',
         ]);
 
@@ -317,7 +323,9 @@ class RecipeV2Controller extends Controller
 
         $userPrompt = <<<EOT
         Create a complete, **original** recipe inspired by the following short description:
-        {$request->prompt}
+        {$request->title}
+
+        Description: {$request->prompt}
 
         Tags (to guide the recipe's theme, ingredients, and style):
         {$tagList}
@@ -327,7 +335,7 @@ class RecipeV2Controller extends Controller
 
         Log::info('Submitting recipe prompt for AI generation', [
             'user_id' => $user->id,
-            'prompt' => $request->prompt,
+            'title' => $request->title,
         ]);
 
         $generator = RecipeV2GeneratorAgent::for($user->uuid);
@@ -336,7 +344,7 @@ class RecipeV2Controller extends Controller
         } catch (\Exception $e) {
             Log::error('Failed to generate recipe', [
                 'user_id' => Auth::id(),
-                'prompt' => $request->prompt,
+                'title' => $request->title,
                 'error' => $e->getMessage(),
             ]);
             return redirect()->back()->with('error', 'Failed to generate recipe. Please try again.');
@@ -354,7 +362,7 @@ class RecipeV2Controller extends Controller
 
         Log::info('Recipe generated', [
             'user_id' => Auth::id(),
-            'prompt' => $request->prompt,
+            'title' => $request->title,
             'response' => $response,
         ]);
 
