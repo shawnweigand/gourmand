@@ -25,7 +25,11 @@ interface ChatProps {
         emoji: string;
     }[];
     flash: {
-        success: string[];
+        success: {
+            titles: string[],
+            prompt: string,
+            tags: string[]
+        };
         error: string;
         message: string;
     };
@@ -128,7 +132,7 @@ export default function Chat({ tags, flash }: ChatProps) {
 
                                 {flash.success && !isSubmitting && (
                                     <div className="space-y-2 mt-10">
-                                        {flash.success.map((suggestion, index) => (
+                                        {flash.success.titles.map((suggestion, index) => (
                                             <SuggestionButton
                                                 key={`${suggestion}-${index}`}
                                                 suggestion={suggestion}
@@ -136,6 +140,7 @@ export default function Chat({ tags, flash }: ChatProps) {
                                                 selectedSuggestion={selectedSuggestion}
                                                 onSuggestionClick={handleSuggestionClick}
                                                 selectedTags={selectedTags}
+                                                prompt={flash.success.prompt}
                                             />
                                         ))}
 

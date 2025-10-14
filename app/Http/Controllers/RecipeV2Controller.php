@@ -25,7 +25,7 @@ class RecipeV2Controller extends Controller
      */
     public function create(RecipeV2 $recipe): Response
     {
-        if ($recipe->user_id != Auth::id()) {
+        if (!$recipe->shareable && $recipe->user_id != Auth::id()) {
             abort(403);
         }
 
@@ -291,13 +291,19 @@ class RecipeV2Controller extends Controller
             'response' => $response,
         ]);
 
-        return redirect()->back()->with('success', $response['titles']);
+        return redirect()->back()->with('success', [
+            'titles' => $response['titles'],
+            'prompt' => $request->prompt,
+            'tags' => $request->tags,
+        ]);
     }
 
     public function generateRecipe(Request $request): RedirectResponse
     {
+
         $request->validate([
-            'prompt' => 'required|string|max:50',
+            'title' => 'required|string|max:50',
+            'prompt' => 'required|string|max:100',
             'tags' => 'nullable|array',
         ]);
 
@@ -308,12 +314,18 @@ class RecipeV2Controller extends Controller
         // if ($user->generationsThisCycle() >= $user->currentPlanCredits()) {
         //     return redirect()->back()->with('error', 'You have reached the maximum number of generations for your current plan.');
         // }
+        // Return error if the user has 30 generations this month
+        if ($user->recipesV2()->where('created_at', '>=', now()->startOfMonth())->count() >= 30) {
+            return redirect()->back()->with('error', 'You have reached the maximum number of 30 generations this month.');
+        }
 
         $tagList = implode(', ', collect($request->tags ?? [])->pluck('label')->toArray());
 
         $userPrompt = <<<EOT
         Create a complete, **original** recipe inspired by the following short description:
-        {$request->prompt}
+        {$request->title}
+
+        Description: {$request->prompt}
 
         Tags (to guide the recipe's theme, ingredients, and style):
         {$tagList}
@@ -323,7 +335,7 @@ class RecipeV2Controller extends Controller
 
         Log::info('Submitting recipe prompt for AI generation', [
             'user_id' => $user->id,
-            'prompt' => $request->prompt,
+            'title' => $request->title,
         ]);
 
         $generator = RecipeV2GeneratorAgent::for($user->uuid);
@@ -332,7 +344,7 @@ class RecipeV2Controller extends Controller
         } catch (\Exception $e) {
             Log::error('Failed to generate recipe', [
                 'user_id' => Auth::id(),
-                'prompt' => $request->prompt,
+                'title' => $request->title,
                 'error' => $e->getMessage(),
             ]);
             return redirect()->back()->with('error', 'Failed to generate recipe. Please try again.');
@@ -350,7 +362,7 @@ class RecipeV2Controller extends Controller
 
         Log::info('Recipe generated', [
             'user_id' => Auth::id(),
-            'prompt' => $request->prompt,
+            'title' => $request->title,
             'response' => $response,
         ]);
 
