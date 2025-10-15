@@ -60,7 +60,6 @@ Route::middleware([
         // ]);
     })->name('kitchen');
 
-    Route::get('cookbook/{recipe}', [RecipeV2Controller::class, 'create'])->name('cookbook.recipe');
     Route::post('cookbook/recipe/store', [RecipeV2Controller::class, 'store'])->name('recipe-v2.store');
 
     // Route::get('kitchen/builder', function () {
@@ -93,6 +92,7 @@ Route::middleware([
         $currentPrice = $user->currentPrice();
 
         $plans = config('plans.'.env('APP_ENV').'.tiers');
+
         return Inertia::render('plans', [
             'plans' => $plans,
             'generationsThisCycle' => $generationsThisCycle,
@@ -111,13 +111,16 @@ Route::middleware([
         $userSavedRecipeUuids = $user->recipesV2()->where('is_saved', true)->pluck('uuid')->toArray();
 
         return Inertia::render('cookbook', [
-            'allRecipes' => [],//fn () => RecipeData::collect($allRecipes),
+            'allRecipes' => [], // fn () => RecipeData::collect($allRecipes),
             'recipesV2' => fn () => RecipeV2Data::collect($recipesV2),
-            'userSavedRecipeSlugs' => [],//$userSavedRecipeSlugs,
+            'userSavedRecipeSlugs' => [], // $userSavedRecipeSlugs,
             'userSavedRecipeUuids' => $userSavedRecipeUuids,
         ]);
     })->name('cookbook');
 });
+
+// Cookbook recipe route - accessible without auth if shareable
+Route::get('cookbook/{recipe}', [RecipeV2Controller::class, 'create'])->name('cookbook.recipe');
 
 // Recipe routes
 Route::resource('recipes', RecipeController::class);

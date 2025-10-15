@@ -4,19 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Actions\RecipeV2\Image\GenerateCoverImage;
 use App\Actions\RecipeV2\Image\GenerateInstructionImages;
-use App\Actions\Replicate\prunnai\flux1dev;
 use App\AiAgents\RecipeV2GeneratorAgent;
 use App\AiAgents\RecipeV2PreviewGeneratorAgent;
 use App\Data\RecipeV2\RecipeV2Data;
 use App\Http\Requests\StoreRecipeV2Request;
 use App\Models\RecipeV2;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class RecipeV2Controller extends Controller
 {
@@ -25,8 +24,20 @@ class RecipeV2Controller extends Controller
      */
     public function create(RecipeV2 $recipe): Response
     {
-        if (!$recipe->shareable && $recipe->user_id != Auth::id()) {
-            abort(403);
+        // If recipe is shareable, allow access without authentication
+        if ($recipe->shareable) {
+            return Inertia::render('recipes/recipe', [
+                'recipe' => fn () => RecipeV2Data::fromModel($recipe),
+            ]);
+        }
+
+        // For non-shareable recipes, require authentication and ownership
+        if (! Auth::check()) {
+            abort(401, 'Authentication required');
+        }
+
+        if ($recipe->user_id != Auth::id()) {
+            abort(403, 'Unauthorized access');
         }
 
         return Inertia::render('recipes/recipe', [
@@ -204,7 +215,7 @@ class RecipeV2Controller extends Controller
             $description = $recipe->description;
 
             if ($context === 'recipe') {
-                $ingredients = array_map(fn($item) => $item['name'], $recipe->ingredients);
+                $ingredients = array_map(fn ($item) => $item['name'], $recipe->ingredients);
 
                 $recipe->update([
                     'image_url' => 'loading',
@@ -217,7 +228,7 @@ class RecipeV2Controller extends Controller
                     'ingredients' => $ingredients,
                 ])->render();
 
-                Log::info('Dispatching image generation for recipe: ' . $recipe->title);
+                Log::info('Dispatching image generation for recipe: '.$recipe->title);
 
                 /** @var User $user */
                 $user = Auth::user();
@@ -234,16 +245,15 @@ class RecipeV2Controller extends Controller
 
                 // Get current and previous steps
                 $currentStep = $instructions[$step_index];
-                $previousStep = $step_index == 0 ? null : $instructions[$step_index-1];
+                $previousStep = $step_index == 0 ? null : $instructions[$step_index - 1];
 
                 // Set image url to loading
                 $currentStep['image_url'] = 'loading';
                 $instructions[$step_index] = $currentStep;
                 dd($instructions);
                 $recipe->update([
-                    'instructions' => $instructions
+                    'instructions' => $instructions,
                 ]);
-
 
             }
 
@@ -347,11 +357,11 @@ class RecipeV2Controller extends Controller
                 'title' => $request->title,
                 'error' => $e->getMessage(),
             ]);
+
             return redirect()->back()->with('error', 'Failed to generate recipe. Please try again.');
         }
 
         // Subtract credit from user
-
 
         // Create recipe
         $recipe = RecipeV2::create(array_merge($response, [
@@ -366,7 +376,7 @@ class RecipeV2Controller extends Controller
             'response' => $response,
         ]);
 
-        Log::info('Dispatching image generation for recipe: ' . $recipe->title);
+        Log::info('Dispatching image generation for recipe: '.$recipe->title);
 
         GenerateCoverImage::dispatch($recipe);
         GenerateInstructionImages::dispatch($recipe);

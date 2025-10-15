@@ -1,11 +1,12 @@
-import { Head, Link, router, usePoll } from '@inertiajs/react';
+import { Head, Link, router, usePoll, usePage } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
+import SimpleLayout from '@/layouts/simple-layout';
 import { Button } from '@/components/ui/button';
 import NutritionPieChart from '@/components/nutrition-pie-chart';
 import GenerateImageDialog from '@/components/generate-image-dialog';
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText, Upload, Loader2 } from 'lucide-react';
-import { type BreadcrumbItem } from '@/types';
+import { type BreadcrumbItem, type SharedData } from '@/types';
 import { useEffect } from 'react';
 
 interface RecipeDraftV2Props {
@@ -24,6 +25,8 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
+    const { auth } = usePage<SharedData>().props;
+    const isAuthenticated = !!auth.user;
 
     const { start, stop } = usePoll(2000, {}, {
         autoStart: false,
@@ -48,9 +51,9 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
         }
     }, [recipe])
 
-return (
-        <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title={`${recipe.title} - Recipe`} />
+    const content = (
+        <>
+            {isAuthenticated && <Head title={`${recipe.title} - Recipe`} />}
 
             <div className="flex flex-1 flex-col gap-6 overflow-auto rounded-xl p-4">
 
@@ -525,6 +528,20 @@ return (
                     </div>
                 </div>
             </div>
-        </AppLayout>
+        </>
+    );
+
+    if (isAuthenticated) {
+        return (
+            <AppLayout breadcrumbs={breadcrumbs}>
+                {content}
+            </AppLayout>
+        );
+    }
+
+    return (
+        <SimpleLayout>
+            {content}
+        </SimpleLayout>
     );
 }
