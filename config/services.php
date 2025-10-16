@@ -58,7 +58,8 @@ return [
     'mailerlite' => [
         'api_key' => env('MAILERLITE_API_KEY'),
         'group_ids' => [
-            'waitlist' => "166515649451918498"
+            'waitlist' => "166515649451918498",
+            'users' => "168452590943602292",
         ]
     ],
 

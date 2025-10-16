@@ -219,15 +219,16 @@ interface PromptBoxProps extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaE
     isSubmitting?: boolean;
     processing?: boolean;
     onFormSubmit?: (promptValue: string) => void;
+    prompt?: string;
     setData?: (key: keyof { prompt: string; tags: string[] }, value: any) => void;
     selectedSuggestion?: string | null;
 }
 
 export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
-    ({ className, selectedTags = [], isSubmitting = false, processing = false, onFormSubmit, setData, selectedSuggestion, ...props }, ref) => {
+    ({ className, selectedTags = [], isSubmitting = false, processing = false, onFormSubmit, setData, selectedSuggestion, prompt, ...props }, ref) => {
         const internalTextareaRef = React.useRef<HTMLTextAreaElement>(null);
         const fileInputRef = React.useRef<HTMLInputElement>(null);
-        const [value, setValue] = React.useState("");
+        const [value, setValue] = React.useState(prompt || "");
         const [imagePreview, setImagePreview] = React.useState<string | null>(null);
         const [selectedTool, setSelectedTool] = React.useState<string | null>(null);
         const [isPopoverOpen, setIsPopoverOpen] = React.useState(false);
@@ -316,7 +317,6 @@ export const PromptBox = React.forwardRef<HTMLTextAreaElement, PromptBoxProps>(
 
             // Reset form after a delay to simulate processing
             setTimeout(() => {
-                setValue("");
                 setImagePreview(null);
             }, 3000);
         };

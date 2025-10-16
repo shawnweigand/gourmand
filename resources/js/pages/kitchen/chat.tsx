@@ -124,6 +124,7 @@ export default function Chat({ tags, freeGenerations, flash }: ChatProps) {
                                 isSubmitting={isSubmitting}
                                 processing={processing}
                                 onFormSubmit={handleFormSubmit}
+                                prompt={data.prompt }
                                 setData={setData}
                                 selectedSuggestion={selectedSuggestion}
                             />
