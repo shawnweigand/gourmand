@@ -232,7 +232,7 @@ function PricingSection({ tiers, currentPrice, cancelAtPeriodEnd, className }: P
                 ) : (
                   <Button
                     onClick={() => {
-                      router.get(route(currentPrice ? 'checkout.swap' : 'checkout'), {
+                      router.get(route(currentPrice && !cancelAtPeriodEnd ? 'checkout.swap' : 'checkout'), {
                         stripeProductId: tier.stripe_product_id,
                         stripePriceId: isYearly
                           ? tier.price.yearly.stripe_price_id
