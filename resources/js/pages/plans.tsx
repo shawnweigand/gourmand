@@ -46,9 +46,10 @@ interface PlansPageProps {
         cycle_end: string | null;
     };
     currentPrice: string;
+    cancelAtPeriodEnd: boolean;
 }
 
-export default function Credits({ plans, generationsThisCycle, currentPlanCredits, currentCycle, currentPrice }: PlansPageProps) {
+export default function Credits({ plans, generationsThisCycle, currentPlanCredits, currentCycle, currentPrice, cancelAtPeriodEnd }: PlansPageProps) {
     const page = usePage<SharedData>();
     const { auth } = page.props;
     const user = auth.user;
@@ -121,7 +122,7 @@ export default function Credits({ plans, generationsThisCycle, currentPlanCredit
                 </div>
 
                 {/* Pricing Section */}
-                <PricingSection tiers={plans} currentPrice={currentPrice} className="px-0 py-8" />
+                <PricingSection tiers={plans} currentPrice={currentPrice} cancelAtPeriodEnd={cancelAtPeriodEnd} className="px-0 py-8" />
             </div>
         </AppLayout>
     );

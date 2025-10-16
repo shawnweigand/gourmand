@@ -53,14 +53,13 @@ interface PricingTier {
 interface PricingSectionProps {
   tiers: PricingTier[]
   currentPrice: string
+  cancelAtPeriodEnd: boolean
   className?: string
 }
 
-function PricingSection({ tiers, currentPrice, className }: PricingSectionProps) {
+function PricingSection({ tiers, currentPrice, cancelAtPeriodEnd, className }: PricingSectionProps) {
   const hasYearlyPlans = tiers.some(tier => tier.price.yearly?.stripe_price_id)
   const [isYearly, setIsYearly] = useState(false)
-
-    console.log(currentPrice)
 
   const buttonStyles = {
     default: cn(
@@ -207,37 +206,61 @@ function PricingSection({ tiers, currentPrice, className }: PricingSectionProps)
               </div>
 
               <div className="p-8 pt-0 mt-auto">
-                <Button
-                  onClick={() => {
-                    router.get(route(currentPrice ? 'checkout.swap' : 'checkout'), {
-                      stripeProductId: tier.stripe_product_id,
-                      stripePriceId: isYearly
-                        ? tier.price.yearly.stripe_price_id
-                        : tier.price.monthly.stripe_price_id
-                    })
-                  }}
-                  disabled={(isYearly && currentPrice === tier.price.yearly.stripe_price_id) || (!isYearly && currentPrice === tier.price.monthly.stripe_price_id)}
-                  className={cn(
-                    "w-full relative transition-all duration-300",
-                    tier.highlight
-                      ? buttonStyles.highlight
-                      : buttonStyles.default,
-                  )}
-                >
-                  <span className="relative z-10 flex items-center justify-center gap-2">
-                    {tier.highlight ? (
-                      <>
-                        Get started
-                        <ArrowRight className="w-4 h-4" />
-                      </>
-                    ) : (
-                      <>
-                        Buy now
-                        <ArrowRight className="w-4 h-4" />
-                      </>
+                {((isYearly && currentPrice === tier.price.yearly.stripe_price_id) || (!isYearly && currentPrice === tier.price.monthly.stripe_price_id)) && !cancelAtPeriodEnd ? (
+                  <Button
+                    onClick={() => {
+                      router.post(route('checkout.cancel-subscription'), {
+                        stripeProductId: tier.stripe_product_id,
+                        stripePriceId: isYearly
+                          ? tier.price.yearly.stripe_price_id
+                          : tier.price.monthly.stripe_price_id,
+                      })
+                    }}
+                    className={cn(
+                      "w-full relative transition-all duration-300",
+                      "h-12 bg-red-600 hover:bg-red-700",
+                      "text-white",
+                      "border border-red-600 hover:border-red-700",
+                      "shadow-sm hover:shadow-md",
+                      "text-sm font-medium",
                     )}
-                  </span>
-                </Button>
+                  >
+                    <span className="relative z-10 flex items-center justify-center gap-2">
+                      Cancel Subscription
+                    </span>
+                  </Button>
+                ) : (
+                  <Button
+                    onClick={() => {
+                      router.get(route(currentPrice ? 'checkout.swap' : 'checkout'), {
+                        stripeProductId: tier.stripe_product_id,
+                        stripePriceId: isYearly
+                          ? tier.price.yearly.stripe_price_id
+                          : tier.price.monthly.stripe_price_id
+                      })
+                    }}
+                    className={cn(
+                      "w-full relative transition-all duration-300",
+                      tier.highlight
+                        ? buttonStyles.highlight
+                        : buttonStyles.default,
+                    )}
+                  >
+                    <span className="relative z-10 flex items-center justify-center gap-2">
+                      {tier.highlight ? (
+                        <>
+                          Get started
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      ) : (
+                        <>
+                          Buy now
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      )}
+                    </span>
+                  </Button>
+                )}
               </div>
             </div>
           ))}

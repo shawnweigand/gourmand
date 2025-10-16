@@ -6,6 +6,7 @@ import { SuggestionButton } from "@/components/ui/suggestion-button";
 import AppLayout from "@/layouts/app-layout";
 import { type BreadcrumbItem } from "@/types";
 import { toast } from "sonner";
+import { Sparkles } from "lucide-react";
 
 const breadcrumbs: BreadcrumbItem[] = [
     // {
@@ -24,6 +25,7 @@ interface ChatProps {
         label: string;
         emoji: string;
     }[];
+    freeGenerations: number;
     flash: {
         success: {
             titles: string[],
@@ -35,7 +37,7 @@ interface ChatProps {
     };
 }
 
-export default function Chat({ tags, flash }: ChatProps) {
+export default function Chat({ tags, freeGenerations, flash }: ChatProps) {
     const [selectedTags, setSelectedTags] = React.useState<{ emoji: string; label: string; }[]>([]);
     const [isSubmitting, setIsSubmitting] = React.useState(false);
     const [showLoadingPlaceholders, setShowLoadingPlaceholders] = React.useState(false);
@@ -97,6 +99,18 @@ export default function Chat({ tags, flash }: ChatProps) {
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
+            {/* Free Generations Banner */}
+            {freeGenerations > 0 && (
+                <div className="bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 p-4 text-center -mt-6 -mx-8">
+                    <div className="flex items-center justify-center gap-2">
+                        <span className="text-blue-600 dark:text-blue-200 font-medium">
+                            <div className="flex items-center justify-center gap-2">
+                                <Sparkles className="w-5 h-5 text-blue-600 dark:text-blue-400" /> {freeGenerations} free recipe{freeGenerations !== 1 ? 's' : ''} remaining
+                            </div>
+                        </span>
+                    </div>
+                </div>
+            )}
             <div className="flex w-full flex-col bg-background dark:bg-[#212121]">
                 <div className="w-full max-w-xl mx-auto flex flex-col gap-10 p-4 pt-8">
                     <p className="text-center text-5xl text-foreground">

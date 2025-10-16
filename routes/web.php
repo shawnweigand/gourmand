@@ -35,7 +35,8 @@ Route::middleware([
     ValidateSessionWithWorkOS::class,
 ])->group(function () {
     Route::get('kitchen', function () {
-        // $user = Auth::user();
+        /** @var User $user */
+        $user = Auth::user();
 
         // if (!is_null($user->builder)) {
         //     return redirect()->route('kitchen.builder');
@@ -49,8 +50,13 @@ Route::middleware([
         $allConfigs = array_merge($diets, $cuisines, $types, $other);
         $tags = array_values($allConfigs);
 
+        $recipeCount = $user->recipesv2()->count();
+        $subscription = $user->subscriptions->first();
+        $freeGenerations = $subscription ? 0 : max(0, 10 - $recipeCount);
+
         return Inertia::render('kitchen/chat', [
             'tags' => $tags,
+            'freeGenerations' => $freeGenerations,
         ]);
 
         // return Inertia::render('kitchen/input', [
@@ -90,6 +96,7 @@ Route::middleware([
         $currentPlanCredits = $user->currentPlanCredits();
         $currentCycle = $user->currentCycle();
         $currentPrice = $user->currentPrice();
+        $cancelAtPeriodEnd = $user->currentPlan()?->cancel_at_period_end;
 
         $plans = config('plans.'.env('APP_ENV').'.tiers');
 
@@ -99,6 +106,7 @@ Route::middleware([
             'currentPlanCredits' => $currentPlanCredits,
             'currentCycle' => $currentCycle,
             'currentPrice' => $currentPrice,
+            'cancelAtPeriodEnd' => $cancelAtPeriodEnd,
         ]);
     })->name('plans');
 
@@ -142,6 +150,7 @@ Route::get('/checkout', [CheckoutController::class, 'checkout'])->name('checkout
 Route::get('/checkout/swap', [CheckoutController::class, 'swap'])->name('checkout.swap');
 Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout-success');
 Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout-cancel');
+Route::post('/checkout/cancel-subscription', [CheckoutController::class, 'cancelSubscription'])->name('checkout.cancel-subscription');
 
 // Socialite [https://laravel.com/docs/12.x/socialite#routing]
 // Other providers: https://socialiteproviders.com/

@@ -32,7 +32,7 @@ return [
                         'included' => true,
                     ],
                     [
-                        'name' => 'Recipe Library',
+                        'name' => 'Personal Cookbook',
                         'description' => 'Save and organize your favorite recipes',
                         'included' => true,
                     ],
@@ -119,7 +119,7 @@ return [
                         'included' => true,
                     ],
                     [
-                        'name' => 'Recipe Library',
+                        'name' => 'Personal Cookbook',
                         'description' => 'Save and organize your favorite recipes',
                         'included' => true,
                     ],
