@@ -30,16 +30,16 @@ export default function CheckoutSuccess() {
                             </div>
                             <div className="flex flex-col gap-3">
                                 <Button asChild className="w-full">
-                                    <Link href="/menu">
-                                        Go to Menu
+                                    <Link href={route('kitchen')}>
+                                        Go to Kitchen
                                         <ArrowRight className="ml-2 h-4 w-4" />
                                     </Link>
                                 </Button>
-                                <Button variant="outline" asChild className="w-full">
+                                {/* <Button variant="outline" asChild className="w-full">
                                     <Link href="/">
                                         Return to Home
                                     </Link>
-                                </Button>
+                                </Button> */}
                             </div>
                         </CardContent>
                     </Card>

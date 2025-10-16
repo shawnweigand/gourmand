@@ -18,7 +18,7 @@ class CheckoutController extends Controller
         $checkoutSession = $request->user()
             ->newSubscription($stripeProductId, $stripePriceId)
             // ->trialDays(5)
-            ->allowPromotionCodes()
+            // ->allowPromotionCodes()
             ->checkout([
                 'success_url' => route('checkout-success'),
                 'cancel_url' => route('checkout-cancel'),
@@ -55,5 +55,20 @@ class CheckoutController extends Controller
     public function cancel()
     {
         return redirect()->route('plans');
+    }
+
+    /**
+     * Cancel Subscription
+     */
+    public function cancelSubscription(Request $request)
+    {
+        $request->validate([
+            'stripeProductId' => 'required|string',
+            'stripePriceId' => 'required|string',
+        ]);
+
+        $request->user()->subscription($request->stripeProductId)->cancel();
+
+        return redirect()->route('kitchen')->with('message', 'Subscription cancelled successfully');
     }
 }
