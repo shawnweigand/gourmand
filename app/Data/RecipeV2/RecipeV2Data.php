@@ -75,6 +75,7 @@ class RecipeV2Data extends Data
             instructions: collect($recipe->instructions)
                 ->map(fn ($instruction) => new RecipeV2InstructionData(
                     description: $instruction['description'],
+                    image_description: $instruction['image_description'] ?? null,
                     image_url: $instruction['image_url'] ?? null,
                     substeps: collect($instruction['substeps'] ?? [])
                         ->map(fn ($substep) => new RecipeV2SubStepData(

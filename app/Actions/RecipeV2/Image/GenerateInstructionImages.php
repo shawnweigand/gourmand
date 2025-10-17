@@ -24,9 +24,10 @@ class GenerateInstructionImages
             $instruction = $instructions[$i];
 
             // Generate the prompt
-            $prompt = view('RecipeV2.Image.InstructionImagePrompt', [
-                'currentStep' => $instruction,
-            ]);
+            // $prompt = view('RecipeV2.Image.InstructionImagePrompt', [
+            //     'currentStep' => $instruction,
+            // ]);
+            $prompt = $instruction['image_description'];
 
             // Update the instruction image url to loading
             $instruction['image_url'] = 'loading';
