@@ -12,6 +12,7 @@ class RecipeV2InstructionData extends Data
     public function __construct(
         public string $description,
         public ?string $image_url = null,
+        public ?string $image_description = null,
         /** @var array<RecipeV2SubStepData> */
         #[DataCollectionOf(RecipeV2SubStepData::class)]
         public array $substeps = [],
