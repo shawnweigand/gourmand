@@ -269,7 +269,7 @@ class RecipeV2Controller extends Controller
     public function submit(Request $request): RedirectResponse
     {
         $request->validate([
-            'prompt' => 'required|string|max:100',
+            'prompt' => 'required|string|max:200',
             'tags' => 'nullable|array',
         ]);
 
@@ -292,20 +292,59 @@ class RecipeV2Controller extends Controller
             'tags' => $request->tags,
         ]);
 
-        $previewGenerator = RecipeV2PreviewGeneratorAgent::for($user->uuid);
-        $response = $previewGenerator->respond($userPrompt);
+        try {
+            Log::info('Starting recipe title generation', [
+                'user_id' => Auth::id(),
+                'prompt' => $userPrompt,
+            ]);
 
-        Log::info('Recipe prompt created', [
-            'user_id' => Auth::id(),
-            'prompt' => $userPrompt,
-            'response' => $response,
-        ]);
+            $previewGenerator = RecipeV2PreviewGeneratorAgent::for($user->uuid);
 
-        return redirect()->back()->with('success', [
-            'titles' => $response['titles'],
-            'prompt' => $request->prompt,
-            'tags' => $request->tags,
-        ]);
+            Log::info('Agent created, calling respond method');
+            $response = $previewGenerator->respond($userPrompt);
+
+            Log::info('Response received from agent', [
+                'response_type' => gettype($response),
+                'response' => $response,
+            ]);
+
+            // Check if response is null or empty
+            if ($response === null || empty($response)) {
+                throw new \Exception('AI agent returned null or empty response');
+            }
+
+            // Validate the response structure
+            if (!is_array($response)) {
+                throw new \Exception('AI agent returned invalid response type: ' . gettype($response));
+            }
+
+            if (!isset($response['titles']) || !is_array($response['titles']) || count($response['titles']) !== 3) {
+                throw new \Exception('Invalid response format from AI agent - expected 3 titles, got: ' . json_encode($response));
+            }
+
+            Log::info('Recipe prompt created', [
+                'user_id' => Auth::id(),
+                'prompt' => $userPrompt,
+                'response' => $response,
+            ]);
+
+            return redirect()->back()->with('success', [
+                'titles' => $response['titles'],
+                'prompt' => $request->prompt,
+                'tags' => $request->tags,
+            ]);
+
+        } catch (\Throwable $e) {
+            Log::error('Failed to generate recipe titles', [
+                'user_id' => Auth::id(),
+                'prompt' => $userPrompt,
+                'error' => $e->getMessage(),
+                'error_type' => get_class($e),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return redirect()->back()->with('error', 'Failed to generate recipe titles. Please try again.');
+        }
     }
 
     public function generateRecipe(Request $request): RedirectResponse
@@ -313,7 +352,7 @@ class RecipeV2Controller extends Controller
 
         $request->validate([
             'title' => 'required|string|max:50',
-            'prompt' => 'required|string|max:100',
+            'prompt' => 'required|string|max:200',
             'tags' => 'nullable|array',
         ]);
 
