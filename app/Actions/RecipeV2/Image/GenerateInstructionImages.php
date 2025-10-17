@@ -22,11 +22,9 @@ class GenerateInstructionImages
 
         for ($i = 0; $i < count($instructions); $i++) {
             $instruction = $instructions[$i];
-            $previousStep = $i == 0 ? null : $instructions[$i-1];
 
             // Generate the prompt
             $prompt = view('RecipeV2.Image.InstructionImagePrompt', [
-                'previousStep' => $previousStep,
                 'currentStep' => $instruction,
             ]);
 
