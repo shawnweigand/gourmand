@@ -4,10 +4,10 @@ import SimpleLayout from '@/layouts/simple-layout';
 import { Button } from '@/components/ui/button';
 import NutritionPieChart from '@/components/nutrition-pie-chart';
 import GenerateImageDialog from '@/components/generate-image-dialog';
-import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText, Upload, Loader2 } from 'lucide-react';
 import { type BreadcrumbItem, type SharedData } from '@/types';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 interface RecipeDraftV2Props {
     recipe: App.Data.RecipeV2.RecipeV2Data;
@@ -27,6 +27,9 @@ const breadcrumbs: BreadcrumbItem[] = [
 export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
     const { auth } = usePage<SharedData>().props;
     const isAuthenticated = !!auth.user;
+
+    const [selectedIngredient, setSelectedIngredient] = useState<App.Data.RecipeV2.RecipeV2IngredientData | null>(null);
+    const [selectedEquipment, setSelectedEquipment] = useState<App.Data.RecipeV2.RecipeV2EquipmentData | null>(null);
 
     const { start, stop } = usePoll(2000, {}, {
         autoStart: false,
@@ -314,23 +317,20 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {recipe.ingredients.map((ingredient: App.Data.RecipeV2.RecipeV2IngredientData, index: number) => (
-                                <div key={index} className="flex items-center gap-3">
+                                <div
+                                    key={index}
+                                    className="flex items-center gap-3 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg p-2 transition-colors"
+                                    onClick={() => setSelectedIngredient(ingredient)}
+                                >
                                     <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 overflow-hidden">
                                         <span className="text-lg font-semibold text-zinc-600 dark:text-zinc-400">
                                             {ingredient.label ? ingredient.label : ingredient.name.charAt(0).toUpperCase()}
                                         </span>
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <Tooltip>
-                                            <TooltipTrigger asChild>
-                                                <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
-                                                    {ingredient.name}
-                                                </div>
-                                            </TooltipTrigger>
-                                            <TooltipContent>
-                                                <p>{ingredient.name}</p>
-                                            </TooltipContent>
-                                        </Tooltip>
+                                        <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                                            {ingredient.name}
+                                        </div>
                                         <div className="text-xs text-zinc-500 dark:text-zinc-400">
                                             {ingredient.quantity} {ingredient.unit}
                                         </div>
@@ -387,23 +387,20 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {recipe.equipment.map((item: App.Data.RecipeV2.RecipeV2EquipmentData, index: number) => (
-                                <div key={index} className="flex items-center gap-3">
+                                <div
+                                    key={index}
+                                    className="flex items-center gap-3 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-lg p-2 transition-colors"
+                                    onClick={() => setSelectedEquipment(item)}
+                                >
                                     <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 overflow-hidden">
                                         <span className="text-lg font-semibold text-zinc-600 dark:text-zinc-400">
                                             {item.label ? item.label : item.name.charAt(0).toUpperCase()}
                                         </span>
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <Tooltip>
-                                            <TooltipTrigger asChild>
-                                                <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
-                                                    {item.name}
-                                                </div>
-                                            </TooltipTrigger>
-                                            <TooltipContent>
-                                                <p>{item.name}</p>
-                                            </TooltipContent>
-                                        </Tooltip>
+                                        <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">
+                                            {item.name}
+                                        </div>
                                     </div>
                                 </div>
                             ))}
@@ -527,6 +524,47 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                         ))}
                     </div>
                 </div>
+
+                {/* Ingredient Dialog */}
+                <Dialog open={!!selectedIngredient} onOpenChange={() => setSelectedIngredient(null)}>
+                    <DialogContent className="sm:max-w-md">
+                        <DialogHeader>
+                            <DialogTitle className="flex items-center gap-3">
+                                <div className="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+                                    <span className="text-lg font-semibold text-zinc-600 dark:text-zinc-400">
+                                        {selectedIngredient?.label ? selectedIngredient.label : selectedIngredient?.name.charAt(0).toUpperCase()}
+                                    </span>
+                                </div>
+                                <div className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                                    {selectedIngredient?.name}
+                                </div>
+                            </DialogTitle>
+                        </DialogHeader>
+                        <div className="mt-3 p-3 bg-zinc-50 dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700">
+                            <div className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                                {selectedIngredient?.quantity} {selectedIngredient?.unit}
+                            </div>
+                        </div>
+                    </DialogContent>
+                </Dialog>
+
+                {/* Equipment Dialog */}
+                <Dialog open={!!selectedEquipment} onOpenChange={() => setSelectedEquipment(null)}>
+                    <DialogContent className="sm:max-w-md">
+                        <DialogHeader>
+                            <DialogTitle className="flex items-center gap-3">
+                                <div className="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+                                    <span className="text-lg font-semibold text-zinc-600 dark:text-zinc-400">
+                                        {selectedEquipment?.label ? selectedEquipment.label : selectedEquipment?.name.charAt(0).toUpperCase()}
+                                    </span>
+                                </div>
+                                <div className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                                    {selectedEquipment?.name}
+                                </div>
+                            </DialogTitle>
+                        </DialogHeader>
+                    </DialogContent>
+                </Dialog>
             </div>
         </>
     );
