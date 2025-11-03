@@ -19,7 +19,7 @@ return [
                 ],
                 'description' => 'Perfect for home cooks exploring new recipes',
                 'highlight' => true,
-                'badge' => 'Limited Time Offer',
+                'badge' => '80% Off (Limited Time Offer)',
                 'features' => [
                     [
                         'name' => '20 Recipe Generations/Month',
@@ -106,7 +106,7 @@ return [
                 ],
                 'description' => 'Perfect for home cooks exploring new recipes',
                 'highlight' => true,
-                'badge' => 'Limited Time Offer',
+                'badge' => '80% Off (Limited Time Offer)',
                 'features' => [
                     [
                         'name' => '20 Recipe Generations/Month',
