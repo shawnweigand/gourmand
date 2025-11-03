@@ -13,7 +13,7 @@ class GenerateCoverImage
 {
     use AsAction;
 
-    public function handle(RecipeV2 $recipe)
+    public function handle(RecipeV2 $recipe, string $coverImageDescription)
     {
 
         // Extract the data from the recipe
@@ -29,15 +29,15 @@ class GenerateCoverImage
         ]);
 
         // Generate the prompt
-        $prompt = view('RecipeV2.Image.CoverImagePrompt', [
-            'dishName' => $dishName,
-            'subtitle' => $subtitle,
-            'description' => $description,
-            'ingredients' => $ingredients,
-        ])->render();
+        // $prompt = view('RecipeV2.Image.CoverImagePrompt', [
+        //     'dishName' => $dishName,
+        //     'subtitle' => $subtitle,
+        //     'description' => $description,
+        //     'ingredients' => $ingredients,
+        // ])->render();
 
         // Run the model to generate the image
-        $modelRun = flux1dev::run($prompt);
+        $modelRun = flux1dev::run($coverImageDescription);
         $image = $modelRun['output'];
 
         // Update the recipe with the temp URL
