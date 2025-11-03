@@ -401,9 +401,11 @@ class RecipeV2Controller extends Controller
             return redirect()->back()->with('error', 'Failed to generate recipe. Please try again.');
         }
 
-        // Subtract credit from user
+        // Extract cover image description
+        $coverImageDescription = $response['cover_image_description'];
 
         // Create recipe
+        unset($response['cover_image_description']);
         $recipe = RecipeV2::create(array_merge($response, [
             'user_id' => Auth::id(),
             'is_draft' => false,
@@ -418,7 +420,7 @@ class RecipeV2Controller extends Controller
 
         Log::info('Dispatching image generation for recipe: '.$recipe->title);
 
-        GenerateCoverImage::dispatch($recipe);
+        GenerateCoverImage::dispatch($recipe, $coverImageDescription);
         GenerateInstructionImages::dispatch($recipe);
 
         return redirect()->route('cookbook.recipe', $recipe)->with('success', 'Recipe generated successfully!');

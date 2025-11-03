@@ -42,15 +42,27 @@ class RecipeV2GeneratorAgent extends Agent
         - Detailed actions must be placed under "substeps", each written as concise, self-contained commands.
 
         -----
-        ### VISUAL DESCRIPTIONS (image_description)
-        Each instruction must include an **"image_description"** string.
+        ### VISUAL DESCRIPTIONS (cover_image_description & image_description)
 
-        This description will be used to generate an AI image for that instruction.
+        Include one **cover_image_description** for the finished dish, plus one **image_description** for each instruction step.
 
-        Requirements:
+        #### cover_image_description:
+        - A single detailed visual description of the *final plated dish*.
+        - Must begin with: **"Overhead view of ..."**
+        - Must describe the dish fully and self-containedly (no references to steps or prep).
+        - Describe plating, textures, colors, garnishes, and the surface beneath the plate.
+        - Maintain consistency with the general environment used in step images (lighting, surface).
+        - Exclude people or hands; keep focus on the food and serving setup.
+
+        Example:
+        ```
+        "cover_image_description": "Overhead view of a white ceramic plate with golden-brown stuffed bell peppers drizzled with balsamic glaze and fresh basil leaves on a rustic wooden table under soft daylight."
+        ```
+
+        #### image_description (for steps):
         - Must **always describe an overhead (top-down) view** — as if the viewer is looking directly down at the cooking surface or workspace.
-        - Must be **fully self-contained** — cannot reference previous steps or images. Do not use phrases like “same countertop,” “as before,” or “still on the board.”
-        - Each image_description must maintain **consistent setting, equipment, and ingredients** throughout the recipe (e.g., same countertop material, lighting, and tools), but restate them freshly in each step.
+        - Must be **fully self-contained** — cannot reference previous steps or images.
+        - Each image_description must maintain **consistent setting, equipment, and ingredients** throughout the recipe (same countertop material, lighting, and tools), but restate them freshly in each step.
         - Describe in vivid visual detail what appears in the image.
         - Focus on realism, texture, color, and recognizable ingredients.
         - Include:
@@ -99,6 +111,10 @@ class RecipeV2GeneratorAgent extends Agent
                     'description' => [
                         'type' => 'string',
                         'description' => 'A concise summary of the recipe (max 255 words)'
+                    ],
+                    'cover_image_description' => [
+                        'type' => 'string',
+                        'description' => 'Overhead view description of the finished plated dish. Must be detailed, self-contained, and realistic.'
                     ],
                     'servings' => [
                         'type' => 'integer',
@@ -254,11 +270,27 @@ class RecipeV2GeneratorAgent extends Agent
                         'default' => false
                     ]
                 ],
-                'required' => ['title', 'subtitle', 'description', 'servings', 'cook_time', 'ingredients', 'instructions', 'protein', 'carbs', 'fat', 'calories', 'attributes', 'equipment', 'is_draft', 'is_saved'],
+                'required' => [
+                    'title',
+                    'subtitle',
+                    'description',
+                    'cover_image_description',
+                    'servings',
+                    'cook_time',
+                    'ingredients',
+                    'instructions',
+                    'protein',
+                    'carbs',
+                    'fat',
+                    'calories',
+                    'attributes',
+                    'equipment',
+                    'is_draft',
+                    'is_saved'
+                ],
                 'additionalProperties' => false,
             ],
             'strict' => true,
         ];
     }
-
 }
