@@ -88,24 +88,24 @@ equipment: Array<App.Data.RecipeV2.RecipeV2EquipmentData>;
 instructions: Array<App.Data.RecipeV2.RecipeV2InstructionData>;
 is_draft: boolean;
 is_saved: boolean;
+shareable: boolean;
 created_at: string;
 updated_at: string;
 };
 export type RecipeV2EquipmentData = {
 name: string;
 label: string | null;
-image_url: string | null;
 };
 export type RecipeV2IngredientData = {
 name: string;
 quantity: string;
 unit: string;
 label: string | null;
-image_url: string | null;
 };
 export type RecipeV2InstructionData = {
 description: string;
 image_url: string | null;
+image_description: string | null;
 substeps: Array<App.Data.RecipeV2.RecipeV2SubStepData>;
 };
 export type RecipeV2SubStepData = {
