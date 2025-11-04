@@ -192,6 +192,34 @@ class RecipeV2Controller extends Controller
     }
 
     /**
+     * Toggle the shareable state of a recipe for the authenticated user.
+     */
+    public function toggleShareable(RecipeV2 $recipe): RedirectResponse
+    {
+        $user = Auth::user();
+
+        if (! $user) {
+            return back()->with('error', 'Unauthorized');
+        }
+
+        // Check if the recipe belongs to the user
+        if ($recipe->user_id != $user->id) {
+            return back()->with('error', 'Unauthorized');
+        }
+
+        // Toggle the shareable state
+        $recipe->update(['shareable' => ! $recipe->shareable]);
+
+        $message = $recipe->shareable ? 'Recipe is now public' : 'Recipe is now private';
+
+        return back()->with([
+            'success' => $message,
+            'recipe_title' => $recipe->title,
+            'shareable_state' => $recipe->shareable,
+        ]);
+    }
+
+    /**
      * Remove the specified recipe from storage.
      */
     public function destroy(RecipeV2 $recipe)// : RedirectResponse
@@ -314,12 +342,12 @@ class RecipeV2Controller extends Controller
             }
 
             // Validate the response structure
-            if (!is_array($response)) {
-                throw new \Exception('AI agent returned invalid response type: ' . gettype($response));
+            if (! is_array($response)) {
+                throw new \Exception('AI agent returned invalid response type: '.gettype($response));
             }
 
-            if (!isset($response['titles']) || !is_array($response['titles']) || count($response['titles']) !== 3) {
-                throw new \Exception('Invalid response format from AI agent - expected 3 titles, got: ' . json_encode($response));
+            if (! isset($response['titles']) || ! is_array($response['titles']) || count($response['titles']) !== 3) {
+                throw new \Exception('Invalid response format from AI agent - expected 3 titles, got: '.json_encode($response));
             }
 
             Log::info('Recipe prompt created', [
@@ -360,8 +388,7 @@ class RecipeV2Controller extends Controller
         $user = Auth::user();
         $recipeCount = $user->recipesv2()->count();
 
-        // TEMP remote pricing
-        if ($recipeCount > 10 && $user->generationsThisCycle() >= $user->currentPlanCredits() && (!in_array($user->email, ['shawnweigand1@gmail.com', 'sagemcclure1@gmail.com']))) {
+        if ($recipeCount > 5 && $user->generationsThisCycle() >= $user->currentPlanCredits() && (! in_array($user->email, ['shawnweigand1@gmail.com', 'sagemcclure1@gmail.com']))) {
             return redirect()->back()->with('error', 'You have reached the maximum number of generations for your current plan.');
         }
         // Return error if the user has 30 generations this month

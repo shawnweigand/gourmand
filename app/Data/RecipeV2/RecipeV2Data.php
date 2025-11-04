@@ -35,6 +35,7 @@ class RecipeV2Data extends Data
         public array $instructions,
         public bool $is_draft,
         public bool $is_saved,
+        public bool $shareable,
         public string $created_at,
         public string $updated_at,
     ) {}
@@ -86,6 +87,7 @@ class RecipeV2Data extends Data
                 ->all(),
             is_draft: $recipe->is_draft,
             is_saved: $recipe->is_saved,
+            shareable: $recipe->shareable,
             created_at: $recipe->created_at->toISOString(),
             updated_at: $recipe->updated_at->toISOString(),
         );

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import NutritionPieChart from '@/components/nutrition-pie-chart';
 import GenerateImageDialog from '@/components/generate-image-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText, Upload, Loader2 } from 'lucide-react';
+import { Clock, Flame, Utensils, ArrowLeft, ChefHat, List, Timer, Sparkles, Plus, Play, ChartPie, Save, Edit, FileText, Upload, Loader2, Share2, Lock, Unlock } from 'lucide-react';
 import { type BreadcrumbItem, type SharedData } from '@/types';
 import { useEffect, useState } from 'react';
 
@@ -27,9 +27,11 @@ const breadcrumbs: BreadcrumbItem[] = [
 export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
     const { auth } = usePage<SharedData>().props;
     const isAuthenticated = !!auth.user;
+    const isRecipeOwner = isAuthenticated && auth.user?.id === recipe.user_id;
 
     const [selectedIngredient, setSelectedIngredient] = useState<App.Data.RecipeV2.RecipeV2IngredientData | null>(null);
     const [selectedEquipment, setSelectedEquipment] = useState<App.Data.RecipeV2.RecipeV2EquipmentData | null>(null);
+    const [isTogglingShareable, setIsTogglingShareable] = useState(false);
 
     const { start, stop } = usePoll(2000, {}, {
         autoStart: false,
@@ -179,9 +181,55 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                                     />
                                 </div>
                             )} */}
-                            <h1 className="text-3xl font-bold text-zinc-950 dark:text-zinc-50 mb-2">
-                                {recipe.title}
-                            </h1>
+                            <div className="flex items-center gap-3 mb-2">
+                                <h1 className="text-3xl font-bold text-zinc-950 dark:text-zinc-50">
+                                    {recipe.title}
+                                </h1>
+                                {isRecipeOwner && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setIsTogglingShareable(true);
+                                            router.post(route('recipe-v2.toggle-shareable', { recipe: recipe.uuid }), {}, {
+                                                onFinish: () => setIsTogglingShareable(false),
+                                            });
+                                        }}
+                                        disabled={isTogglingShareable}
+                                        className={`group flex items-center gap-2 px-3 py-1.5 border rounded-full transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                                            isTogglingShareable
+                                                ? 'bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700'
+                                                : recipe.shareable
+                                                    ? 'bg-green-100 dark:bg-green-900/30 border-green-200 dark:border-green-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-zinc-200 dark:hover:border-zinc-700'
+                                                    : 'bg-zinc-100 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 hover:bg-green-100 dark:hover:bg-green-900/30 hover:border-green-200 dark:hover:border-green-800'
+                                        }`}
+                                    >
+                                        {isTogglingShareable ? (
+                                            <>
+                                                <Loader2 size={16} className="animate-spin text-zinc-600 dark:text-zinc-400" />
+                                                <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Loading...</span>
+                                            </>
+                                        ) : recipe.shareable ? (
+                                            <>
+                                                <Unlock size={16} className="text-green-600 dark:text-green-400 group-hover:hidden" />
+                                                <Lock size={16} className="text-zinc-600 dark:text-zinc-400 hidden group-hover:block" />
+                                                <span className="text-sm font-medium text-green-700 dark:text-green-300 group-hover:text-zinc-700 dark:group-hover:text-zinc-300">
+                                                    <span className="group-hover:hidden">Public</span>
+                                                    <span className="hidden group-hover:inline">Make Private</span>
+                                                </span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Lock size={16} className="text-zinc-600 dark:text-zinc-400 group-hover:hidden" />
+                                                <Unlock size={16} className="text-green-600 dark:text-green-400 hidden group-hover:block" />
+                                                <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 group-hover:text-green-700 dark:group-hover:text-green-300">
+                                                    <span className="group-hover:hidden">Private</span>
+                                                    <span className="hidden group-hover:inline">Make Public</span>
+                                                </span>
+                                            </>
+                                        )}
+                                    </button>
+                                )}
+                            </div>
                             <p className="text-xl text-zinc-700 dark:text-zinc-400 mb-4">
                                 {recipe.subtitle}
                             </p>

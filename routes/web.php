@@ -52,7 +52,7 @@ Route::middleware([
 
         $recipeCount = $user->recipesv2()->count();
         $subscription = $user->subscriptions->first();
-        $freeGenerations = $subscription ? 0 : max(0, 10 - $recipeCount);
+        $freeGenerations = $subscription ? 0 : max(0, 5 - $recipeCount);
 
         return Inertia::render('kitchen/chat', [
             'tags' => $tags,
@@ -140,6 +140,7 @@ Route::prefix('recipe-v2')->middleware('auth')->group(function () {
     Route::resource('/', RecipeV2Controller::class)->parameters(['' => 'recipe']);
     Route::post('/{recipe}/toggle-save', [RecipeV2Controller::class, 'toggleSave'])->name('recipe-v2.toggle-save');
     Route::post('/{recipe}/toggle-draft', [RecipeV2Controller::class, 'toggleDraft'])->name('recipe-v2.toggle-draft');
+    Route::post('/{recipe}/toggle-shareable', [RecipeV2Controller::class, 'toggleShareable'])->name('recipe-v2.toggle-shareable');
     Route::post('/{recipe}/generate-image', [RecipeV2Controller::class, 'generateImage'])->name('recipe-v2.generate-image');
     Route::post('/submit', [RecipeV2Controller::class, 'submit'])->name('recipe-v2.submit');
     Route::post('/generate-recipe', [RecipeV2Controller::class, 'generateRecipe'])->name('recipe-v2.generate-recipe');
