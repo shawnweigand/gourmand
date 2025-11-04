@@ -37,12 +37,12 @@ return [
                         'included' => true,
                     ],
                     [
-                        'name' => 'Checkout Ingredients to Instacart',
-                        'description' => 'Coming soon',
-                        'included' => false,
+                        'name' => 'Shareable Recipe Links',
+                        'description' => 'Share your recipes with friends and family',
+                        'included' => true,
                     ],
                     [
-                        'name' => 'Shareable Recipe Links',
+                        'name' => 'Checkout Ingredients to Instacart',
                         'description' => 'Coming soon',
                         'included' => false,
                     ],
@@ -124,12 +124,12 @@ return [
                         'included' => true,
                     ],
                     [
-                        'name' => 'Checkout Ingredients to Instacart',
-                        'description' => 'Coming soon',
-                        'included' => false,
+                        'name' => 'Shareable Recipe Links',
+                        'description' => 'Share your recipes with friends and family',
+                        'included' => true,
                     ],
                     [
-                        'name' => 'Shareable Recipe Links',
+                        'name' => 'Checkout Ingredients to Instacart',
                         'description' => 'Coming soon',
                         'included' => false,
                     ],
