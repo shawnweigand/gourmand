@@ -360,8 +360,7 @@ class RecipeV2Controller extends Controller
         $user = Auth::user();
         $recipeCount = $user->recipesv2()->count();
 
-        // TEMP remote pricing
-        if ($recipeCount > 10 && $user->generationsThisCycle() >= $user->currentPlanCredits() && (!in_array($user->email, ['shawnweigand1@gmail.com', 'sagemcclure1@gmail.com']))) {
+        if ($recipeCount > 5 && $user->generationsThisCycle() >= $user->currentPlanCredits() && (!in_array($user->email, ['shawnweigand1@gmail.com', 'sagemcclure1@gmail.com']))) {
             return redirect()->back()->with('error', 'You have reached the maximum number of generations for your current plan.');
         }
         // Return error if the user has 30 generations this month

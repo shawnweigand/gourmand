@@ -52,7 +52,7 @@ Route::middleware([
 
         $recipeCount = $user->recipesv2()->count();
         $subscription = $user->subscriptions->first();
-        $freeGenerations = $subscription ? 0 : max(0, 10 - $recipeCount);
+        $freeGenerations = $subscription ? 0 : max(0, 5 - $recipeCount);
 
         return Inertia::render('kitchen/chat', [
             'tags' => $tags,
