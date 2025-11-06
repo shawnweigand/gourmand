@@ -349,7 +349,7 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                                     {recipe.ingredients.length} items
                                 </span>
                             </div>
-                            <button
+                            {/* <button
                                 className="w-48 h-12 rounded-lg overflow-hidden transition-all duration-200 hover:shadow-md border-0 hover:border hover:border-zinc-300 dark:hover:border-zinc-600 hover:scale-100 transform-none"
                                 onClick={() => {
                                     // TODO: Implement Instacart checkout functionality
@@ -361,7 +361,7 @@ export default function RecipeDraftV2({ recipe }: RecipeDraftV2Props) {
                                     alt="Checkout to Instacart"
                                     className="w-full h-full object-cover"
                                 />
-                            </button>
+                            </button> */}
                         </div>
                         <div className="grid grid-cols-2 gap-4">
                             {recipe.ingredients.map((ingredient: App.Data.RecipeV2.RecipeV2IngredientData, index: number) => (
