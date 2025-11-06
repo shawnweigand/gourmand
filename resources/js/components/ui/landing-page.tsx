@@ -38,6 +38,7 @@ import { InfiniteSlider } from "@/components/ui/infinite-slider"
 import FAQs from "@/components/ui/faqs-component"
 import DisplayCards from "@/components/ui/display-cards"
 import { ContainerScroll } from "@/components/ui/container-scroll-animation"
+import { Skiper52 } from "@/components/ui/expand-on-hover"
 import { SharedData } from "@/types"
 
 // Animation variants
@@ -350,6 +351,46 @@ export function DesignAgency() {
                   quote: "1.125rem",
                 }}
               />
+            </motion.div>
+          </motion.div>
+        </section>
+
+        {/* Expand on Hover Section */}
+        <section className="w-full pt-6 pb-12 md:pt-12 md:pb-24 lg:pt-16 lg:pb-32 bg-muted/30">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeIn}
+            className="container px-4 md:px-6 rounded-3xl mx-auto"
+          >
+            <div className="flex flex-col items-center justify-center space-y-4 text-center py-10">
+              <div className="space-y-3">
+                <motion.h2
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
+                >
+                  Food made simple
+                </motion.h2>
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
+                >
+                  Only 3 steps to get ready-made, customized recipe sets.
+                </motion.p>
+              </div>
+            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="py-8"
+            >
+              <Skiper52 />
             </motion.div>
           </motion.div>
         </section>
