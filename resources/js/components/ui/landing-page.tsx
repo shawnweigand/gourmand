@@ -29,7 +29,7 @@ import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { cn } from "@/lib/utils"
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 // @ts-ignore
 import confetti from "canvas-confetti"
 import { smoothScrollToElement } from "@/lib/smooth-scroll"
@@ -38,6 +38,7 @@ import { InfiniteSlider } from "@/components/ui/infinite-slider"
 import FAQs from "@/components/ui/faqs-component"
 import DisplayCards from "@/components/ui/display-cards"
 import { ContainerScroll } from "@/components/ui/container-scroll-animation"
+import { Skiper52 } from "@/components/ui/expand-on-hover"
 import { SharedData } from "@/types"
 
 // Animation variants
@@ -261,6 +262,45 @@ export function DesignAgency() {
     });
   };
 
+  useEffect(() => {
+    // Load TikTok embed script if it doesn't already exist
+    if (!document.querySelector('script[src="https://www.tiktok.com/embed.js"]')) {
+      const script = document.createElement('script');
+      script.src = 'https://www.tiktok.com/embed.js';
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+
+//   useEffect(() => {
+//     const handleMessage = function(event: MessageEvent) {
+//       if (event.origin !== "https://platform.twitter.com") {
+//         return;
+//       }
+
+//       if (!event.data || !event.data["twttr.embed"] || !event.data["twttr.embed"].params) {
+//         return;
+//       }
+
+//       let params = event.data["twttr.embed"].params;
+
+//       let i = parseInt(params[0].height);
+
+//       if (i > 0) {
+//         const element = document.getElementById("tweet_" + params[0].data.tweet_id) as HTMLIFrameElement | null;
+//         if (element) {
+//           element.height = i.toString();
+//         }
+//       }
+//     };
+
+//     window.addEventListener("message", handleMessage);
+
+//     return () => {
+//       window.removeEventListener("message", handleMessage);
+//     };
+//   }, []);
+
   return (
     <div className="flex min-h-screen flex-col bg-background w-full overflow-x-hidden">
       <main className="flex-1">
@@ -350,6 +390,46 @@ export function DesignAgency() {
                   quote: "1.125rem",
                 }}
               />
+            </motion.div>
+          </motion.div>
+        </section>
+
+        {/* Expand on Hover Section */}
+        <section className="w-full pt-6 pb-12 md:pt-12 md:pb-24 lg:pt-16 lg:pb-32 bg-muted/30">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeIn}
+            className="container px-4 md:px-6 rounded-3xl mx-auto"
+          >
+            <div className="flex flex-col items-center justify-center space-y-4 text-center py-10">
+              <div className="space-y-3">
+                <motion.h2
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
+                >
+                  Food made simple
+                </motion.h2>
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="mx-auto max-w-[700px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed"
+                >
+                  Only 3 steps to get ready-made, customized recipe sets.
+                </motion.p>
+              </div>
+            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="py-8"
+            >
+              <Skiper52 />
             </motion.div>
           </motion.div>
         </section>
@@ -796,6 +876,100 @@ export function DesignAgency() {
             </div>
           </div>
         </section> */}
+
+        {/* About Creator Section */}
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/30">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeIn}
+            className="container px-4 md:px-6 rounded-3xl mx-auto"
+          >
+            <div className="max-w-3xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="flex flex-col items-center text-center space-y-6"
+              >
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                  className="relative w-40 h-40 rounded-full border-4 border-primary/20 overflow-hidden"
+                >
+                  <img
+                    src="/images/landing-page/shawn.png"
+                    alt="Creator"
+                    className="w-full h-full object-cover"
+                    style={{
+                      objectPosition: 'center 70%',
+                      transform: 'scale(2.5) translateX(-5%)'
+                    }}
+                  />
+                </motion.div>
+
+                <div className="space-y-4 text-left">
+                  <p className="text-lg md:text-xl text-foreground leading-relaxed">
+                    Hey 👋 I'm <span className="font-semibold">Shawn</span> and I built Gourmand because I needed a simple system to organize my meals.
+                  </p>
+
+                  <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                    I'm not a natural cook- just a busy developer who loves to eat good, whole food meals. Gourmand solved this for me by creating recipes for exactly what I was craving that are simple enough for even a beginner to make. It's literally like having a personal 👨‍🍳 in my kitchen.
+                  </p>
+
+                  <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                    My hope is that this app improves your life as much as it has improved mine.
+                  </p>
+
+                  <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                    (PS check out my other projects if you're interested 😉)
+                  </p>
+
+                  <p className="text-lg md:text-xl text-foreground font-semibold mt-6">
+                    - Shawn Weigand
+                  </p>
+                </div>
+
+                <div className="pt-4">
+                  <p className="text-base text-muted-foreground mb-4">
+                    👀 btw, I'm documenting my journey building Gourmand if you're interested 👇
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-4 mb-6">
+                  </div>
+                  <div className="flex flex-wrap justify-center gap-6">
+                    <blockquote
+                      className="tiktok-embed"
+                      cite="https://www.tiktok.com/@theshawnshop"
+                      data-unique-id="theshawnshop"
+                      data-embed-type="creator"
+                      style={{ maxWidth: '780px', minWidth: '288px' }}
+                    >
+                      <section>
+                        <a
+                          target="_blank"
+                          href="https://www.tiktok.com/@theshawnshop?refer=creator_embed"
+                          rel="noopener noreferrer"
+                        >
+                          @theshawnshop
+                        </a>
+                      </section>
+                    </blockquote>
+                    {/* <iframe
+                      loading="lazy"
+                      width="550"
+                      height="400"
+                      src={`https://syndication.twitter.com/srv/timeline-profile/screen-name/theshawnshop?frame=false&hideBorder=false&hideFooter=false&hideHeader=false&hideScrollBar=false&origin=https://gourmand.food&maxHeight=400px&showHeader=true&showReplies=false&transparent=false&theme=light&width=550px`}
+                      style={{ height: '400px', border: 'none' }}
+                      frameBorder="0"
+                      scrolling="no"
+                    /> */}
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </section>
       </main>
 
       {/* Footer */}
