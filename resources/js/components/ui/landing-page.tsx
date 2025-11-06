@@ -29,7 +29,7 @@ import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { cn } from "@/lib/utils"
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 // @ts-ignore
 import confetti from "canvas-confetti"
 import { smoothScrollToElement } from "@/lib/smooth-scroll"
@@ -261,6 +261,45 @@ export function DesignAgency() {
       }
     });
   };
+
+  useEffect(() => {
+    // Load TikTok embed script if it doesn't already exist
+    if (!document.querySelector('script[src="https://www.tiktok.com/embed.js"]')) {
+      const script = document.createElement('script');
+      script.src = 'https://www.tiktok.com/embed.js';
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }, []);
+
+//   useEffect(() => {
+//     const handleMessage = function(event: MessageEvent) {
+//       if (event.origin !== "https://platform.twitter.com") {
+//         return;
+//       }
+
+//       if (!event.data || !event.data["twttr.embed"] || !event.data["twttr.embed"].params) {
+//         return;
+//       }
+
+//       let params = event.data["twttr.embed"].params;
+
+//       let i = parseInt(params[0].height);
+
+//       if (i > 0) {
+//         const element = document.getElementById("tweet_" + params[0].data.tweet_id) as HTMLIFrameElement | null;
+//         if (element) {
+//           element.height = i.toString();
+//         }
+//       }
+//     };
+
+//     window.addEventListener("message", handleMessage);
+
+//     return () => {
+//       window.removeEventListener("message", handleMessage);
+//     };
+//   }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-background w-full overflow-x-hidden">
@@ -896,25 +935,35 @@ export function DesignAgency() {
                   <p className="text-base text-muted-foreground mb-4">
                     👀 btw, I'm documenting my journey building Gourmand if you're interested 👇
                   </p>
-                  <div className="flex flex-wrap justify-center gap-4">
-                    <a
-                      href="https://www.tiktok.com/@theshawnshop"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  <div className="flex flex-wrap justify-center gap-4 mb-6">
+                  </div>
+                  <div className="flex flex-wrap justify-center gap-6">
+                    <blockquote
+                      className="tiktok-embed"
+                      cite="https://www.tiktok.com/@theshawnshop"
+                      data-unique-id="theshawnshop"
+                      data-embed-type="creator"
+                      style={{ maxWidth: '780px', minWidth: '288px' }}
                     >
-                      <Music2 className="h-4 w-4" />
-                      @theshawnshop
-                    </a>
-                    <a
-                      href="https://www.instagram.com/attheshawnshop/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      <Instagram className="h-4 w-4" />
-                      @attheshawnshop
-                    </a>
+                      <section>
+                        <a
+                          target="_blank"
+                          href="https://www.tiktok.com/@theshawnshop?refer=creator_embed"
+                          rel="noopener noreferrer"
+                        >
+                          @theshawnshop
+                        </a>
+                      </section>
+                    </blockquote>
+                    {/* <iframe
+                      loading="lazy"
+                      width="550"
+                      height="400"
+                      src={`https://syndication.twitter.com/srv/timeline-profile/screen-name/theshawnshop?frame=false&hideBorder=false&hideFooter=false&hideHeader=false&hideScrollBar=false&origin=https://gourmand.food&maxHeight=400px&showHeader=true&showReplies=false&transparent=false&theme=light&width=550px`}
+                      style={{ height: '400px', border: 'none' }}
+                      frameBorder="0"
+                      scrolling="no"
+                    /> */}
                   </div>
                 </div>
               </motion.div>
