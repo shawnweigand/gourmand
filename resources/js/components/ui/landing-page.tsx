@@ -837,6 +837,87 @@ export function DesignAgency() {
             </div>
           </div>
         </section> */}
+
+        {/* About Creator Section */}
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/30">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeIn}
+            className="container px-4 md:px-6 rounded-3xl mx-auto"
+          >
+            <div className="max-w-3xl mx-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="flex flex-col items-center text-center space-y-6"
+              >
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                  className="relative w-40 h-40 rounded-full border-4 border-primary/20 overflow-hidden"
+                >
+                  <img
+                    src="/images/landing-page/shawn.png"
+                    alt="Creator"
+                    className="w-full h-full object-cover scale-[2.5]"
+                    style={{ objectPosition: 'center 70%' }}
+                  />
+                </motion.div>
+
+                <div className="space-y-4 text-left">
+                  <p className="text-lg md:text-xl text-foreground leading-relaxed">
+                    Hey 👋 I'm <span className="font-semibold">Shawn</span> and I built Gourmand because I needed a simple system to organize my meals.
+                  </p>
+
+                  <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                    I'm not a natural cook- just a busy developer who loves to eat good, whole food meals. Gourmand solved this for me by creating recipes for exactly what I was craving that are simple enough for even a beginner to make. It's literally like having a personal 👨‍🍳 in my kitchen.
+                  </p>
+
+                  <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                    My hope is that this app improves your life as much as it has improved mine.
+                  </p>
+
+                  <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                    (PS check out my other projects if you're interested 😉)
+                  </p>
+
+                  <p className="text-lg md:text-xl text-foreground font-semibold mt-6">
+                    - Shawn Weigand
+                  </p>
+                </div>
+
+                <div className="pt-4">
+                  <p className="text-base text-muted-foreground mb-4">
+                    👀 btw, I'm documenting my journey building Gourmand if you're interested 👇
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-4">
+                    <a
+                      href="https://www.tiktok.com/@theshawnshop"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      <Music2 className="h-4 w-4" />
+                      @theshawnshop
+                    </a>
+                    <a
+                      href="https://www.instagram.com/attheshawnshop/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      <Instagram className="h-4 w-4" />
+                      @attheshawnshop
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </section>
       </main>
 
       {/* Footer */}
