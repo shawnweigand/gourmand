@@ -117,22 +117,22 @@ export function Header() {
             </button>
           </div>
           <div className="container mx-auto px-4 py-8">
-            <nav className="flex flex-col items-center space-y-6">
+            {/* <nav className="flex flex-col items-center space-y-6">
               <button
                 onClick={() => handleSmoothScroll('pricing')}
                 className="text-lg font-medium transition-colors hover:text-primary"
               >
                 Pricing
               </button>
-            </nav>
+            </nav> */}
             <div className="mt-8 flex flex-col space-y-4">
               {auth.user ? (
                 <Link
-                  href="/menu"
+                  href="/kitchen"
                   className="inline-flex items-center justify-center rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
                   onClick={toggleMenu}
                 >
-                  Menu
+                  Kitchen
                 </Link>
               ) : (
                 <Link
