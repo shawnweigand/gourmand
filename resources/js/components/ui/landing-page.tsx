@@ -862,8 +862,11 @@ export function DesignAgency() {
                   <img
                     src="/images/landing-page/shawn.png"
                     alt="Creator"
-                    className="w-full h-full object-cover scale-[2.5]"
-                    style={{ objectPosition: 'center 70%' }}
+                    className="w-full h-full object-cover"
+                    style={{
+                      objectPosition: 'center 70%',
+                      transform: 'scale(2.5) translateX(-5%)'
+                    }}
                   />
                 </motion.div>
 
